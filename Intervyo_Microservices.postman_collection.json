@@ -1,0 +1,607 @@
+{
+  "info": {
+    "name": "Intervyo Microservices Complete",
+    "description": "Complete collection of all Intervyo Microservices, including the newly added Admin Portal endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Identity Service (Candidates)",
+      "item": [
+        {
+          "name": "Register Candidate",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"P@ssw0rd!123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Candidate",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"P@ssw0rd!123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/forgot-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "forgot-password"]
+            }
+          }
+        },
+        {
+          "name": "Reset Password with OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"otpCode\": \"123456\",\n  \"newPassword\": \"NewP@ssw0rd!123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/reset-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "reset-password"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Identity Service (Admin)",
+      "item": [
+        {
+          "name": "Register Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Admin User\",\n  \"email\": \"admin@intervyo.com\",\n  \"password\": \"AdminP@ss123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@intervyo.com\",\n  \"password\": \"AdminP@ss123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/auth/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "auth", "dashboard"]
+            }
+          }
+        },
+        {
+          "name": "Deactivate User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{targetUserId}}/deactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users", "{{targetUserId}}", "deactivate"]
+            }
+          }
+        },
+        {
+          "name": "Promote User to Admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{targetUserId}}/promote",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users", "{{targetUserId}}", "promote"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assessment Service",
+      "item": [
+        {
+          "name": "Get Topics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/topics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "topics"]
+            }
+          }
+        },
+        {
+          "name": "Create Topic (ADMIN ONLY)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"C# Advanced\",\n  \"description\": \"Advanced concepts of .NET Core\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/topics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "topics"]
+            }
+          }
+        },
+        {
+          "name": "Get Questions by Topic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/topics/{{topicId}}/questions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "topics", "{{topicId}}", "questions"]
+            }
+          }
+        },
+        {
+          "name": "Create Question (ADMIN ONLY)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topicId\": \"{{topicId}}\",\n  \"text\": \"What is the use of the dynamic keyword?\",\n  \"difficultyLevel\": 2,\n  \"options\": [\n    { \"text\": \"It defers type checking to runtime\", \"isCorrect\": true },\n    { \"text\": \"It makes execution faster\", \"isCorrect\": false },\n    { \"text\": \"It avoids exceptions\", \"isCorrect\": false }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/questions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "questions"]
+            }
+          }
+        },
+        {
+          "name": "Start Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/attempts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "attempts"]
+            }
+          }
+        },
+        {
+          "name": "Submit Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    { \"questionId\": \"{{questionId}}\", \"selectedOptionIndex\": 0 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/attempts/{{attemptId}}/submit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "attempts", "{{attemptId}}", "submit"]
+            }
+          }
+        },
+        {
+          "name": "Get Result",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/attempts/{{attemptId}}/result",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "attempts", "{{attemptId}}", "result"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interview Service",
+      "item": [
+        {
+          "name": "Create Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicName\": \"Backend Developer\",\n  \"scheduledAt\": \"2026-04-10T10:00:00Z\",\n  \"questions\": [\n    { \"questionText\": \"What is the garbage collector?\", \"orderIndex\": 1 },\n    { \"questionText\": \"Explain dependency injection.\", \"orderIndex\": 2 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Get Session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions/{{sessionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions", "{{sessionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get User Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions/user/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions", "user", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Submit Response",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionId\": \"{{questionId}}\",\n  \"responseText\": \"CQRS separates read and update operations...\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions/{{sessionId}}/responses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions", "{{sessionId}}", "responses"]
+            }
+          }
+        },
+        {
+          "name": "Add Feedback (ADMIN ONLY)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"overallRating\": 5,\n  \"comments\": \"Candidate is excellent overall.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions/{{sessionId}}/feedback",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions", "{{sessionId}}", "feedback"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscription Service",
+      "item": [
+        {
+          "name": "Get Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/plans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "plans"]
+            }
+          }
+        },
+        {
+          "name": "Get My Subscription",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/my/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "my", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Subscribe",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"planId\": \"{{planId}}\",\n  \"email\": \"jane@example.com\",\n  \"fullName\": \"Jane Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/subscribe",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "subscribe"]
+            }
+          }
+        },
+        {
+          "name": "Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"planId\": \"{{planId}}\",\n  \"email\": \"jane@example.com\",\n  \"fullName\": \"Jane Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "checkout"]
+            }
+          }
+        },
+        {
+          "name": "Razorpay Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Razorpay-Signature", "value": "mock_signature_hash" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"payment.captured\",\n  \"payload\": {\n    \"payment\": {\n      \"entity\": {\n        \"order_id\": \"order_mock123\",\n        \"notes\": {\n          \"user_id\": \"{{userId}}\",\n          \"plan_id\": \"{{planId}}\",\n          \"email\": \"jane@example.com\",\n          \"full_name\": \"Jane Doe\"\n        }\n      }\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/webhook",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "webhook"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"email\": \"jane@example.com\",\n  \"fullName\": \"Jane Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "cancel"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics Service",
+      "item": [
+        {
+          "name": "Get User Performance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/performance/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "performance", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Topic Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/topics/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "topics", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Record Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\",\n  \"score\": 85\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/record-attempt",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "record-attempt"]
+            }
+          }
+        },
+        {
+          "name": "Log Activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"activityType\": \"Interview Completed\",\n  \"description\": \"User completed Python interview.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/log",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "log"]
+            }
+          }
+        },
+        {
+          "name": "Get Activity Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/activity/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "activity", "{{userId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "INSERT_TOKEN_HERE",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "INSERT_USER_ID",
+      "type": "string"
+    },
+    {
+      "key": "topicId",
+      "value": "INSERT_TOPIC_ID",
+      "type": "string"
+    },
+    {
+      "key": "questionId",
+      "value": "INSERT_QUESTION_ID",
+      "type": "string"
+    },
+    {
+      "key": "attemptId",
+      "value": "INSERT_ATTEMPT_ID",
+      "type": "string"
+    },
+    {
+      "key": "sessionId",
+      "value": "INSERT_SESSION_ID",
+      "type": "string"
+    },
+    {
+      "key": "planId",
+      "value": "INSERT_PLAN_ID",
+      "type": "string"
+    },
+    {
+      "key": "targetUserId",
+      "value": "INSERT_TARGET_USER_ID",
+      "type": "string"
+    }
+  ]
+}

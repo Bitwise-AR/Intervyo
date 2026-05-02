@@ -1,0 +1,78 @@
+<section class="overview-page">
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Management Overview</p>
+      <h1>Dashboard</h1>
+    </div>
+    <a routerLink="/admin/assessments" class="primary-link">View Assessments</a>
+  </div>
+
+  <div *ngIf="error" class="notice error">{{ error }}</div>
+  <div *ngIf="loading" class="notice">Loading admin overview...</div>
+
+  <ng-container *ngIf="!loading && !error">
+    <div class="stats-grid">
+      <article class="stat-card violet">
+        <span>Total Users</span>
+        <strong>{{ stats.totalUsers }}</strong>
+        <p>Registered accounts in Identity DB</p>
+      </article>
+      <article class="stat-card pink">
+        <span>Assessments</span>
+        <strong>{{ stats.activeAssessments }}</strong>
+        <p>Published topics available to candidates</p>
+      </article>
+      <article class="stat-card gold">
+        <span>Admins</span>
+        <strong>{{ stats.admins }}</strong>
+        <p>Users with admin privileges</p>
+      </article>
+      <article class="stat-card red">
+        <span>Deactivated</span>
+        <strong>{{ stats.deactivated }}</strong>
+        <p>Accounts blocked from login</p>
+      </article>
+    </div>
+
+    <div class="overview-grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Analytics</p>
+            <h2>Assessment Health</h2>
+          </div>
+          <a routerLink="/admin/assessments">Open</a>
+        </div>
+        <div class="analytics-bars">
+          <div *ngFor="let topic of topics.slice(0, 5)">
+            <span>{{ topic.name }}</span>
+            <strong>{{ getQuestionCount(topic) }} questions</strong>
+            <div class="bar"><i [style.width.%]="getQuestionCount(topic) ? 100 : 8"></i></div>
+          </div>
+          <div *ngIf="topics.length === 0" class="empty">No assessments created yet.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Activity</p>
+            <h2>Recent Activity</h2>
+          </div>
+          <a routerLink="/admin/users">Manage</a>
+        </div>
+        <div class="recent-list">
+          <article *ngFor="let activity of recentActivity" [class.alert]="isProctorActivity(activity)">
+            <span>{{ getActivityUser(activity).charAt(0) }}</span>
+            <div>
+              <strong>{{ formatActivityType(activity.activityType) }}</strong>
+              <small>{{ getActivityUser(activity) }} - {{ activity.description }}</small>
+            </div>
+            <em [class.inactive]="isProctorActivity(activity)">{{ activity.timestamp | date:'shortTime' }}</em>
+          </article>
+          <div *ngIf="recentActivity.length === 0" class="empty">No activity recorded yet.</div>
+        </div>
+      </section>
+    </div>
+  </ng-container>
+</section>

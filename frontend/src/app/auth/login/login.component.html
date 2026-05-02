@@ -1,0 +1,156 @@
+<div class="login-container">
+  <!-- LEFT PANEL – Form -->
+  <div class="login-left">
+    <!-- Decorative elements -->
+    <div class="decor-shape decor-shape-1"></div>
+    <div class="decor-shape decor-shape-2"></div>
+    <div class="decor-dot decor-dot-1"></div>
+    <div class="decor-dot decor-dot-2"></div>
+
+    <div class="login-card">
+      <!-- Brand -->
+      <div class="brand-logo">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <span class="brand-name">MockMaster</span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="login-heading">Welcome Back!</h1>
+      <p class="login-subtitle">Ready to crush your next interview?</p>
+
+      <!-- OAuth Buttons -->
+      <div class="oauth-row">
+        <button type="button" class="oauth-btn oauth-btn-google" (click)="loginWithOAuth('Google')">
+          <svg viewBox="0 0 48 48" width="18" height="18">
+            <path fill="#fbc02d" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 0-4.087 7.368l6.19 4.8C41.018 36.815 44 30.706 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+            <path fill="#e53935" d="m6.306 14.691 6.571 4.819C14.777 15.539 18.995 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+            <path fill="#4caf50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-4.8c-2.008 1.371-4.498 2.192-7.219 2.192-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+            <path fill="#1565c0" d="M43.611 20.083L43.595 20H24v8h11.303c-.792 2.237-2.231 4.166-4.088 5.368l6.19 4.8C39.467 40.063 44 32.548 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+          </svg>
+          Google
+        </button>
+        <button type="button" class="oauth-btn oauth-btn-github" (click)="loginWithOAuth('GitHub')">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/>
+          </svg>
+          GitHub
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-text">OR USE EMAIL</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="error" class="error-box">{{ error }}</div>
+
+      <!-- Form -->
+      <form (ngSubmit)="login()">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" [(ngModel)]="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <label class="form-label" style="margin-bottom:0">Password</label>
+            <a class="forgot-link" (click)="forgotPassword()">Forgot?</a>
+          </div>
+          <div class="password-input-wrapper">
+            <input [type]="showPassword ? 'text' : 'password'" class="form-input" [(ngModel)]="password" name="password" placeholder="••••••••" required>
+            <button type="button" class="password-toggle" (click)="showPassword = !showPassword">
+              <span class="material-symbols-outlined">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="loading">
+          <span *ngIf="loading">Signing in...</span>
+          <span *ngIf="!loading">Sign In</span>
+          <span *ngIf="!loading" class="arrow">→</span>
+        </button>
+      </form>
+      
+      <p class="login-footer">
+        New here? <a routerLink="/auth/register">Create account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL – Hero -->
+  <div class="login-right">
+    <!-- Glow effects -->
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-decor-corner"></div>
+
+    <div class="hero-content">
+      <!-- Floating UI Card -->
+      <div class="hero-floating-card">
+        <span class="ai-badge">AI FEEDBACK ON</span>
+
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+
+        <div class="card-lines">
+          <div class="card-line card-line-1"></div>
+          <div class="card-line card-line-2"></div>
+          <div class="card-line card-line-3"></div>
+          <div class="card-line card-line-4"></div>
+        </div>
+
+        <!-- Confidence Score Widget -->
+        <div class="confidence-widget">
+          <div class="confidence-label">
+            <span class="confidence-dot"></span>
+            CONFIDENCE SCORE
+          </div>
+          <div class="confidence-bar">
+            <div class="confidence-fill"></div>
+            <div class="confidence-thumb"></div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <div class="card-action-btn card-action-btn-1"></div>
+          <div class="card-action-btn card-action-btn-2"></div>
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <h2 class="hero-tagline">Sharpen your edge.</h2>
+      <p class="hero-desc">Master behavioral questions and technical challenges with our real-time AI simulation coach.</p>
+
+      <!-- Stats badge -->
+      <div class="hero-stats-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        10,000+ Mock Interviews Daily
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="forgot-backdrop" *ngIf="forgotOpen" (click)="closeForgotPassword()">
+  <section class="forgot-modal" (click)="$event.stopPropagation()" aria-label="Forgot password">
+    <button type="button" class="forgot-close" (click)="closeForgotPassword()" aria-label="Close">x</button>
+    <div class="forgot-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 1 4 5v6c0 5 3.4 9.74 8 11 4.6-1.26 8-6 8-11V5l-8-4zm1 12.73V17h-2v-3.27A2 2 0 1 1 13 13.73z"/></svg>
+    </div>
+    <h2>Reset password</h2>
+    <p>We'll send a one-time password to your email. Use it on the next page to create a new password.</p>
+    <label class="forgot-field">
+      Email address
+      <input type="email" name="forgotEmail" [(ngModel)]="forgotEmail" placeholder="you@example.com" autocomplete="email">
+    </label>
+    <div class="forgot-message" *ngIf="forgotMessage">{{ forgotMessage }}</div>
+    <button type="button" class="forgot-submit" (click)="sendResetOtp()" [disabled]="forgotLoading">
+      {{ forgotLoading ? 'Sending OTP...' : 'Send OTP' }}
+    </button>
+  </section>
+</div>

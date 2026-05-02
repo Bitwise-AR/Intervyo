@@ -1,0 +1,61 @@
+<section class="payment-page">
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Revenue</p>
+      <h1>Payment History</h1>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="notice error">{{ error }}</div>
+  <div *ngIf="loading" class="notice">Loading payment history...</div>
+
+  <ng-container *ngIf="!loading && !error">
+    <div class="stats-grid">
+      <article class="stat-card violet">
+        <span>Total Generated</span>
+        <strong>{{ totalAmountGenerated | currency:'INR':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="stat-card gold">
+        <span>Premium Users</span>
+        <strong>{{ premiumUsersCount }}</strong>
+      </article>
+      <article class="stat-card pink">
+        <span>Payments</span>
+        <strong>{{ payments.length }}</strong>
+      </article>
+    </div>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let payment of payments">
+            <td>
+              <strong>{{ getUser(payment)?.fullName || 'Unknown user' }}</strong>
+              <small>{{ getUser(payment)?.email || payment.userId }}</small>
+            </td>
+            <td>{{ payment.planName }}</td>
+            <td>{{ payment.amount | currency:'INR':'symbol':'1.0-0' }}</td>
+            <td>
+              <span class="status" 
+                [class.cancelled]="payment.status === 'Cancelled'"
+                [class.pending]="payment.status === 'Pending'">
+                {{ payment.status }}
+              </span>
+            </td>
+            <td>{{ payment.paymentDate | date:'medium' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="payments.length === 0" class="empty">No payment records found.</div>
+    </section>
+  </ng-container>
+</section>

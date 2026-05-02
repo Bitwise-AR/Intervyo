@@ -1,0 +1,148 @@
+.history-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: #a43073;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.history-title h1 {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.history-title p {
+  color: #494454;
+  font-weight: 700;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  background: #fff;
+  border: 2px solid #1e293b;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #1e293b;
+  padding: 0.7rem 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tabs button:hover,
+.tabs button.active {
+  background: #6b38d4;
+  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #1e293b;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.history-empty {
+  background: #fff;
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #1e293b;
+  color: #64748b;
+  font-weight: 900;
+  padding: 1.25rem;
+}
+
+.history-card {
+  position: relative;
+  background: #fff;
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #1e293b;
+  padding: 1.25rem;
+  transition: all 0.18s ease;
+}
+
+.history-card:hover {
+  transform: translate(-3px, -3px) rotate(1deg);
+  box-shadow: 9px 9px 0 #1e293b;
+}
+
+.history-card.interview {
+  background: #e9ddff;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.type-chip {
+  background: #ffd8e7;
+  border: 1px solid #1e293b;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.date {
+  color: #494454;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.score-ring {
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 2px solid #1e293b;
+  border-radius: 50%;
+  background: #ffdcbb;
+  box-shadow: 4px 4px 0 #1e293b;
+  display: grid;
+  place-items: center;
+  margin: 1.25rem 0;
+}
+
+.score-ring strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.score-ring span {
+  font-weight: 800;
+  margin-top: -1rem;
+}
+
+.history-card h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.history-card p,
+.history-card li {
+  color: #494454;
+  font-weight: 700;
+}
+
+ul {
+  padding-left: 1.2rem;
+  margin-bottom: 0;
+}

@@ -1,0 +1,155 @@
+.payment-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #6b38d4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  font-size: 0.74rem;
+}
+
+h1 {
+  margin: 0;
+  color: #1e293b;
+  font: 900 2.2rem / 1.1 'Outfit', sans-serif;
+}
+
+.notice,
+.stat-card,
+.table-card {
+  background: #fff;
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #1e293b;
+}
+
+.notice {
+  padding: 1rem;
+  font-weight: 900;
+}
+
+.notice.error {
+  background: #ffdad6;
+  color: #93000a;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  padding: 1.25rem;
+}
+
+.stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.stat-card strong {
+  color: #1e293b;
+  font: 900 2rem 'Outfit', sans-serif;
+}
+
+.stat-card.violet {
+  background: #e9ddff;
+}
+
+.stat-card.gold {
+  background: #ffdcbb;
+}
+
+.stat-card.pink {
+  background: #ffd8e7;
+}
+
+.table-card {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+td {
+  color: #1e293b;
+  font-weight: 800;
+}
+
+td strong,
+td small {
+  display: block;
+}
+
+td small {
+  max-width: 280px;
+  overflow: hidden;
+  color: #64748b;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  padding: 0.25rem 0.65rem;
+  border: 2px solid #1e293b;
+  border-radius: 999px;
+  background: #bbf7d0;
+  color: #166534;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.status.cancelled {
+  background: #ffdad6;
+  color: #93000a;
+}
+
+.status.pending {
+  background: #fef08a;
+  color: #854d0e;
+}
+
+.empty {
+  padding: 1rem;
+  color: #64748b;
+  font-weight: 900;
+}
+
+@media (max-width: 760px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

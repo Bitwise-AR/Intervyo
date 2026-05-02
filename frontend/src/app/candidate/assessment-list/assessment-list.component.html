@@ -1,0 +1,54 @@
+<section class="catalog-page">
+  <div class="catalog-toolbar">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24"><path d="M9.5 3a6.5 6.5 0 015.16 10.45l4.45 4.44-1.42 1.42-4.44-4.45A6.5 6.5 0 119.5 3zm0 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/></svg>
+      <input [(ngModel)]="searchTerm" type="search" placeholder="Search assessments...">
+    </label>
+    <label class="filter-select">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16v2H4V7zm4 4h8v2H8v-2zm3 4h2v2h-2v-2z"/></svg>
+      <select [(ngModel)]="difficultyFilter" aria-label="Difficulty filter">
+        <option value="all">All Difficulty</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="catalog-hero">
+    <p class="eyebrow">Assessments</p>
+    <h1>Assessments Catalog</h1>
+    <p>Master your next interview with industry-standard mock exams powered by AI. Choose your path and start practice.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading-card">Loading assessments...</div>
+
+  <div *ngIf="!loading" class="catalog-grid">
+    <article *ngFor="let topic of filteredTopics" class="catalog-card">
+      <div class="card-art" [ngClass]="topic.theme">
+        <div class="cover-tile">{{ topic.icon }}</div>
+      </div>
+      <div class="card-body">
+        <div class="title-row">
+          <h2>{{ topic.name }}</h2>
+          <span class="difficulty" [ngClass]="topic.difficulty.toLowerCase()">{{ topic.difficulty }}</span>
+        </div>
+        <p>{{ topic.description }}</p>
+        <div class="card-footer">
+          <div class="question-count">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14h2V5h14v14H9v2h10c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 7h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
+            <span>{{ topic.questions }}<br>Questions</span>
+          </div>
+          <button (click)="startAssessment(topic.id)" class="start-btn">Start<br>Test</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div *ngIf="!loading && filteredTopics.length === 0" class="loading-card">No assessments match this filter.</div>
+
+  <button class="custom-test-btn">
+    <span>+</span>
+    Custom Test
+  </button>
+</section>

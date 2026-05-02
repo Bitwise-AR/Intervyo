@@ -1,0 +1,88 @@
+<section class="users-page">
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Admin Console</p>
+      <h1>User Management</h1>
+    </div>
+    <a routerLink="/admin/create-assessment" class="create-link">
+      <span class="material-symbols-outlined">add</span>
+      Create Assessment
+    </a>
+  </div>
+
+  <div class="toolbar-card">
+    <label class="search-control">
+      <span class="material-symbols-outlined">search</span>
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="applyFilter()"
+        placeholder="Search registered users..."
+      >
+    </label>
+    <div class="toolbar-stat">
+      <span>Total Registered</span>
+      <strong>{{ users.length }}</strong>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="empty-state error">{{ error }}</div>
+
+  <div class="users-card">
+    <div *ngIf="loading" class="empty-state">Loading users database...</div>
+
+    <div *ngIf="!loading" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers; trackBy: trackByUserId">
+            <td>
+              <div class="user-cell">
+                <span class="avatar">{{ (user.fullName || user.email).charAt(0) }}</span>
+                <div>
+                  <strong>{{ user.fullName }}</strong>
+                  <small>{{ user.email }}</small>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="chip" [ngClass]="isAdmin(user) ? 'admin' : 'candidate'">
+                {{ isAdmin(user) ? 'Admin' : 'Candidate' }}
+              </span>
+            </td>
+            <td>
+              <span class="chip" [ngClass]="user.status === 'Active' ? 'active' : 'inactive'">{{ user.status }}</span>
+            </td>
+            <td>{{ user.createdAt | date:'mediumDate' }}</td>
+            <td>
+              <div class="actions">
+                <button type="button" *ngIf="!isAdmin(user)" (click)="promote(user)" [disabled]="workingUserId === user.id">
+                  Promote
+                </button>
+                <button type="button" *ngIf="user.status === 'Active'" (click)="deactivate(user)" class="warning" [disabled]="workingUserId === user.id">
+                  Deactivate
+                </button>
+                <button type="button" *ngIf="user.status === 'Deactivated'" (click)="activate(user)" class="success" [disabled]="workingUserId === user.id">
+                  Activate
+                </button>
+                <button type="button" (click)="remove(user)" class="danger" [disabled]="workingUserId === user.id">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="filteredUsers.length === 0" class="empty-state">No users match the current search.</div>
+    </div>
+  </div>
+</section>

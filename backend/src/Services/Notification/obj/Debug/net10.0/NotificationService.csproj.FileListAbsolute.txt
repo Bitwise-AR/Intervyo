@@ -1,0 +1,66 @@
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\appsettings.Development.json
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\appsettings.json
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.staticwebassets.endpoints.json
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.exe
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.deps.json
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.runtimeconfig.json
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.dll
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.pdb
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+e:\Intervyo\backend\src\Services\NotificationService\bin\Debug\net10.0\Microsoft.OpenApi.dll
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.csproj.AssemblyReference.cache
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\rpswa.dswa.cache.json
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.GeneratedMSBuildEditorConfig.editorconfig
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.AssemblyInfoInputs.cache
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.AssemblyInfo.cs
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.csproj.CoreCompileInputs.cache
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.MvcApplicationPartsAssemblyInfo.cs
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.MvcApplicationPartsAssemblyInfo.cache
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\rjimswa.dswa.cache.json
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\scopedcss\bundle\NotificationService.styles.css
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.build.json
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.build.json.cache
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.development.json
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\swae.build.ex.cache
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\Notifica.A960C9D4.Up2Date
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.dll
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\refint\NotificationService.dll
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.pdb
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.genruntimeconfig.cache
+e:\Intervyo\backend\src\Services\NotificationService\obj\Debug\net10.0\ref\NotificationService.dll
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\appsettings.Development.json
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\appsettings.json
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.staticwebassets.endpoints.json
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.exe
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.deps.json
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.runtimeconfig.json
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.dll
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\NotificationService.pdb
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
+E:\Intervyo new\backend\src\Services\NotificationService\bin\Debug\net10.0\Microsoft.OpenApi.dll
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.csproj.AssemblyReference.cache
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\rpswa.dswa.cache.json
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.GeneratedMSBuildEditorConfig.editorconfig
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.AssemblyInfoInputs.cache
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.AssemblyInfo.cs
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.csproj.CoreCompileInputs.cache
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.MvcApplicationPartsAssemblyInfo.cs
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.MvcApplicationPartsAssemblyInfo.cache
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\rjimswa.dswa.cache.json
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\scopedcss\bundle\NotificationService.styles.css
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.build.json
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.build.json.cache
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.development.json
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\swae.build.ex.cache
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\Notifica.A960C9D4.Up2Date
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.dll
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\refint\NotificationService.dll
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.pdb
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\NotificationService.genruntimeconfig.cache
+E:\Intervyo new\backend\src\Services\NotificationService\obj\Debug\net10.0\ref\NotificationService.dll

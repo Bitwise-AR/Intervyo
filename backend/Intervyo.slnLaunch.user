@@ -1,0 +1,56 @@
+[
+  {
+    "Name": "All Services",
+    "Projects": [
+      {
+        "Path": "src\\ApiGateway\\ApiGateway.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\Services\\Analytics\\AnalyticsService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\Services\\Assessment\\AssessmentService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\Services\\Identity\\IdentityService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\Services\\Interview\\InterviewService.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\Services\\Subscription\\SubscriptionService.csproj",
+        "Action": "Start"
+      }
+    ]
+  },
+  {
+    "Name": "All Tests",
+    "Projects": [
+      {
+        "Path": "tests\\AnalyticsService.Tests\\AnalyticsService.Tests.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "tests\\AssessmentService.Tests\\AssessmentService.Tests.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "tests\\InterviewService.Tests\\InterviewService.Tests.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "tests\\SubscriptionService.Tests\\SubscriptionService.Tests.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

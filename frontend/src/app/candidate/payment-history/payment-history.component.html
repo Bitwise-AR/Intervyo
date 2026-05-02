@@ -1,0 +1,87 @@
+<section class="billing-page">
+  <div class="billing-title">
+    <p class="eyebrow">Billing</p>
+    <h1>Plans & Payment History</h1>
+    <p>Manage your premium access and review receipts.</p>
+  </div>
+
+  <div class="plans-grid">
+    <div class="plan-card free-plan">
+      <h2>Free Plan</h2>
+      <p class="price">Rs 0<span>/mo</span></p>
+
+      <ul>
+        <li>Basic Assessments</li>
+        <li>Limited AI Feedback</li>
+        <li>Community Support</li>
+      </ul>
+
+      <button class="btn-secondary w-full" [disabled]="!isPremium" (click)="cancelSubscription()" style="margin-top: auto; border: 2px solid #1e293b; background: transparent; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 800; color: #1e293b; cursor: pointer;">{{ isPremium ? 'Cancel Premium' : 'Current Plan' }}</button>
+    </div>
+
+    <div class="plan-card premium-monthly">
+      <div class="star"></div>
+      <h2>Premium Monthly</h2>
+      <p class="price">Rs 499<span>/mo</span></p>
+
+      <ul>
+        <li>Unlimited Standard Assessments</li>
+        <li>Unlimited AI Mock Interviews</li>
+        <li>Upload Resume Context</li>
+        <li>Strict JD Alignment</li>
+      </ul>
+
+      <button class="btn-primary w-full" (click)="upgrade(monthlyPlanId, 499, 'Premium Monthly')" [disabled]="isPremium">{{ isCurrentPlan(monthlyPlanId) ? 'Current Plan' : isPremium ? 'Premium Active' : 'Upgrade Now' }}</button>
+    </div>
+
+    <div class="plan-card premium-yearly">
+      <h2>Premium Yearly</h2>
+      <p class="price">Rs 4999<span>/yr</span></p>
+
+      <ul>
+        <li>All Premium Monthly Features</li>
+        <li>Save 2 months cost</li>
+        <li>Priority Support</li>
+      </ul>
+
+      <button class="btn-primary w-full" (click)="upgrade(yearlyPlanId, 4999, 'Premium Yearly')" [disabled]="isPremium">{{ isCurrentPlan(yearlyPlanId) ? 'Current Plan' : isPremium ? 'Premium Active' : 'Upgrade Now' }}</button>
+    </div>
+  </div>
+
+  <div class="history-card">
+    <h2>Payment History</h2>
+
+    <div *ngIf="loading" class="empty-state">Loading your receipts...</div>
+    <div *ngIf="!loading && history.length === 0" class="empty-state">No payments found.</div>
+
+    <div *ngIf="!loading && history.length > 0" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Transaction ID</th>
+            <th>Plan</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of history">
+            <td>{{ record.date | date:'mediumDate' }}</td>
+            <td class="mono">{{ record.id }}</td>
+            <td>{{ record.plan }}</td>
+            <td>Rs {{ record.amount }}</td>
+            <td>
+              <span class="status-chip" 
+                [class.confirmed]="record.status === 'Confirmed'"
+                [class.cancelled]="record.status === 'Cancelled'"
+                [class.pending]="record.status === 'Pending'">
+                {{ record.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,452 @@
+{
+  "info": {
+    "name": "Intervyo Microservices Negative Testing",
+    "description": "Collection for negative API testing of Intervyo Microservices, checking validation, unauthorized access, and invalid inputs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Identity Service (Negative)",
+      "item": [
+        {
+          "name": "Register - Empty Body",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register - Missing Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Jane Doe\",\n  \"password\": \"P@ssw0rd!123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login - Wrong Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"WrongPassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Invalid Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nonexistent@example.com\",\n  \"password\": \"P@ssw0rd!123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Deactivated User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"P@ssw0rd!123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Deactivate User - Unauthorized",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{targetUserId}}/deactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users", "{{targetUserId}}", "deactivate"]
+            }
+          }
+        },
+        {
+          "name": "Promote User - Unauthorized",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/users/{{targetUserId}}/promote",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "users", "{{targetUserId}}", "promote"]
+            }
+          }
+        },
+        {
+          "name": "Profile - Unauthorized (No Token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Reset Password - Invalid OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"otpCode\": \"000000\",\n  \"newPassword\": \"NewP@ssw0rd!123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/reset-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "reset-password"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assessment Service (Negative)",
+      "item": [
+        {
+          "name": "Create Topic - Unauthorized",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Unauthorized Topic\",\n  \"description\": \"Should not be created\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/topics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "topics"]
+            }
+          }
+        },
+        {
+          "name": "Get Questions - Invalid Topic ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/topics/invalid-topic-id/questions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "topics", "invalid-topic-id", "questions"]
+            }
+          }
+        },
+        {
+          "name": "Start Attempt - Missing Topic ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/attempts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "attempts"]
+            }
+          }
+        },
+        {
+          "name": "Start Attempt - Free Limit Reached",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/attempts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "attempts"]
+            }
+          }
+        },
+        {
+          "name": "Submit Attempt - Invalid Attempt ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    { \"questionId\": \"{{questionId}}\", \"selectedOptionIndex\": 0 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/assessments/attempts/invalid-attempt-id/submit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "assessments", "attempts", "invalid-attempt-id", "submit"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interview Service (Negative)",
+      "item": [
+        {
+          "name": "Create Session - Missing Scheduled Time",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicName\": \"Backend Developer\",\n  \"questions\": [\n    { \"questionText\": \"What is the garbage collector?\", \"orderIndex\": 1 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Get Session - Invalid Session ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions/invalid-session-id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions", "invalid-session-id"]
+            }
+          }
+        },
+        {
+          "name": "Submit Response - Invalid Session ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questionId\": \"{{questionId}}\",\n  \"responseText\": \"Invalid response...\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/interviews/sessions/invalid-session-id/responses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "interviews", "sessions", "invalid-session-id", "responses"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscription Service (Negative)",
+      "item": [
+        {
+          "name": "Subscribe - Invalid Plan ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"planId\": \"invalid-plan-id\",\n  \"email\": \"jane@example.com\",\n  \"fullName\": \"Jane Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/subscribe",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "subscribe"]
+            }
+          }
+        },
+        {
+          "name": "Checkout - Missing User ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planId\": \"{{planId}}\",\n  \"email\": \"jane@example.com\",\n  \"fullName\": \"Jane Doe\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/checkout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "checkout"]
+            }
+          }
+        },
+        {
+          "name": "Webhook - Invalid Signature",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Razorpay-Signature", "value": "invalid_signature_hash" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"payment.captured\",\n  \"payload\": {\n    \"payment\": {\n      \"entity\": {\n        \"order_id\": \"order_mock123\"\n      }\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/subscriptions/webhook",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "subscriptions", "webhook"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics Service (Negative)",
+      "item": [
+        {
+          "name": "Get User Performance - Invalid User ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/performance/invalid-user-id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "performance", "invalid-user-id"]
+            }
+          }
+        },
+        {
+          "name": "Record Attempt - Invalid Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\",\n  \"score\": 150\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/record-attempt",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "record-attempt"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "INSERT_TOKEN_HERE",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "INSERT_USER_ID",
+      "type": "string"
+    },
+    {
+      "key": "topicId",
+      "value": "INSERT_TOPIC_ID",
+      "type": "string"
+    },
+    {
+      "key": "questionId",
+      "value": "INSERT_QUESTION_ID",
+      "type": "string"
+    },
+    {
+      "key": "attemptId",
+      "value": "INSERT_ATTEMPT_ID",
+      "type": "string"
+    },
+    {
+      "key": "sessionId",
+      "value": "INSERT_SESSION_ID",
+      "type": "string"
+    },
+    {
+      "key": "planId",
+      "value": "INSERT_PLAN_ID",
+      "type": "string"
+    },
+    {
+      "key": "targetUserId",
+      "value": "INSERT_TARGET_USER_ID",
+      "type": "string"
+    }
+  ]
+}

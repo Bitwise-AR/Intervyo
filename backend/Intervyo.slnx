@@ -1,0 +1,18 @@
+<Solution>
+  <Project Path="src/ApiGateway/ApiGateway.csproj" />
+  <Folder Name="/Services/">
+    <Project Path="src/Services/Analytics/AnalyticsService.csproj" />
+    <Project Path="src/Services/Assessment/AssessmentService.csproj" />
+    <Project Path="src/Services/Identity/IdentityService.csproj" />
+    <Project Path="src/Services/Interview/InterviewService.csproj" />
+    <Project Path="src/Services/Notification/Notification.csproj" />
+    <Project Path="src/Services/Subscription/SubscriptionService.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AnalyticsService.Tests/AnalyticsService.Tests.csproj" />
+    <Project Path="tests/AssessmentService.Tests/AssessmentService.Tests.csproj" />
+    <Project Path="tests/IdentityService.Tests/IdentityService.Tests.csproj" />
+    <Project Path="tests/InterviewService.Tests/InterviewService.Tests.csproj" />
+    <Project Path="tests/SubscriptionService.Tests/SubscriptionService.Tests.csproj" />
+  </Folder>
+</Solution>

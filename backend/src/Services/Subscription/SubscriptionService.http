@@ -1,0 +1,35 @@
+@SubscriptionService_HostAddress = http://localhost:5244
+
+GET {{SubscriptionService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{SubscriptionService_HostAddress}}/api/subscriptions/plans
+
+###
+
+POST {{SubscriptionService_HostAddress}}/api/subscriptions/subscribe
+Content-Type: application/json
+
+{
+  "userId": "guid-here",
+  "planId": "guid-here",
+  "email": "user@example.com",
+  "fullName": "User Name"
+}
+
+###
+
+GET {{SubscriptionService_HostAddress}}/api/subscriptions/my/guid-here
+
+###
+
+POST {{SubscriptionService_HostAddress}}/api/subscriptions/cancel
+Content-Type: application/json
+
+{
+  "userId": "guid-here",
+  "email": "user@example.com",
+  "fullName": "User Name"
+}

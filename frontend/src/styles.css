@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-jakarta;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-outfit font-bold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white border-2 border-[#1E293B] shadow-hard-sm px-6 py-3 rounded-[12px] font-outfit text-lg font-bold transition-all transform hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-hard-md active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-hover;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-white border-2 border-[#1E293B] shadow-hard-sm px-6 py-3 rounded-[12px] font-outfit text-lg font-bold transition-all transform hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-hard-md active:translate-x-[2px] active:translate-y-[2px] active:shadow-hard-hover;
+  }
+  .card {
+    @apply bg-white border-2 border-[#1E293B] shadow-hard-md rounded-[12px] p-6 transition-transform hover:rotate-1 hover:scale-[1.02];
+  }
+  .input-field {
+    @apply bg-[#FFFDF5] border-2 border-[#1E293B] rounded-[8px] p-3 w-full transition-all focus:outline-none focus:border-primary focus:shadow-hard-sm;
+  }
+}
+
+button,
+a,
+.card {
+  will-change: transform;
+}
+
+button:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none !important;
+  box-shadow: 2px 2px 0 #1E293B !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

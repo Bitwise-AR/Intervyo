@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Outfit:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#fc79bd",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#f3ebf8",
+                    "inverse-on-surface": "#f5eefb",
+                    "surface-dim": "#ded7e4",
+                    "tertiary-container": "#a76500",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#d0bcff",
+                    "surface": "#fef7ff",
+                    "secondary": "#a43073",
+                    "primary-fixed": "#e9ddff",
+                    "outline": "#7b7486",
+                    "surface-container-highest": "#e7e0ed",
+                    "surface-container-high": "#ede5f3",
+                    "surface-container-low": "#f8f1fe",
+                    "error": "#ba1a1a",
+                    "primary-container": "#8455ef",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#1d1a23",
+                    "secondary-fixed": "#ffd8e7",
+                    "on-primary-container": "#fffbff",
+                    "surface-tint": "#6d3bd7",
+                    "on-secondary-fixed": "#3d0026",
+                    "secondary-fixed-dim": "#ffafd3",
+                    "primary": "#6b38d4",
+                    "on-primary-fixed-variant": "#5516be",
+                    "on-background": "#1d1a23",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#322f39",
+                    "surface-variant": "#e7e0ed",
+                    "tertiary-fixed-dim": "#ffb869",
+                    "surface-bright": "#fef7ff",
+                    "on-tertiary-fixed": "#2c1700",
+                    "on-tertiary-fixed-variant": "#673d00",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#494454",
+                    "tertiary-fixed": "#ffdcbb",
+                    "on-error": "#ffffff",
+                    "background": "#fef7ff",
+                    "on-primary-fixed": "#23005c",
+                    "on-secondary-container": "#76014e",
+                    "on-secondary-fixed-variant": "#85145a",
+                    "tertiary": "#855000",
+                    "outline-variant": "#cbc3d7",
+                    "primary-fixed-dim": "#d0bcff",
+                    "on-tertiary-container": "#fffbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "xl": "80px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "button": ["Outfit"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "h1": ["Outfit"],
+                    "h3": ["Outfit"],
+                    "h2": ["Outfit"],
+                    "display-xl": ["Outfit"]
+            },
+            "fontSize": {
+                    "button": ["18px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "h1": ["48px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                    "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                    "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .neo-brutal-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(30, 41, 59, 1);
+        }
+        .neo-brutal-shadow-lg {
+            box-shadow: 6px 6px 0px 0px rgba(30, 41, 59, 1);
+        }
+        .dot-pattern {
+            background-image: radial-gradient(#cbc3d7 1px, transparent 1px);
+            background-size: 12px 12px;
+        }
+        .diagonal-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(30,41,59,1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-12 py-4 w-full bg-white border-b-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tighter text-slate-900 uppercase">AssessMaster</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-sans font-bold text-violet-600 border-b-2 border-violet-600 pb-1" href="#">Assessments</a>
+<a class="font-sans font-bold text-slate-600 hover:bg-slate-100 transition-transform hover:-translate-y-0.5 px-2 py-1" href="#">Dashboard</a>
+<a class="font-sans font-bold text-slate-600 hover:bg-slate-100 transition-transform hover:-translate-y-0.5 px-2 py-1" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="p-2 hover:bg-slate-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-slate-900" data-icon="notifications">notifications</span>
+</div>
+<div class="p-2 hover:bg-slate-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-slate-900" data-icon="settings">settings</span>
+</div>
+<div class="w-10 h-10 border-2 border-slate-900 bg-secondary-container rounded-full overflow-hidden neo-brutal-shadow">
+<img alt="Admin profile avatar" class="w-full h-full object-cover" data-alt="close up professional profile headshot of a diverse woman with a confident smile in modern business attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpjmTYirpWQ12p8aXk2lH6KkCHcU-YFXXk2mL8TcbrWq9gd168HxyE_lCqGFOnLaKizjCLfkTT74vk7CquUXEQh-xQQI7ENorpJd_DSjrpQDopPqEMoJLsJkthm_s4RaPfJH6xyUiMd3lqPx1aW9nVSQohKtYyFNq1zgnFZHH71VW2zGMia3sp_lC4sZzUs-FUCnXsZQj-Tp7vZlL0Gw7AoWNyYxiLvJ7WT-25OIq_3nQpxCUtK9RjpOAG5PY0Wsn2sL4TUtpvczc"/>
+</div>
+</div>
+</header>
+<main class="flex min-h-[calc(100vh-84px)]">
+<!-- Progress Sidebar -->
+<aside class="w-80 border-r-2 border-slate-900 bg-white p-8 dot-pattern flex flex-col gap-8">
+<div>
+<h2 class="font-h3 text-h3 mb-6 uppercase tracking-tight">Progress</h2>
+<div class="space-y-6">
+<!-- Step 1: Done -->
+<div class="flex items-center gap-4 group">
+<div class="w-10 h-10 flex items-center justify-center bg-green-400 border-2 border-slate-900 rounded-full neo-brutal-shadow">
+<span class="material-symbols-outlined text-white" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-slate-500 uppercase">Step 1</p>
+<p class="font-body-lg text-body-lg font-extrabold text-slate-900">General Info</p>
+</div>
+</div>
+<!-- Step 2: Active -->
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-violet-500 border-2 border-slate-900 rounded-full neo-brutal-shadow">
+<span class="material-symbols-outlined text-white" data-icon="quiz" data-weight="fill" style="font-variation-settings: 'FILL' 1;">quiz</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-violet-600 uppercase">Step 2</p>
+<p class="font-body-lg text-body-lg font-extrabold text-slate-900">Question Builder</p>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="flex items-center gap-4 opacity-50">
+<div class="w-10 h-10 flex items-center justify-center bg-white border-2 border-slate-400 rounded-full">
+<span class="material-symbols-outlined text-slate-400" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold text-slate-400 uppercase">Step 3</p>
+<p class="font-body-lg text-body-lg font-extrabold text-slate-400">Settings</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto p-6 bg-secondary-container border-2 border-slate-900 neo-brutal-shadow rounded-lg">
+<p class="font-label-bold text-label-bold text-on-secondary-container mb-2">PRO TIP</p>
+<p class="text-xs text-on-secondary-container font-medium">AI-Scored questions provide deeper insights into candidate logic and behavioral traits.</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 p-12 bg-surface-container-low overflow-y-auto">
+<div class="max-w-4xl mx-auto">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h1 class="font-display-xl text-display-xl text-slate-900 uppercase">Question Builder</h1>
+<p class="font-body-lg text-body-lg text-slate-600">Design your assessment framework by adding structured or open-ended questions.</p>
+</div>
+<button class="bg-violet-500 text-white font-button text-button px-8 py-4 border-2 border-slate-900 neo-brutal-shadow-lg hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] active:translate-y-0 active:translate-x-0 active:shadow-none transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        ADD NEW QUESTION
+                    </button>
+</div>
+<!-- Active Question Editor -->
+<div class="bg-white border-2 border-slate-900 neo-brutal-shadow-lg overflow-hidden mb-12 relative">
+<div class="h-4 bg-violet-600 border-b-2 border-slate-900 diagonal-stripes"></div>
+<div class="p-8">
+<div class="flex justify-between items-center mb-8">
+<span class="bg-secondary-container text-on-secondary-container font-label-bold text-label-bold px-4 py-1 rounded-full border-2 border-slate-900">QUESTION 02</span>
+<div class="flex gap-2">
+<button class="p-2 border-2 border-slate-900 bg-white hover:bg-slate-100 transition-all active:translate-y-0.5">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+<button class="p-2 border-2 border-slate-900 bg-white hover:bg-slate-100 transition-all active:translate-y-0.5">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+</div>
+<div class="space-y-8">
+<!-- Question Type Selector -->
+<div class="grid grid-cols-2 gap-4">
+<div class="cursor-pointer group">
+<div class="p-4 border-2 border-slate-900 bg-white neo-brutal-shadow group-hover:bg-violet-50 transition-colors flex items-center gap-4">
+<div class="w-12 h-12 bg-slate-100 border-2 border-slate-900 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-900" data-icon="list_alt">list_alt</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold uppercase">Multiple Choice</p>
+<p class="text-xs text-slate-500">Standard MCQ format</p>
+</div>
+<div class="ml-auto w-6 h-6 border-2 border-slate-900 rounded-full flex items-center justify-center">
+<!-- Not selected -->
+</div>
+</div>
+</div>
+<div class="cursor-pointer group">
+<div class="p-4 border-2 border-slate-900 bg-violet-100 neo-brutal-shadow group-hover:bg-violet-200 transition-colors flex items-center gap-4 border-l-[6px] border-l-violet-600">
+<div class="w-12 h-12 bg-violet-600 border-2 border-slate-900 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="psychology" data-weight="fill" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold uppercase">AI-Scored</p>
+<p class="text-xs text-slate-500">Natural language analysis</p>
+</div>
+<div class="ml-auto w-6 h-6 border-2 border-slate-900 rounded-full bg-violet-600 flex items-center justify-center">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Question Text Input -->
+<div class="space-y-2">
+<label class="font-label-bold text-label-bold text-slate-900 uppercase">Question Prompt</label>
+<textarea class="w-full p-4 border-2 border-slate-900 bg-[#FFFDF5] focus:outline-none focus:ring-0 focus:border-violet-600 focus:shadow-[4px_4px_0px_0px_rgba(109,59,215,1)] transition-all min-h-[120px] font-body-lg" placeholder="Describe the scenario or ask the question here..."></textarea>
+</div>
+<!-- AI Parameters (Dynamic Section) -->
+<div class="p-6 bg-slate-50 border-2 border-slate-900 dot-pattern rounded-lg">
+<h4 class="font-label-bold text-label-bold uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-violet-600" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                    AI Evaluation Criteria
+                                </h4>
+<div class="flex flex-wrap gap-3">
+<span class="bg-white border-2 border-slate-900 px-4 py-2 flex items-center gap-2 font-label-bold text-xs uppercase cursor-pointer hover:bg-violet-50 transition-all">
+                                        Problem Solving
+                                        <span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</span>
+<span class="bg-white border-2 border-slate-900 px-4 py-2 flex items-center gap-2 font-label-bold text-xs uppercase cursor-pointer hover:bg-violet-50 transition-all">
+                                        Communication
+                                        <span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</span>
+<button class="bg-violet-100 border-2 border-dashed border-slate-400 px-4 py-2 font-label-bold text-xs uppercase text-slate-600 hover:border-slate-900 transition-all">
+                                        + Add Criteria
+                                    </button>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t-2 border-slate-100 flex justify-end gap-4">
+<button class="font-button text-button px-6 py-2 text-slate-600 hover:text-slate-900 uppercase transition-all">Cancel</button>
+<button class="bg-violet-500 text-white font-button text-button px-10 py-3 border-2 border-slate-900 neo-brutal-shadow hover:-translate-y-0.5 active:translate-y-0.5 transition-all">
+                                SAVE QUESTION
+                            </button>
+</div>
+</div>
+</div>
+<!-- Preview List (Inactive States) -->
+<div class="space-y-4">
+<div class="bg-white border-2 border-slate-900 p-6 flex items-center gap-6 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+<div class="w-12 h-12 bg-green-100 border-2 border-slate-900 flex items-center justify-center font-bold text-xl">1</div>
+<div class="flex-1">
+<p class="font-label-bold text-xs text-slate-500 uppercase">Multiple Choice</p>
+<p class="font-bold text-slate-900">What is the correct syntax for a React functional component?</p>
+</div>
+<span class="material-symbols-outlined text-slate-400" data-icon="drag_indicator">drag_indicator</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button for Support -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-16 h-16 bg-secondary-container border-2 border-slate-900 rounded-full neo-brutal-shadow-lg flex items-center justify-center hover:-translate-y-1 hover:rotate-6 active:translate-y-0 transition-all group">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl group-hover:scale-110 transition-transform" data-icon="chat_bubble" data-weight="fill" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</button>
+</div>
+<!-- Background Elements -->
+<div class="fixed top-20 right-10 -z-10 w-32 h-32 bg-yellow-400 border-2 border-slate-900 rounded-full neo-brutal-shadow opacity-20"></div>
+<div class="fixed bottom-10 left-1/4 -z-10 w-24 h-24 bg-secondary-container border-2 border-slate-900 rotate-12 neo-brutal-shadow opacity-20"></div>
+</body></html>

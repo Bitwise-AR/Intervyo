@@ -1,0 +1,34 @@
+<section class="history-page">
+  <div class="history-title">
+    <p class="eyebrow">History</p>
+    <h1>Results & Feedback</h1>
+    <p>Review attempted test scores and AI mock interview feedback in one place.</p>
+  </div>
+
+  <div class="tabs">
+    <button [class.active]="activeTab === 'all'" (click)="setTab('all')">All</button>
+    <button [class.active]="activeTab === 'assessment'" (click)="setTab('assessment')">Assessments</button>
+    <button [class.active]="activeTab === 'interview'" (click)="setTab('interview')">Mock Interviews</button>
+  </div>
+
+  <div *ngIf="loading" class="history-empty">Loading your latest results...</div>
+  <div *ngIf="!loading && filteredItems.length === 0" class="history-empty">No attempted assessments or mock interview feedback yet.</div>
+
+  <div class="history-grid" *ngIf="!loading && filteredItems.length > 0">
+    <article *ngFor="let item of filteredItems" class="history-card" [class.interview]="item.kind === 'interview'">
+      <div class="card-top">
+        <span class="type-chip">{{ item.kind === 'assessment' ? 'Assessment' : 'Mock AI' }}</span>
+        <span class="date">{{ item.date | date:'mediumDate' }}</span>
+      </div>
+      <div class="score-ring">
+        <strong>{{ item.score }}</strong>
+        <span>{{ item.kind === 'assessment' ? '%' : '/10' }}</span>
+      </div>
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.summary }}</p>
+      <ul>
+        <li *ngFor="let detail of item.details">{{ detail }}</li>
+      </ul>
+    </article>
+  </div>
+</section>

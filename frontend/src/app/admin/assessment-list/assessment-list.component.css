@@ -1,0 +1,355 @@
+.assessment-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #6b38d4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  font-size: 0.74rem;
+}
+
+h1 {
+  margin: 0;
+  color: #1e293b;
+  font: 900 2.2rem / 1.1 'Outfit', sans-serif;
+}
+
+.create-link,
+.ghost-button,
+.solid-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.8rem;
+  padding: 0.65rem 1rem;
+  border: 2px solid #1e293b;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #1e293b;
+  font: 900 0.95rem 'Outfit', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.create-link {
+  gap: 0.45rem;
+  background: #ffd8e7;
+  color: #3d0026;
+}
+
+.create-link:hover,
+.ghost-button:hover,
+.solid-button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #1e293b;
+}
+
+.toolbar-card,
+.notice,
+.stats-panel,
+.assessment-card,
+.empty-results {
+  background: #fff;
+  border: 2px solid #1e293b;
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 #1e293b;
+}
+
+.toolbar-card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.search-control {
+  position: relative;
+  flex: 1;
+}
+
+.search-control span {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+}
+
+.search-control input {
+  width: 100%;
+  height: 100%;
+  min-height: 3rem;
+  border: 2px solid #1e293b;
+  border-radius: 10px;
+  background: #fffdf5;
+  padding: 0.75rem 1rem 0.75rem 2.7rem;
+  font: 700 0.95rem 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+}
+
+.toolbar-stat {
+  min-width: 170px;
+  padding: 0.7rem 1rem;
+  background: #ffdcbb;
+  border: 2px solid #1e293b;
+  border-radius: 10px;
+}
+
+.toolbar-stat span,
+.summary-card span,
+.metrics span,
+.stats-grid span {
+  display: block;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.toolbar-stat strong {
+  color: #1e293b;
+  font: 900 1.65rem 'Outfit', sans-serif;
+}
+
+.notice,
+.empty-results {
+  padding: 1rem;
+  font-weight: 900;
+}
+
+.notice.error {
+  background: #ffdad6;
+  color: #93000a;
+}
+
+.stats-panel {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.stats-panel h2 {
+  margin: 0;
+  color: #1e293b;
+  font: 900 1.45rem 'Outfit', sans-serif;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.stats-grid div,
+.metrics div {
+  padding: 0.85rem;
+  background: #f3ebf8;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.stats-grid strong {
+  display: block;
+  color: #1e293b;
+  font: 900 1.25rem 'Outfit', sans-serif;
+}
+
+.assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.create-card {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  color: #94a3b8;
+  text-decoration: none;
+  border: 3px dashed #cbd5e1;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.create-card span {
+  width: 4rem;
+  height: 4rem;
+  display: grid;
+  place-items: center;
+  border: 3px solid #cbd5e1;
+  border-radius: 50%;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.create-card h2,
+.assessment-card h2 {
+  margin: 0;
+  color: #1e293b;
+  font: 900 1.35rem / 1.25 'Outfit', sans-serif;
+}
+
+.create-card p,
+.assessment-card p {
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.stripe {
+  height: 0.8rem;
+  background: repeating-linear-gradient(45deg, #8455ef 0, #8455ef 10px, #7c3aed 10px, #7c3aed 20px);
+}
+
+.stripe.pink {
+  background: repeating-linear-gradient(45deg, #fc79bd 0, #fc79bd 10px, #a43073 10px, #a43073 20px);
+}
+
+.stripe.gold {
+  background: repeating-linear-gradient(45deg, #ffb869 0, #ffb869 10px, #855000 10px, #855000 20px);
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.topic-icon {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: grid;
+  place-items: center;
+  background: #e9ddff;
+  border: 2px solid #1e293b;
+  border-radius: 10px;
+  color: #6b38d4;
+}
+
+.status-chip {
+  border: 2px solid #1e293b;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  background: #bbf7d0;
+  color: #166534;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.status-chip.inactive {
+  background: #ffdad6;
+  color: #93000a;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1.25rem 0;
+}
+
+.metrics strong {
+  display: block;
+  color: #1e293b;
+  font: 900 0.95rem 'Outfit', sans-serif;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.ghost-button,
+.solid-button,
+.danger-button {
+  flex: 1;
+  background: #fff;
+  color: #1e293b;
+}
+
+.solid-button {
+  background: #6b38d4;
+  color: #fff;
+}
+
+.danger-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.8rem;
+  padding: 0.65rem 1rem;
+  border: 2px solid #1e293b;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #1e293b;
+  background: #ffdad6;
+  color: #93000a;
+  font: 900 0.95rem 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.danger-button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #1e293b;
+}
+
+.secondary-actions {
+  margin-top: 0.8rem;
+}
+
+.solid-button:disabled,
+.ghost-button:disabled,
+.danger-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.empty-results {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .assessment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .page-title,
+  .toolbar-card,
+  .stats-panel {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .assessment-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

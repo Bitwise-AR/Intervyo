@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "vO9HM6Emlnc=",
+  "success": true,
+  "projectFilePath": "E:\\Intervyo new\\backend\\src\\Services\\Notification\\Notification.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Administrator\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.6\\microsoft.aspnetcore.openapi.10.0.6.nupkg.sha512",
+    "C:\\Users\\Administrator\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

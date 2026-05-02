@@ -1,0 +1,90 @@
+<section class="creator-page">
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Assessment Builder</p>
+      <h1>{{ editMode ? 'Edit Assessment' : 'Create Assessment' }}</h1>
+    </div>
+    <a routerLink="/admin/assessments" class="back-link">
+      <span class="material-symbols-outlined">quiz</span>
+      Assessments
+    </a>
+  </div>
+
+  <div class="creator-card">
+    <div class="stripe"></div>
+    <div class="card-body">
+      <div class="card-heading">
+        <div class="topic-icon">
+          <span class="material-symbols-outlined">quiz</span>
+        </div>
+        <div>
+          <span>Topic Details</span>
+          <h2>Assessment Profile</h2>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          <span>Topic / Flashcard Subject *</span>
+          <input type="text" [(ngModel)]="topicName" class="input-field" placeholder="e.g. Advanced Angular Patterns">
+        </label>
+        <label>
+          <span>Description</span>
+          <textarea [(ngModel)]="topicDescription" class="input-field" placeholder="Brief context about what this test evaluates..."></textarea>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div *ngFor="let q of questions; let qI = index" class="question-editor">
+    <div class="question-header">
+      <div>
+        <span class="question-kicker">Module {{ qI + 1 }}</span>
+      <h3>{{ editMode ? 'Question ' + (qI + 1) : 'Question ' + (qI + 1) }}</h3>
+      </div>
+      <button type="button" (click)="removeQuestion(qI)" *ngIf="questions.length > 1" class="danger">
+        <span class="material-symbols-outlined">delete</span>
+        Remove
+      </button>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        <span>Question Text</span>
+        <input type="text" [(ngModel)]="q.text" class="input-field" placeholder="Type your question here...">
+      </label>
+
+      <label>
+        <span>Difficulty</span>
+        <select [(ngModel)]="q.difficultyLevel" class="input-field">
+          <option [ngValue]="1">Beginner</option>
+          <option [ngValue]="2">Intermediate</option>
+          <option [ngValue]="3">Advanced</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="options-box">
+      <span>Answer Options</span>
+      <div *ngFor="let opt of q.options; let oI = index" class="option-row">
+        <input type="radio" [name]="'correct_' + qI" [checked]="opt.isCorrect" (change)="setCorrect(qI, oI)" [attr.aria-label]="'Mark option ' + (oI + 1) + ' correct'">
+        <input type="text" [(ngModel)]="opt.text" class="input-field" placeholder="Option text...">
+      </div>
+      <button type="button" (click)="addOption(qI)" class="link-btn">
+        <span class="material-symbols-outlined">add</span>
+        Add Option
+      </button>
+    </div>
+  </div>
+
+  <div class="creator-actions">
+    <button type="button" (click)="addQuestion()" class="ghost-action">
+      <span class="material-symbols-outlined">add</span>
+      Add Question
+    </button>
+    <button type="button" (click)="saveAssessment()" class="publish-action" [disabled]="loading">
+      <span class="material-symbols-outlined">publish</span>
+      {{ loading ? 'Saving...' : editMode ? 'Save Assessment' : 'Publish Assessment' }}
+    </button>
+  </div>
+</section>

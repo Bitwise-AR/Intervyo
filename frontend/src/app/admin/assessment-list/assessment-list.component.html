@@ -1,0 +1,109 @@
+<section class="assessment-page">
+  <div class="page-title">
+    <div>
+      <p class="eyebrow">Assessment Lab</p>
+      <h1>Assessments</h1>
+    </div>
+    <a routerLink="/admin/create-assessment" class="create-link">
+      <span>+</span>
+      Create New
+    </a>
+  </div>
+
+  <div class="toolbar-card">
+    <label class="search-control">
+      <span class="material-symbols-outlined">search</span>
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="applyFilter()"
+        placeholder="Search assessments..."
+      >
+    </label>
+    <div class="toolbar-stat">
+      <span>Total Assessments</span>
+      <strong>{{ topics.length }}</strong>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="notice error">{{ error }}</div>
+  <div *ngIf="loading" class="notice">Loading assessments...</div>
+
+  <section *ngIf="selectedStats || statsLoading" class="stats-panel">
+    <div>
+      <p class="eyebrow">Assessment Stats</p>
+      <h2>{{ selectedStats?.topicName || 'Loading stats...' }}</h2>
+    </div>
+    <div class="stats-grid">
+      <div>
+        <span>Questions</span>
+        <strong>{{ selectedStats?.totalQuestions || 0 }}</strong>
+      </div>
+      <div>
+        <span>Attempts</span>
+        <strong>{{ selectedStats?.totalAttempts || 0 }}</strong>
+      </div>
+      <div>
+        <span>Completed</span>
+        <strong>{{ selectedStats?.completedAttempts || 0 }}</strong>
+      </div>
+      <div>
+        <span>Avg. Score</span>
+        <strong>{{ selectedStats?.averagePercentage || 0 }}%</strong>
+      </div>
+    </div>
+  </section>
+
+  <div *ngIf="!loading && !error" class="assessment-grid">
+    <a routerLink="/admin/create-assessment" class="create-card">
+      <span class="material-symbols-outlined">add</span>
+      <h2>Create New Assessment</h2>
+      <p>Start building a new mock interview journey</p>
+    </a>
+
+    <article *ngFor="let topic of filteredTopics; let i = index" class="assessment-card">
+      <div class="stripe" [class.pink]="i % 3 === 1" [class.gold]="i % 3 === 2"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="topic-icon">
+            <span class="material-symbols-outlined">{{ i % 3 === 1 ? 'database' : i % 3 === 2 ? 'schema' : 'html' }}</span>
+          </div>
+          <span class="status-chip" [class.inactive]="topic.isActive === false">{{ topic.isActive === false ? 'Inactive' : 'Live' }}</span>
+        </div>
+
+        <h2>{{ topic.name }}</h2>
+        <p>{{ topic.description || 'Assessment module ready for candidates.' }}</p>
+
+        <div class="metrics">
+          <div>
+            <span>Modules</span>
+            <strong>{{ getQuestionCount(topic) }} Tasks</strong>
+          </div>
+          <div>
+            <span>Duration</span>
+            <strong>{{ getDuration(topic) }} Mins</strong>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <a [routerLink]="['/admin/assessments', topic.id, 'edit']" class="ghost-button">Edit</a>
+          <button type="button" class="solid-button" (click)="showStats(topic)" [disabled]="statsLoading && selectedStatsTopicId === topic.id">
+            Stats
+          </button>
+        </div>
+        <div class="card-actions secondary-actions">
+          <button type="button" class="ghost-button" (click)="toggleActive(topic)" [disabled]="workingTopicId === topic.id">
+            {{ topic.isActive === false ? 'Activate' : 'Deactivate' }}
+          </button>
+          <button type="button" class="danger-button" (click)="deleteTopic(topic)" [disabled]="workingTopicId === topic.id">
+            Delete
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <div *ngIf="filteredTopics.length === 0" class="empty-results">
+      No assessments match "{{ searchTerm }}".
+    </div>
+  </div>
+</section>

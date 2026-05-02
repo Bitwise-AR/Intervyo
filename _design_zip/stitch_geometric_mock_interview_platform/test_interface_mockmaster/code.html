@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MockMaster - Test Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f8f1fe",
+                      "surface-container-high": "#ede5f3",
+                      "secondary": "#a43073",
+                      "on-primary-container": "#fffbff",
+                      "on-error-container": "#93000a",
+                      "primary-container": "#8455ef",
+                      "outline": "#7b7486",
+                      "surface-variant": "#e7e0ed",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb869",
+                      "inverse-on-surface": "#f5eefb",
+                      "surface-container-highest": "#e7e0ed",
+                      "inverse-primary": "#d0bcff",
+                      "tertiary": "#855000",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-primary-fixed-variant": "#5516be",
+                      "secondary-container": "#fc79bd",
+                      "tertiary-fixed": "#ffdcbb",
+                      "inverse-surface": "#322f39",
+                      "primary-fixed-dim": "#d0bcff",
+                      "primary-fixed": "#e9ddff",
+                      "outline-variant": "#cbc3d7",
+                      "surface-bright": "#fef7ff",
+                      "on-primary-fixed": "#23005c",
+                      "surface-container": "#f3ebf8",
+                      "surface-tint": "#6d3bd7",
+                      "primary": "#6b38d4",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#494454",
+                      "on-background": "#1d1a23",
+                      "on-surface": "#1d1a23",
+                      "on-secondary-container": "#76014e",
+                      "tertiary-container": "#a76500",
+                      "on-secondary-fixed-variant": "#85145a",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#ffd8e7",
+                      "surface": "#fef7ff",
+                      "surface-dim": "#ded7e4",
+                      "on-secondary-fixed": "#3d0026",
+                      "on-primary": "#ffffff",
+                      "background": "#fef7ff",
+                      "secondary-fixed-dim": "#ffafd3",
+                      "error": "#ba1a1a",
+                      "on-tertiary-fixed-variant": "#673d00",
+                      "on-tertiary-container": "#fffbff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "xl": "80px",
+                      "gutter": "24px",
+                      "lg": "48px",
+                      "sm": "12px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "h1": ["Outfit"],
+                      "h3": ["Outfit"],
+                      "button": ["Outfit"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "h2": ["Outfit"],
+                      "label-bold": ["Plus Jakarta Sans"],
+                      "display-xl": ["Outfit"],
+                      "body-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "h1": ["48px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                      "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                      "button": ["18px", {"lineHeight": "1", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .dot-pattern {
+            background-image: radial-gradient(#1E293B 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+        .diagonal-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.2) 10px,
+                rgba(255, 255, 255, 0.4) 10px,
+                rgba(255, 255, 255, 0.4) 20px
+            );
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen relative">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-slate-900 sticky top-0 z-40 flex justify-between items-center w-full px-6 h-20 max-w-full mx-auto border-b-2 border-slate-900 dark:border-slate-700 shadow-[0px_4px_0px_0px_#1E293B]">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-slate-900 dark:text-white italic">MockMaster</span>
+</div>
+<!-- Timer & Progress -->
+<div class="flex items-center gap-6">
+<div class="hidden md:flex flex-col items-end">
+<span class="font-label-bold text-slate-500 text-xs uppercase tracking-widest">Progress</span>
+<span class="font-h3 text-primary">Question 5 of 20</span>
+</div>
+<div class="bg-tertiary-fixed border-2 border-slate-900 shadow-[4px_4px_0px_0px_#1E293B] px-6 py-2 flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-900" data-icon="timer">timer</span>
+<span class="font-h3 text-slate-900">15:00</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-white border-2 border-slate-900 shadow-[4px_4px_0px_0px_#1E293B] px-6 py-2 font-button hover:-translate-y-0.5 hover:translate-x-0.5 transition-all active:translate-y-0 active:translate-x-0 active:shadow-none">
+                Finish Test
+            </button>
+<span class="material-symbols-outlined text-slate-600 cursor-pointer p-2 hover:bg-surface-container rounded-full" data-icon="help">help</span>
+</div>
+</header>
+<main class="relative px-6 py-12 max-w-container-max mx-auto min-h-[calc(100vh-80px)] dot-pattern">
+<!-- Decorative Shapes -->
+<div class="absolute top-20 right-10 w-32 h-32 bg-secondary opacity-10 rounded-full blur-2xl -z-10"></div>
+<div class="absolute bottom-20 left-10 w-48 h-48 bg-primary opacity-10 rounded-lg rotate-12 -z-10"></div>
+<div class="max-w-4xl mx-auto flex flex-col gap-8 relative z-10">
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-high border-2 border-slate-900 h-6 rounded-full overflow-hidden">
+<div class="h-full bg-primary diagonal-stripes border-r-2 border-slate-900" style="width: 25%"></div>
+</div>
+<!-- Question Card -->
+<div class="bg-white border-2 border-slate-900 shadow-[6px_6px_0px_0px_#1E293B] p-8 md:p-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" data-icon="psychology">psychology</span>
+</div>
+<h2 class="font-h2 text-slate-900 mb-12 relative">
+                    What is the primary use of the useEffect hook in React?
+                </h2>
+<!-- Options Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<!-- Option 1 -->
+<button class="flex items-center gap-4 p-6 bg-surface-bright border-2 border-slate-900 rounded-xl hover:-translate-y-1 hover:translate-x-1 transition-all active:translate-y-0 text-left group">
+<div class="w-10 h-10 flex items-center justify-center border-2 border-slate-900 rounded-full font-bold group-hover:bg-primary-fixed">A</div>
+<span class="font-body-lg text-slate-700">To handle state updates in class components</span>
+</button>
+<!-- Option 2 (Selected) -->
+<button class="flex items-center gap-4 p-6 bg-primary text-white border-2 border-slate-900 rounded-xl shadow-[4px_4px_0px_0px_#1E293B] -translate-y-1 translate-x-1 text-left">
+<div class="w-10 h-10 flex items-center justify-center border-2 border-white rounded-full font-bold">B</div>
+<span class="font-body-lg">To synchronize a component with an external system</span>
+</button>
+<!-- Option 3 -->
+<button class="flex items-center gap-4 p-6 bg-surface-bright border-2 border-slate-900 rounded-xl hover:-translate-y-1 hover:translate-x-1 transition-all active:translate-y-0 text-left group">
+<div class="w-10 h-10 flex items-center justify-center border-2 border-slate-900 rounded-full font-bold group-hover:bg-primary-fixed">C</div>
+<span class="font-body-lg text-slate-700">To increase the performance of every re-render</span>
+</button>
+<!-- Option 4 -->
+<button class="flex items-center gap-4 p-6 bg-surface-bright border-2 border-slate-900 rounded-xl hover:-translate-y-1 hover:translate-x-1 transition-all active:translate-y-0 text-left group">
+<div class="w-10 h-10 flex items-center justify-center border-2 border-slate-900 rounded-full font-bold group-hover:bg-primary-fixed">D</div>
+<span class="font-body-lg text-slate-700">To replace all useState hooks in a project</span>
+</button>
+</div>
+<!-- Footer Navigation -->
+<div class="flex justify-between items-center pt-8 border-t-2 border-slate-900">
+<button class="flex items-center gap-2 font-button text-slate-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                        Previous
+                    </button>
+<button class="bg-secondary text-white border-2 border-slate-900 shadow-[4px_4px_0px_0px_#1E293B] px-10 py-3 font-button hover:-translate-y-0.5 hover:translate-x-0.5 transition-all active:translate-y-0 active:translate-x-0 active:shadow-none flex items-center gap-2">
+                        Next Question
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- LIMIT REACHED OVERLAY (Hidden by default or shown for demo) -->
+<!-- Remove 'hidden' class to see state -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-white/60 backdrop-blur-sm px-6">
+<div class="bg-[#FFFDF5] border-2 border-slate-900 shadow-[12px_12px_0px_0px_#1E293B] max-w-lg w-full p-12 text-center flex flex-col items-center gap-6 relative">
+<!-- Decorative badge -->
+<div class="absolute -top-12 bg-tertiary-fixed border-2 border-slate-900 p-4 rounded-full shadow-[4px_4px_0px_0px_#1E293B]">
+<span class="material-symbols-outlined text-[48px] text-slate-900" data-icon="key" data-weight="fill">key</span>
+</div>
+<div class="mt-8">
+<h2 class="font-h1 text-slate-900 mb-4">Limit Reached!</h2>
+<p class="font-body-lg text-slate-600">You've reached your free test limit for today. Upgrade to Pro to unlock unlimited mocks, detailed AI feedback, and industry-specific question banks.</p>
+</div>
+<div class="flex flex-col w-full gap-4">
+<button class="bg-primary text-white border-2 border-slate-900 shadow-[6px_6px_0px_0px_#1E293B] w-full py-5 font-button text-xl hover:-translate-y-1 hover:translate-x-1 transition-all active:translate-y-0 active:shadow-none uppercase tracking-widest">
+                    UPGRADE TO PRO
+                </button>
+<button class="font-label-bold text-slate-500 hover:text-slate-900 transition-colors py-2">
+                    Maybe Later
+                </button>
+</div>
+<!-- Pattern accent inside card -->
+<div class="absolute bottom-0 right-0 w-24 h-24 dot-pattern opacity-20 pointer-events-none"></div>
+</div>
+</div>
+<!-- BottomNavBar (Only for Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex md:hidden justify-around items-center px-4 py-3 bg-white border-t-2 border-slate-900">
+<div class="flex flex-col items-center justify-center text-slate-500 px-4 py-1">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-violet-600 text-white rounded-xl px-4 py-1 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#1E293B]">
+<span class="material-symbols-outlined" data-icon="psychology" data-weight="fill">psychology</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Practice</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 px-4 py-1">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 px-4 py-1">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-black uppercase tracking-tighter">Profile</span>
+</div>
+</nav>
+</body></html>

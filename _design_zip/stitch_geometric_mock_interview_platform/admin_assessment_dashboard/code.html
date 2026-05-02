@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AssessMaster Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Outfit:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#fc79bd",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f3ebf8",
+                        "inverse-on-surface": "#f5eefb",
+                        "surface-dim": "#ded7e4",
+                        "tertiary-container": "#a76500",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#d0bcff",
+                        "surface": "#fef7ff",
+                        "secondary": "#a43073",
+                        "primary-fixed": "#e9ddff",
+                        "outline": "#7b7486",
+                        "surface-container-highest": "#e7e0ed",
+                        "surface-container-high": "#ede5f3",
+                        "surface-container-low": "#f8f1fe",
+                        "error": "#ba1a1a",
+                        "primary-container": "#8455ef",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1d1a23",
+                        "secondary-fixed": "#ffd8e7",
+                        "on-primary-container": "#fffbff",
+                        "surface-tint": "#6d3bd7",
+                        "on-secondary-fixed": "#3d0026",
+                        "secondary-fixed-dim": "#ffafd3",
+                        "primary": "#6b38d4",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-background": "#1d1a23",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#322f39",
+                        "surface-variant": "#e7e0ed",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "surface-bright": "#fef7ff",
+                        "on-tertiary-fixed": "#2c1700",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#494454",
+                        "tertiary-fixed": "#ffdcbb",
+                        "on-error": "#ffffff",
+                        "background": "#fef7ff",
+                        "on-primary-fixed": "#23005c",
+                        "on-secondary-container": "#76014e",
+                        "on-secondary-fixed-variant": "#85145a",
+                        "tertiary": "#855000",
+                        "outline-variant": "#cbc3d7",
+                        "primary-fixed-dim": "#d0bcff",
+                        "on-tertiary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "button": ["Outfit"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "h1": ["Outfit"],
+                        "h3": ["Outfit"],
+                        "h2": ["Outfit"],
+                        "display-xl": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "button": ["18px", {"lineHeight": "1", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "h1": ["48px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hard-shadow { shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]; }
+        .bg-dots {
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 16px 16px;
+        }
+        .diagonal-stripes {
+            background-image: repeating-linear-gradient(45deg, #8455ef 0, #8455ef 10px, #7c3aed 10px, #7c3aed 20px);
+        }
+        .blob {
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center px-12 py-4 w-full bg-white dark:bg-slate-900 border-b-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black tracking-tighter text-slate-900 dark:text-white">AssessMaster</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<input class="pl-10 pr-4 py-2 border-2 border-slate-900 rounded-lg bg-surface focus:ring-0 focus:shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] transition-all" placeholder="Search assessments..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-600">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg border-2 border-slate-900 text-slate-600 hover:bg-slate-100 transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-lg border-2 border-slate-900 text-slate-600 hover:bg-slate-100 transition-transform hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-slate-900 overflow-hidden shadow-[2px_2px_0px_0px_rgba(30,41,59,1)]">
+<img alt="Admin profile avatar" data-alt="close-up portrait of a professional woman with a friendly smile, studio lighting, clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXDS9ChRPvgIJbxEHwQFCPxHQf-sga8IRUsSpkh7lVUTEkygQp4bJM50XTxGGjqy5U64p2GQZGzLPIXTbDkLoICv6c9LPlxHRTCEqwLMBiXtO-6DmF0ajke7SnTkfOK7HONIXqv-nZkyszcbArQ3Tl8LFR3cqGiYozHZ08I9vqeRonfpxS6YBZ7TrKDjsBTnf0Y2orDPdN68fiU1hF8J9G16tf3oXlG0x9nMePPKTa5KMqclJvMiLEIUO0_VQi2a7_B0HaCQ8VHyY"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-white dark:bg-slate-900 border-r-2 border-slate-900 shadow-[6px_0px_0px_0px_rgba(30,41,59,1)] flex flex-col p-6 gap-8 z-40 hidden md:flex">
+<div class="pt-20">
+<div class="flex items-center gap-3 mb-8 p-3 border-2 border-slate-900 rounded-xl bg-primary-fixed shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-black">AM</div>
+<div>
+<p class="font-sans font-extrabold uppercase tracking-wider text-[10px] text-slate-900">Admin Console</p>
+<p class="text-xs font-bold text-slate-600">Assessment Lab</p>
+</div>
+</div>
+<nav class="space-y-4">
+<a class="flex items-center gap-3 px-4 py-3 font-sans font-extrabold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 hover:translate-x-1 hover:text-violet-600 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                        Dashboard
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 font-sans font-extrabold uppercase tracking-wider text-xs bg-violet-500 text-white border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] translate-x-1 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+                        Assessments
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 font-sans font-extrabold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 hover:translate-x-1 hover:text-violet-600 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                        Candidates
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 font-sans font-extrabold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 hover:translate-x-1 hover:text-violet-600 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                        Analytics
+                    </a>
+</nav>
+</div>
+<div class="mt-auto space-y-4">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-secondary text-white font-button text-button border-2 border-slate-900 rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] active:translate-y-0 active:shadow-none transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Create New
+                </button>
+<div class="pt-4 border-t-2 border-slate-100">
+<a class="flex items-center gap-3 px-4 py-2 font-sans font-extrabold uppercase tracking-wider text-xs text-slate-500 hover:text-violet-600" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                        Help Center
+                    </a>
+<a class="flex items-center gap-3 px-4 py-2 font-sans font-extrabold uppercase tracking-wider text-xs text-error hover:text-red-700" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                        Logout
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-8 md:p-12 min-h-screen bg-dots relative overflow-hidden">
+<!-- Decorative Elements -->
+<div class="absolute top-20 right-20 w-32 h-32 bg-secondary-container opacity-20 blob -z-10 animate-pulse"></div>
+<div class="absolute bottom-40 left-10 w-48 h-48 bg-primary-container opacity-10 blob -z-10 rotate-45"></div>
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-xl gap-6">
+<div>
+<p class="font-label-bold text-label-bold text-primary uppercase tracking-widest mb-2">Management Dashboard</p>
+<h1 class="font-h1 text-h1 text-slate-900">Active Assessments</h1>
+</div>
+<div class="flex gap-4">
+<div class="px-6 py-3 bg-tertiary-fixed text-on-tertiary-fixed border-2 border-slate-900 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]">
+<p class="text-[10px] uppercase font-black opacity-70">Total Candidates</p>
+<p class="text-2xl font-black">1,284</p>
+</div>
+<div class="px-6 py-3 bg-secondary-fixed text-on-secondary-fixed border-2 border-slate-900 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)]">
+<p class="text-[10px] uppercase font-black opacity-70">Avg. Score</p>
+<p class="text-2xl font-black">78%</p>
+</div>
+</div>
+</div>
+<!-- Assessments Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Create New Card -->
+<div class="group flex flex-col items-center justify-center p-xl border-4 border-dashed border-slate-300 rounded-2xl bg-white/50 hover:bg-white hover:border-violet-400 transition-all cursor-pointer min-h-[360px]">
+<div class="w-20 h-20 rounded-full border-4 border-slate-300 flex items-center justify-center group-hover:border-violet-400 group-hover:scale-110 transition-transform mb-6">
+<span class="material-symbols-outlined text-4xl text-slate-300 group-hover:text-violet-400" data-icon="add">add</span>
+</div>
+<h3 class="font-h3 text-h3 text-slate-400 group-hover:text-violet-600">Create New Assessment</h3>
+<p class="font-body-md text-slate-400 mt-2 text-center">Start building a new mock interview journey</p>
+</div>
+<!-- Frontend Assessment Card -->
+<div class="bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden flex flex-col transition-transform hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_rgba(30,41,59,1)]">
+<div class="h-4 bg-primary diagonal-stripes"></div>
+<div class="p-md flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-fixed rounded-xl border-2 border-slate-900">
+<span class="material-symbols-outlined text-primary" data-icon="html">html</span>
+</div>
+<span class="px-3 py-1 bg-green-200 text-green-800 border-2 border-slate-900 rounded-full text-xs font-black uppercase">Live</span>
+</div>
+<h3 class="font-h3 text-h3 mb-2">Frontend Engineering</h3>
+<p class="font-body-md text-slate-600 mb-6 line-clamp-2">Assess core React, CSS architectures, and modern JS performance patterns.</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="p-3 bg-surface-container rounded-lg border-2 border-slate-200">
+<p class="text-[10px] uppercase font-black text-slate-500">Modules</p>
+<p class="font-bold">12 Tasks</p>
+</div>
+<div class="p-3 bg-surface-container rounded-lg border-2 border-slate-200">
+<p class="text-[10px] uppercase font-black text-slate-500">Duration</p>
+<p class="font-bold">45 Mins</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-3 bg-white border-2 border-slate-900 font-button text-button rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] active:translate-y-0.5 active:shadow-none transition-all">
+                                    Edit
+                                </button>
+<button class="flex-1 py-3 bg-primary text-white border-2 border-slate-900 font-button text-button rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:bg-violet-700 active:translate-y-0.5 active:shadow-none transition-all">
+                                    Stats
+                                </button>
+</div>
+</div>
+</div>
+<!-- Backend Assessment Card -->
+<div class="bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden flex flex-col transition-transform hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_rgba(30,41,59,1)]">
+<div class="h-4 bg-secondary diagonal-stripes"></div>
+<div class="p-md flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-fixed rounded-xl border-2 border-slate-900">
+<span class="material-symbols-outlined text-secondary" data-icon="database">database</span>
+</div>
+<span class="px-3 py-1 bg-yellow-200 text-yellow-800 border-2 border-slate-900 rounded-full text-xs font-black uppercase">Draft</span>
+</div>
+<h3 class="font-h3 text-h3 mb-2">Backend &amp; APIs</h3>
+<p class="font-body-md text-slate-600 mb-6 line-clamp-2">Test knowledge of distributed systems, SQL optimization, and Node.js security.</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="p-3 bg-surface-container rounded-lg border-2 border-slate-200">
+<p class="text-[10px] uppercase font-black text-slate-500">Modules</p>
+<p class="font-bold">8 Tasks</p>
+</div>
+<div class="p-3 bg-surface-container rounded-lg border-2 border-slate-200">
+<p class="text-[10px] uppercase font-black text-slate-500">Duration</p>
+<p class="font-bold">60 Mins</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-3 bg-white border-2 border-slate-900 font-button text-button rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] active:translate-y-0.5 active:shadow-none transition-all">
+                                    Edit
+                                </button>
+<button class="flex-1 py-3 bg-primary text-white border-2 border-slate-900 font-button text-button rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:bg-violet-700 active:translate-y-0.5 active:shadow-none transition-all">
+                                    Stats
+                                </button>
+</div>
+</div>
+</div>
+<!-- System Design Card -->
+<div class="bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden flex flex-col transition-transform hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_rgba(30,41,59,1)]">
+<div class="h-4 bg-tertiary diagonal-stripes"></div>
+<div class="p-md flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary-fixed rounded-xl border-2 border-slate-900">
+<span class="material-symbols-outlined text-tertiary" data-icon="schema">schema</span>
+</div>
+<span class="px-3 py-1 bg-green-200 text-green-800 border-2 border-slate-900 rounded-full text-xs font-black uppercase">Live</span>
+</div>
+<h3 class="font-h3 text-h3 mb-2">System Architecture</h3>
+<p class="font-body-md text-slate-600 mb-6 line-clamp-2">Complex scalability problems, load balancing, and microservice communication.</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="p-3 bg-surface-container rounded-lg border-2 border-slate-200">
+<p class="text-[10px] uppercase font-black text-slate-500">Modules</p>
+<p class="font-bold">5 Scenarios</p>
+</div>
+<div class="p-3 bg-surface-container rounded-lg border-2 border-slate-200">
+<p class="text-[10px] uppercase font-black text-slate-500">Duration</p>
+<p class="font-bold">90 Mins</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-3 bg-white border-2 border-slate-900 font-button text-button rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] active:translate-y-0.5 active:shadow-none transition-all">
+                                    Edit
+                                </button>
+<button class="flex-1 py-3 bg-primary text-white border-2 border-slate-900 font-button text-button rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:bg-violet-700 active:translate-y-0.5 active:shadow-none transition-all">
+                                    Stats
+                                </button>
+</div>
+</div>
+</div>
+<!-- AI Product Design (Bento Wide) -->
+<div class="lg:col-span-2 bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden flex flex-col md:flex-row transition-transform hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_rgba(30,41,59,1)]">
+<div class="md:w-1/3 bg-primary-fixed relative overflow-hidden flex items-center justify-center p-8">
+<div class="absolute inset-0 bg-dots opacity-30"></div>
+<span class="material-symbols-outlined text-8xl text-primary opacity-20 absolute -right-4 -bottom-4" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<div class="relative z-10 w-full h-full rounded-xl border-4 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] overflow-hidden">
+<img alt="AI Interview Concept" class="w-full h-full object-cover" data-alt="vibrant abstract 3d rendering of a friendly robot head with glowing violet eyes in a geometric studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACjdjRrsNbdXs6lD6A8VvVLaBghU3_38AW7bnN57viojWyHmT7E7Rz5txCsERwerXnWRS5310dwtJYOzMlSBIt_1rPDblFgula_B1Zrex9pJhn55WODB_PFpo8k3LbjBfCloHQfM1--ktxeq5J6EB0M3EbMdsAm4j7Q9qN3owE9cMqbvCKEoJWq249fsDHMct8cqmAB0PTzc5DUhzvFFh-tRxjd-7uMW_dnVE5ryYbUpo4ktbyynE8Txpox6fg-lpO1RTji_aI3z8"/>
+</div>
+</div>
+<div class="p-md md:w-2/3 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div class="px-3 py-1 bg-secondary-fixed text-on-secondary-fixed border-2 border-slate-900 rounded-full text-xs font-black uppercase">New Experiment</div>
+</div>
+<h3 class="font-h2 text-h2 mb-2">AI Behavioral Mock</h3>
+<p class="font-body-md text-slate-600 mb-6">A fully automated behavioral interview module powered by LLMs to simulate real-time conversational pressure and follow-up questions.</p>
+<div class="mt-auto flex gap-4 items-center">
+<div class="flex -space-x-3">
+<div class="w-10 h-10 rounded-full border-2 border-slate-900 bg-white overflow-hidden">
+<img alt="Team member" data-alt="professional headshot of a smiling man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-ARCit77TFnvPf34FX72vPzq_pCsr3axUhV2cg5lRpvXXt6XuVD0JbzVMEs8xkjtuAX16HwrUJxzK9JJVBdZf2p6nvIKvt8gFZ4LVrVzFbQrVDheWYTDcg1VycuUTiZQpuVdqSp5o10gfOwmQhEiR5ff9wi-MdagjkUzgJx013SFzvY-mUE46TAYVdm_tHXmnKnJr46YsoWe0OcS_Z1QsGkN24aWaRrW2DWgnJbt_pDcYv3EAB3cB89k6Sx_rQEEwS2PV3UW8xSc"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-slate-900 bg-white overflow-hidden">
+<img alt="Team member" data-alt="headshot of a creative woman with colorful hair and artistic style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB53ryLgmtRga-Sc_nct2WTQ0iFDp77-vS642H_l8SUCG4AeG0u8p3o1dq0oc-Jj4w8tZN1C2E23nctrjGfrfxxlwvhskn0lASqTe2Wwc9OPqL1wPUoP5HltG_4Ld_YlAf2qTXLiX78KEELWKCjxahH8ufM_o1CGIxIPvgOKvqzWdMmznMVCqyd91-POxV9TKQfnKoom1XGKkjtGmNwx8qSaFyYXyzHTReW1SjDL1NEWYPUMpSKgDpxShUHVtZ-jzDcklu-P6VROM"/>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-slate-900 bg-slate-100 flex items-center justify-center font-bold text-xs">+3</div>
+</div>
+<span class="text-slate-500 text-sm font-bold">Collaborating on this draft</span>
+<div class="ml-auto flex gap-3">
+<button class="px-6 py-3 bg-white border-2 border-slate-900 font-button text-button rounded-lg shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] active:translate-y-0.5 active:shadow-none transition-all">
+                                        View Draft
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Contextual FAB - Only for main screens -->
+<button class="fixed bottom-10 right-10 w-16 h-16 bg-primary text-white rounded-full border-4 border-slate-900 shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-2 hover:shadow-[10px_10px_0px_0px_rgba(30,41,59,1)] active:translate-y-0 active:shadow-none transition-all flex items-center justify-center z-50 group">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform" data-icon="add">add</span>
+</button>
+</body></html>

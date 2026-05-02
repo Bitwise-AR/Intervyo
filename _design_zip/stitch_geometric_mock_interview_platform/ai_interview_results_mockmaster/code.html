@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-primary": "#d0bcff",
+                "on-tertiary-container": "#fffbff",
+                "on-primary-fixed-variant": "#5516be",
+                "secondary-fixed-dim": "#ffafd3",
+                "on-tertiary-fixed": "#2c1700",
+                "tertiary-fixed": "#ffdcbb",
+                "on-secondary-fixed": "#3d0026",
+                "tertiary-fixed-dim": "#ffb869",
+                "on-error-container": "#93000a",
+                "secondary-fixed": "#ffd8e7",
+                "surface-container": "#f3ebf8",
+                "on-secondary-fixed-variant": "#85145a",
+                "error-container": "#ffdad6",
+                "tertiary-container": "#a76500",
+                "inverse-surface": "#322f39",
+                "error": "#ba1a1a",
+                "surface-container-lowest": "#ffffff",
+                "on-surface-variant": "#494454",
+                "surface": "#fef7ff",
+                "primary": "#6b38d4",
+                "on-secondary": "#ffffff",
+                "on-error": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "surface-container-highest": "#e7e0ed",
+                "outline-variant": "#cbc3d7",
+                "secondary-container": "#fc79bd",
+                "on-secondary-container": "#76014e",
+                "primary-container": "#8455ef",
+                "background": "#fef7ff",
+                "on-primary-container": "#fffbff",
+                "on-primary-fixed": "#23005c",
+                "tertiary": "#855000",
+                "surface-container-low": "#f8f1fe",
+                "surface-variant": "#e7e0ed",
+                "surface-tint": "#6d3bd7",
+                "outline": "#7b7486",
+                "on-surface": "#1d1a23",
+                "surface-container-high": "#ede5f3",
+                "on-background": "#1d1a23",
+                "primary-fixed-dim": "#d0bcff",
+                "surface-dim": "#ded7e4",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed-variant": "#673d00",
+                "inverse-on-surface": "#f5eefb",
+                "surface-bright": "#fef7ff",
+                "secondary": "#a43073",
+                "primary-fixed": "#e9ddff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "gutter": "24px",
+                "md": "24px",
+                "container-max": "1280px",
+                "xl": "80px",
+                "lg": "48px",
+                "base": "8px",
+                "xs": "4px",
+                "sm": "12px"
+            },
+            "fontFamily": {
+                "h3": ["Outfit"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "h2": ["Outfit"],
+                "label-bold": ["Plus Jakarta Sans"],
+                "h1": ["Outfit"],
+                "body-md": ["Plus Jakarta Sans"],
+                "button": ["Outfit"],
+                "display-xl": ["Outfit"]
+            },
+            "fontSize": {
+                "h3": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                "h2": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "h1": ["48px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "button": ["18px", {"lineHeight": "1", "fontWeight": "700"}],
+                "display-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #FFFDF5; }
+        .dot-pattern {
+            background-image: radial-gradient(#1e293b 1px, transparent 1px);
+            background-size: 8px 8px;
+            opacity: 0.1;
+        }
+        .hard-shadow-sm { shadow: 4px 4px 0px 0px rgba(30, 41, 59, 1); }
+        .hard-shadow-lg { shadow: 6px 6px 0px 0px rgba(30, 41, 59, 1); }
+        .diagonal-stripes {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.2) 10px, rgba(255,255,255,0.2) 20px);
+        }
+        .organic-blob {
+            border-radius: 43% 57% 70% 30% / 30% 45% 55% 70%;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b-2 border-slate-900 bg-[#FFFDF5] flex justify-between items-center h-16 px-8 shadow-[0px_4px_0px_0px_rgba(30,41,59,1)]">
+<div class="text-2xl font-black italic tracking-tighter text-violet-600">InterviewPrep AI</div>
+<div class="hidden md:flex items-center gap-8 font-sans font-bold tracking-tight uppercase">
+<a class="text-slate-700 hover:bg-violet-50 hover:-translate-y-0.5 transition-all active:translate-y-0.5 active:shadow-none duration-75" href="#">Practice</a>
+<a class="text-violet-600 border-b-4 border-violet-600 pb-1" href="#">History</a>
+<a class="text-slate-700 hover:bg-violet-50 hover:-translate-y-0.5 transition-all active:translate-y-0.5 active:shadow-none duration-75" href="#">Resources</a>
+<a class="text-slate-700 hover:bg-violet-50 hover:-translate-y-0.5 transition-all active:translate-y-0.5 active:shadow-none duration-75" href="#">Labs</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-700 hover:scale-105 transition-transform">notifications</button>
+<button class="material-symbols-outlined text-slate-700 hover:scale-105 transition-transform">account_circle</button>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-full w-64 border-r-2 border-slate-900 bg-[#FFFDF5] shadow-[4px_0px_0px_0px_rgba(30,41,59,1)] flex flex-col p-6 space-y-4">
+<div class="mb-6">
+<h4 class="font-h3 text-violet-600">Welcome back!</h4>
+<p class="text-slate-500 text-sm">Ready to practice?</p>
+</div>
+<div class="space-y-2">
+<a class="flex items-center gap-3 text-slate-700 p-3 hover:bg-yellow-100 rounded-lg transition-colors font-sans font-bold text-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 bg-violet-500 text-white border-2 border-slate-900 rounded-lg p-3 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] font-sans font-bold text-sm" href="#">
+<span class="material-symbols-outlined">video_call</span> Interviews
+            </a>
+<a class="flex items-center gap-3 text-slate-700 p-3 hover:bg-yellow-100 rounded-lg transition-colors font-sans font-bold text-sm" href="#">
+<span class="material-symbols-outlined">analytics</span> Feedback
+            </a>
+<a class="flex items-center gap-3 text-slate-700 p-3 hover:bg-yellow-100 rounded-lg transition-colors font-sans font-bold text-sm" href="#">
+<span class="material-symbols-outlined">psychology</span> Skills
+            </a>
+<a class="flex items-center gap-3 text-slate-700 p-3 hover:bg-yellow-100 rounded-lg transition-colors font-sans font-bold text-sm" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</div>
+<button class="mt-8 bg-violet-600 text-white py-3 px-4 border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] rounded-lg font-button hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all">
+            Start New Mock
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-12 max-w-7xl relative overflow-hidden">
+<!-- Background Decorations -->
+<div class="absolute top-40 right-10 w-32 h-32 bg-secondary-container/20 rotate-12 -z-10 rounded-xl border-2 border-slate-900"></div>
+<div class="absolute bottom-20 left-10 w-24 h-24 bg-tertiary-container/20 -rotate-6 -z-10 rounded-full border-2 border-slate-900"></div>
+<!-- Header -->
+<header class="mb-12">
+<h1 class="font-h1 text-slate-900 mb-2">Interview Results: Senior Frontend Engineer</h1>
+<p class="text-body-lg text-slate-600">Completed on October 24, 2023 • 45 Minutes Session</p>
+</header>
+<!-- Hero Section -->
+<section class="relative mb-16">
+<div class="absolute -top-10 -left-10 w-64 h-64 bg-violet-100/50 organic-blob -z-10 blur-xl"></div>
+<div class="bg-white border-2 border-slate-900 p-8 rounded-2xl shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] flex flex-col md:flex-row items-center gap-12 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-full dot-pattern"></div>
+<div class="relative">
+<div class="w-48 h-48 rounded-full border-4 border-violet-600 flex items-center justify-center bg-white shadow-[6px_6px_0px_0px_rgba(107,56,212,1)]">
+<div class="text-center">
+<span class="text-6xl font-black text-violet-600">85</span>
+<span class="text-2xl font-bold text-slate-400">/100</span>
+</div>
+</div>
+<div class="absolute -bottom-2 -right-4 bg-[#34D399] text-white px-4 py-2 border-2 border-slate-900 rounded-full font-bold shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] rotate-12">
+                        Great Job!
+                    </div>
+</div>
+<div class="flex-1 space-y-4">
+<h2 class="font-h2 text-slate-900">Overall Performance</h2>
+<p class="text-body-md text-slate-700 max-w-xl">
+                        You demonstrated strong technical command and clear communication throughout the interview. Your explanation of React state management patterns was particularly impressive.
+                    </p>
+<div class="flex gap-4">
+<button class="bg-violet-600 text-white font-button px-6 py-3 border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] transition-all">Download Report</button>
+<button class="bg-white text-slate-900 font-button px-6 py-3 border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] transition-all">Share Results</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+<!-- Clarity -->
+<div class="bg-white border-2 border-slate-900 p-6 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:scale-105 transition-transform">
+<div class="w-12 h-12 bg-blue-100 border-2 border-slate-900 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-blue-600" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+<h4 class="font-label-bold text-slate-500 uppercase tracking-widest">Clarity</h4>
+<p class="text-3xl font-black text-slate-900">8/10</p>
+</div>
+<!-- Confidence -->
+<div class="bg-white border-2 border-slate-900 p-6 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:scale-105 transition-transform">
+<div class="w-12 h-12 bg-pink-100 border-2 border-slate-900 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-pink-600" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h4 class="font-label-bold text-slate-500 uppercase tracking-widest">Confidence</h4>
+<p class="text-3xl font-black text-slate-900">9/10</p>
+</div>
+<!-- Depth -->
+<div class="bg-white border-2 border-slate-900 p-6 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:scale-105 transition-transform">
+<div class="w-12 h-12 bg-yellow-100 border-2 border-slate-900 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-yellow-600" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<h4 class="font-label-bold text-slate-500 uppercase tracking-widest">Depth</h4>
+<p class="text-3xl font-black text-slate-900">7/10</p>
+</div>
+<!-- Structure -->
+<div class="bg-white border-2 border-slate-900 p-6 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:scale-105 transition-transform">
+<div class="w-12 h-12 bg-green-100 border-2 border-slate-900 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+</div>
+<h4 class="font-label-bold text-slate-500 uppercase tracking-widest">Structure</h4>
+<p class="text-3xl font-black text-slate-900">8/10</p>
+</div>
+</section>
+<!-- Feedback Section -->
+<section class="mb-16">
+<h2 class="font-h2 text-slate-900 mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-violet-600 text-4xl">analytics</span> Deep Dive Analysis
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Metric 1 -->
+<div class="bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden">
+<div class="p-6 border-b-2 border-slate-900 bg-blue-50 relative">
+<div class="absolute inset-0 dot-pattern"></div>
+<div class="relative flex justify-between items-center">
+<h3 class="font-h3 text-slate-900">Clarity of Communication</h3>
+<span class="bg-blue-600 text-white font-bold px-3 py-1 rounded-full text-sm">80%</span>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<div class="w-full h-4 bg-slate-100 border-2 border-slate-900 rounded-full overflow-hidden">
+<div class="h-full w-[80%] bg-blue-500 diagonal-stripes"></div>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-green-600 shrink-0">check_circle</span>
+<p class="text-body-md"><strong class="text-slate-900">Strength:</strong> You used precise terminology when describing the virtual DOM and reconciliation process.</p>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-yellow-600 shrink-0">error</span>
+<p class="text-body-md"><strong class="text-slate-900">Growth:</strong> Occasionally used "um" and filler words during complex technical deep-dives.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden">
+<div class="p-6 border-b-2 border-slate-900 bg-pink-50 relative">
+<div class="absolute inset-0 dot-pattern"></div>
+<div class="relative flex justify-between items-center">
+<h3 class="font-h3 text-slate-900">Professional Confidence</h3>
+<span class="bg-pink-600 text-white font-bold px-3 py-1 rounded-full text-sm">90%</span>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<div class="w-full h-4 bg-slate-100 border-2 border-slate-900 rounded-full overflow-hidden">
+<div class="h-full w-[90%] bg-pink-500 diagonal-stripes"></div>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-green-600 shrink-0">check_circle</span>
+<p class="text-body-md"><strong class="text-slate-900">Strength:</strong> Maintained great eye contact and spoke with an authoritative yet approachable tone.</p>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-yellow-600 shrink-0">error</span>
+<p class="text-body-md"><strong class="text-slate-900">Growth:</strong> Slightly rushed your closing statement; take a breath before finishing your thought.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden">
+<div class="p-6 border-b-2 border-slate-900 bg-yellow-50 relative">
+<div class="absolute inset-0 dot-pattern"></div>
+<div class="relative flex justify-between items-center">
+<h3 class="font-h3 text-slate-900">Technical Depth</h3>
+<span class="bg-yellow-600 text-white font-bold px-3 py-1 rounded-full text-sm">70%</span>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<div class="w-full h-4 bg-slate-100 border-2 border-slate-900 rounded-full overflow-hidden">
+<div class="h-full w-[70%] bg-yellow-500 diagonal-stripes"></div>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-green-600 shrink-0">check_circle</span>
+<p class="text-body-md"><strong class="text-slate-900">Strength:</strong> Excellent understanding of CSS Grid and responsive architecture foundations.</p>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-yellow-600 shrink-0">error</span>
+<p class="text-body-md"><strong class="text-slate-900">Growth:</strong> Could provide more detail on Web Accessibility (WCAG) and ARIA patterns.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] overflow-hidden">
+<div class="p-6 border-b-2 border-slate-900 bg-green-50 relative">
+<div class="absolute inset-0 dot-pattern"></div>
+<div class="relative flex justify-between items-center">
+<h3 class="font-h3 text-slate-900">Response Structure</h3>
+<span class="bg-green-600 text-white font-bold px-3 py-1 rounded-full text-sm">80%</span>
+</div>
+</div>
+<div class="p-6 space-y-6">
+<div class="w-full h-4 bg-slate-100 border-2 border-slate-900 rounded-full overflow-hidden">
+<div class="h-full w-[80%] bg-green-500 diagonal-stripes"></div>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-green-600 shrink-0">check_circle</span>
+<p class="text-body-md"><strong class="text-slate-900">Strength:</strong> Consistently used the STAR method for behavioral questions.</p>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-yellow-600 shrink-0">error</span>
+<p class="text-body-md"><strong class="text-slate-900">Growth:</strong> Your 'Situation' phase in the first question was a bit too long; aim for 30 seconds.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Next Steps -->
+<section class="mb-12">
+<div class="bg-[#FFFDF5] border-2 border-slate-900 p-8 rounded-2xl shadow-[8px_8px_0px_0px_rgba(30,41,59,1)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-violet-600/5 rotate-45 translate-x-32 -translate-y-32 border-2 border-slate-900"></div>
+<h2 class="font-h2 text-slate-900 mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-violet-600 text-4xl">trending_up</span> Success Path
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+<div class="p-6 bg-white border-2 border-slate-900 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] flex flex-col items-center text-center">
+<div class="w-10 h-10 bg-violet-100 text-violet-600 rounded-full flex items-center justify-center font-bold mb-4 border-2 border-slate-900">1</div>
+<h5 class="font-h3 mb-2">Practice System Design</h5>
+<p class="text-slate-600">Focus on micro-frontends and state hydration strategies.</p>
+</div>
+<div class="p-6 bg-white border-2 border-slate-900 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] flex flex-col items-center text-center">
+<div class="w-10 h-10 bg-violet-100 text-violet-600 rounded-full flex items-center justify-center font-bold mb-4 border-2 border-slate-900">2</div>
+<h5 class="font-h3 mb-2">Improve Articulation</h5>
+<p class="text-slate-600">Review your transcripts to identify and eliminate filler words.</p>
+</div>
+<div class="p-6 bg-white border-2 border-slate-900 rounded-xl shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] flex flex-col items-center text-center">
+<div class="w-10 h-10 bg-violet-100 text-violet-600 rounded-full flex items-center justify-center font-bold mb-4 border-2 border-slate-900">3</div>
+<h5 class="font-h3 mb-2">Accessibility Deep Dive</h5>
+<p class="text-slate-600">Study keyboard navigation and screen reader compatibility.</p>
+</div>
+</div>
+<div class="mt-8 text-center">
+<button class="bg-[#FBBF24] text-slate-900 font-button px-10 py-4 border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(30,41,59,1)] transition-all">
+                        Schedule Follow-up Interview
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (Contextual Support) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-violet-600 text-white rounded-full border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(30,41,59,1)] flex items-center justify-center hover:scale-110 active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">question_answer</span>
+</button>
+</body></html>
