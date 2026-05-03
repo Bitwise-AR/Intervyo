@@ -25,6 +25,7 @@ export class AssessmentListComponent implements OnInit {
   loading = true;
   searchTerm = '';
   difficultyFilter: 'all' | 'easy' | 'medium' | 'hard' = 'all';
+  showDifficultyDropdown = false;
   isFreeUser = true;
 
   // Custom Test Modal State
@@ -94,6 +95,15 @@ export class AssessmentListComponent implements OnInit {
 
       return matchesDifficulty && matchesSearch;
     });
+  }
+
+  toggleDifficultyDropdown() {
+    this.showDifficultyDropdown = !this.showDifficultyDropdown;
+  }
+
+  selectDifficulty(difficulty: 'all' | 'easy' | 'medium' | 'hard') {
+    this.difficultyFilter = difficulty;
+    this.showDifficultyDropdown = false;
   }
 
   startAssessment(topicId: string) {

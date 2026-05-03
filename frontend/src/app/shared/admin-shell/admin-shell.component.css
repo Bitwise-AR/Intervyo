@@ -27,10 +27,11 @@
 }
 
 .brand-logo-container {
-  padding: 0.5rem;
+  padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
 .brand-logo {
@@ -41,18 +42,18 @@
 }
 
 .sidebar-brand {
-  padding: 0 1.25rem 1.25rem;
-  border-bottom: 1px solid #e2e8f0;
-  margin-bottom: 0.5rem;
+  padding: 0 0.5rem 1.25rem;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
 .sidebar-brand h2 {
   font-family: 'Outfit', sans-serif;
-  font-weight: 800;
-  font-size: 1.15rem;
-  color: #1e293b;
-  letter-spacing: 0;
-  margin: 0;
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: #6b38d4;
+  letter-spacing: -0.5px;
+  margin: 0.75rem 0 0;
   text-transform: uppercase;
 }
 

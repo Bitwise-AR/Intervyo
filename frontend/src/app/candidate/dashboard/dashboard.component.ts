@@ -30,12 +30,16 @@ export class DashboardComponent implements OnInit {
     goal: 'Strategic Thinking'
   };
 
-  nextSession = {
-    month: 'MAY',
-    day: '03',
-    name: 'Google Mock Interview',
-    time: '10:00 AM EST'
-  };
+  quotes = [
+    { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+    { text: "Code is like humor. When you have to explain it, it’s bad.", author: "Cory House" },
+    { text: "The only way to learn a new programming language is by writing programs in it.", author: "Dennis Ritchie" },
+    { text: "Interviewer: 'Where do you see yourself in 5 years?' Me: 'I hope to satisfy the first condition of my while loop by then.'", author: "Dev Humor" },
+    { text: "An interview is not a test of your knowledge, but a test of your ability to handle the unknown.", author: "Anonymous" },
+    { text: "Senior dev: 'How did you fix that bug?' Junior dev: 'I deleted the failing test.'", author: "Architect" },
+    { text: "The best way to prepare for an interview is to build something you're proud of.", author: "Tech Lead" }
+  ];
+  currentQuote = this.quotes[0];
 
   ngOnInit() {
     this.authService.getProfile().subscribe();
@@ -43,6 +47,7 @@ export class DashboardComponent implements OnInit {
       this.user = user;
       if (this.user?.id) {
         this.loadDashboardData();
+        this.newQuote();
       }
     });
   }
@@ -118,8 +123,9 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  setReminder() {
-    alert(`Reminder set for ${this.nextSession.name} on ${this.nextSession.month} ${this.nextSession.day} at ${this.nextSession.time}`);
+  newQuote() {
+    const idx = Math.floor(Math.random() * this.quotes.length);
+    this.currentQuote = this.quotes[idx];
   }
 
   logout() {

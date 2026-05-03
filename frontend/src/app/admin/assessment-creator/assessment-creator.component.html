@@ -36,6 +36,24 @@
     </div>
   </div>
 
+  <div class="csv-upload-section" style="margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start;">
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <input type="file" #csvFileInput accept=".csv" (change)="onCsvUpload($event)" style="display: none;">
+      <button type="button" class="ghost-action" (click)="csvFileInput.click()">
+        <span class="material-symbols-outlined" style="font-size: 20px;">upload_file</span>
+        Upload Questions via CSV
+      </button>
+      <a href="https://drive.google.com/uc?export=download&id=11ZMMDUsJjlpGo5EGlgSD1GHL5nlPlerd" download class="link-btn" style="display: flex; align-items: center; gap: 0.25rem; text-decoration: none;">
+        <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+        Download Sample CSV
+      </a>
+    </div>
+    <div *ngIf="csvError" style="color: #ef4444; font-size: 0.875rem; background-color: #fef2f2; padding: 0.5rem 0.75rem; border-radius: 4px; border: 1px solid #fecaca; display: flex; align-items: center; gap: 0.5rem;">
+      <span class="material-symbols-outlined" style="font-size: 16px;">error</span>
+      {{ csvError }}
+    </div>
+  </div>
+
   <div *ngFor="let q of questions; let qI = index" class="question-editor">
     <div class="question-header">
       <div>

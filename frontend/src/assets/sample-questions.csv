@@ -1,0 +1,4 @@
+Question Text,Difficulty,Option 1,Option 2,Option 3,Option 4,Correct Option Index
+"What is Angular?",2,"A framework","A library","A database","An OS",1
+"Which protocol is used for web?",1,"FTP","HTTP","SMTP","SSH",2
+"Is Java a purely object oriented language?",2,"Yes","No","Partially","Depends on compiler",2

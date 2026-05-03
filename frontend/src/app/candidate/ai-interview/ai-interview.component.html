@@ -7,6 +7,19 @@
         <svg viewBox="0 0 24 24"><path d="M9.5 3a6.5 6.5 0 015.16 10.45l4.45 4.44-1.42 1.42-4.44-4.45A6.5 6.5 0 119.5 3zm0 2a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/></svg>
         <input [(ngModel)]="searchTerm" type="search" placeholder="Search roles...">
       </label>
+      <div class="custom-dropdown-container">
+        <button class="filter-select" (click)="toggleDifficultyDropdown()">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16v2H4V7zm4 4h8v2H8v-2zm3 4h2v2h-2v-2z"/></svg>
+          <span>{{ difficultyFilter === 'all' ? 'All Difficulty' : (difficultyFilter | titlecase) }}</span>
+          <svg class="chevron" [class.open]="showDifficultyDropdown" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5H7z"/></svg>
+        </button>
+        <div class="dropdown-menu" *ngIf="showDifficultyDropdown">
+          <div class="dropdown-item" (click)="selectDifficulty('all')" [class.selected]="difficultyFilter === 'all'">All Difficulty</div>
+          <div class="dropdown-item" (click)="selectDifficulty('easy')" [class.selected]="difficultyFilter === 'easy'">Easy</div>
+          <div class="dropdown-item" (click)="selectDifficulty('medium')" [class.selected]="difficultyFilter === 'medium'">Medium</div>
+          <div class="dropdown-item" (click)="selectDifficulty('hard')" [class.selected]="difficultyFilter === 'hard'">Hard</div>
+        </div>
+      </div>
     </div>
 
     <div class="catalog-hero" style="max-width: none; display: flex; justify-content: space-between; align-items: flex-end;">

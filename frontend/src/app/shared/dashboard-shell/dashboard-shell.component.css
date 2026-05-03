@@ -30,8 +30,7 @@
 /* Removed hover expansion */
 
 .sidebar-brand {
-  padding: 0 0.75rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
+  padding: 0 0.5rem 1rem;
   margin-bottom: 0.5rem;
 }
 
@@ -50,10 +49,11 @@
 }
 
 .brand-logo-container {
-  padding: 0.5rem;
+  padding: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
 .brand-logo {

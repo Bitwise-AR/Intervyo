@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AssessmentService } from '../../core/services/assessment.service';
 import { forkJoin, of } from 'rxjs';
+import * as Papa from 'papaparse';
 
 @Component({
   selector: 'app-assessment-creator',
@@ -24,10 +25,89 @@ export class AssessmentCreatorComponent {
   topicName = '';
   topicDescription = '';
   loading = false;
+  csvError = '';
   
   questions: any[] = [
     { text: '', difficultyLevel: 1, options: [{ text: '', isCorrect: true }, { text: '', isCorrect: false }] }
   ];
+
+  onCsvUpload(event: any) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    this.csvError = '';
+    
+    Papa.parse(file, {
+      skipEmptyLines: true,
+      complete: (results) => {
+        const parsedQuestions: any[] = [];
+        let hasError = false;
+
+        const rows = results.data as any[][];
+        if (rows.length > 0 && String(rows[0][0]).toLowerCase().includes('question')) {
+          rows.shift();
+        }
+
+        for (const rowData of rows) {
+          try {
+            if (!rowData || rowData.length < 7) {
+              continue; // Skip invalid rows
+            }
+
+            const text = String(rowData[0] || '').trim();
+            const diff = parseInt(rowData[1], 10) || 1;
+            
+            const options: any[] = [];
+            for (let i = 0; i < 4; i++) {
+              const optText = String(rowData[2 + i] || '').trim();
+              if (optText !== '') {
+                options.push({ text: optText, isCorrect: false });
+              }
+            }
+            
+            const correctIndex = parseInt(rowData[6], 10) - 1;
+            if (options[correctIndex]) {
+              options[correctIndex].isCorrect = true;
+            } else if (options.length > 0) {
+              options[0].isCorrect = true;
+            }
+
+            if (text !== '' && options.length >= 2) {
+              parsedQuestions.push({
+                text: text,
+                difficultyLevel: Math.max(1, Math.min(3, diff)), // clamp difficulty
+                options: options
+              });
+            } else {
+               hasError = true;
+            }
+          } catch(e) {
+             hasError = true;
+          }
+        }
+
+        if (parsedQuestions.length > 0) {
+          if (this.questions.length === 1 && !this.questions[0].text.trim()) {
+            this.questions = parsedQuestions;
+          } else {
+            this.questions = [...this.questions, ...parsedQuestions];
+          }
+        } else {
+           this.csvError = 'No valid questions found in the CSV.';
+        }
+
+        if (hasError && !this.csvError) {
+          this.csvError = 'Some rows were skipped due to invalid format.';
+        }
+        
+        event.target.value = '';
+      },
+      error: (error) => {
+        this.csvError = 'Failed to parse CSV: ' + error.message;
+        event.target.value = '';
+      }
+    });
+  }
 
   constructor() {
     this.topicId = this.route.snapshot.paramMap.get('id') || '';

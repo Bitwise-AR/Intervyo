@@ -179,6 +179,8 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   // Catalog phase
   phase: 'catalog' | 'env-check' | 'interview' | 'feedback' = 'catalog';
   searchTerm = '';
+  difficultyFilter: 'all' | 'easy' | 'medium' | 'hard' = 'all';
+  showDifficultyDropdown = false;
   roles: MockRole[] = SEEDED_ROLES;
 
   // Environment checks
@@ -236,12 +238,23 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
 
   get filteredRoles(): MockRole[] {
     const term = this.searchTerm.trim().toLowerCase();
-    if (!term) return this.roles;
-    return this.roles.filter(r =>
-      r.name.toLowerCase().includes(term) ||
-      r.description.toLowerCase().includes(term) ||
-      r.difficulty.toLowerCase().includes(term)
-    );
+    return this.roles.filter(r => {
+      const matchesDifficulty = this.difficultyFilter === 'all' || r.difficulty.toLowerCase() === this.difficultyFilter;
+      const matchesSearch = !term ||
+        r.name.toLowerCase().includes(term) ||
+        r.description.toLowerCase().includes(term) ||
+        r.difficulty.toLowerCase().includes(term);
+      return matchesDifficulty && matchesSearch;
+    });
+  }
+
+  toggleDifficultyDropdown() {
+    this.showDifficultyDropdown = !this.showDifficultyDropdown;
+  }
+
+  selectDifficulty(difficulty: 'all' | 'easy' | 'medium' | 'hard') {
+    this.difficultyFilter = difficulty;
+    this.showDifficultyDropdown = false;
   }
 
   openCustomModal() {
