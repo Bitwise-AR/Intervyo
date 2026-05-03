@@ -44,6 +44,12 @@ builder.Services.AddScoped<IInterviewRepository, InterviewRepository>();
 builder.Services.AddScoped<IInterviewService, InterviewServiceImpl>();
 builder.Services.AddHttpClient<IGeminiService, GeminiService>();
 
+builder.Services.AddHttpClient<IIdentityClient, IdentityClient>(client =>
+{
+    var identityBaseUrl = builder.Configuration["IdentityServiceBaseUrl"] ?? "http://localhost:5001/";
+    client.BaseAddress = new Uri(identityBaseUrl.TrimEnd('/') + "/");
+});
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

@@ -53,8 +53,17 @@ builder.Services.AddHttpClient<ISubscriptionClient, SubscriptionClient>(client =
     client.BaseAddress = new Uri(subscriptionBaseUrl.TrimEnd('/') + "/");
 });
 
+builder.Services.AddHttpClient<IIdentityClient, IdentityClient>(client =>
+{
+    var identityBaseUrl = builder.Configuration["IdentityServiceBaseUrl"] ?? "http://localhost:5001/";
+    client.BaseAddress = new Uri(identityBaseUrl.TrimEnd('/') + "/");
+});
+
 // Email Configuration
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+
+builder.Services.AddHttpClient<IGeminiService, GeminiService>();
+
 
 // Controllers + Swagger
 builder.Services.AddControllers();

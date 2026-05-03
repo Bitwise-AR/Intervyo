@@ -1,10 +1,11 @@
 import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { InterviewService } from '../../core/services/interview.service';
 import { AnalyticsService } from '../../core/services/analytics.service';
 import { AuthService } from '../../core/services/auth.service';
+import { SubscriptionService } from '../../core/services/subscription.service';
 
 export interface MockRole {
   id: string;
@@ -113,13 +114,58 @@ const SEEDED_ROLES: MockRole[] = [
       'How do you handle flaky tests in a CI/CD pipeline?',
       'What metrics do you use to measure the effectiveness of a QA process?'
     ]
+  },
+  {
+    id: 'ai-ml-engineer',
+    name: 'AI / ML Engineer',
+    icon: 'AI',
+    theme: 'pink',
+    difficulty: 'Hard',
+    description: 'Machine learning models, neural networks, NLP, computer vision, and MLOps pipelines.',
+    questions: [
+      'Explain the bias-variance tradeoff. How do you balance underfitting and overfitting in a model?',
+      'What is the difference between supervised, unsupervised, and reinforcement learning? Give an example of each.',
+      'Describe the architecture of a transformer model. Why has it become dominant in NLP tasks?',
+      'How would you deploy a machine learning model to production and monitor its performance over time?',
+      'What techniques would you use to handle a highly imbalanced dataset in a classification problem?'
+    ]
+  },
+  {
+    id: 'mobile-developer',
+    name: 'Mobile Developer',
+    icon: 'MD',
+    theme: 'sand',
+    difficulty: 'Medium',
+    description: 'iOS, Android, React Native, and Flutter – mobile UI, performance, and platform APIs.',
+    questions: [
+      'What are the key differences between native and cross-platform mobile development? When would you choose each?',
+      'Explain the activity and fragment lifecycle in Android development.',
+      'How do you manage state in a Flutter application? Compare Provider, Bloc, and Riverpod.',
+      'Describe strategies for optimizing battery consumption and memory usage in mobile apps.',
+      'How would you implement offline-first functionality with data synchronization in a mobile app?'
+    ]
+  },
+  {
+    id: 'cybersecurity-analyst',
+    name: 'Cybersecurity Analyst',
+    icon: 'CS',
+    theme: 'mint',
+    difficulty: 'Hard',
+    description: 'Network security, threat analysis, penetration testing, SIEM tools, and incident response.',
+    questions: [
+      'Explain the OWASP Top 10. Which vulnerability do you consider the most critical and why?',
+      'What is the difference between symmetric and asymmetric encryption? Give real-world use cases for each.',
+      'Describe how a SQL injection attack works and the best practices to prevent it.',
+      'How would you design an incident response plan for a mid-size organization?',
+      'What is a zero-trust security model and how does it differ from traditional perimeter-based security?'
+    ]
   }
 ];
 
 @Component({
   selector: 'app-ai-interview',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './ai-interview.component.html',
   styleUrls: ['./ai-interview.component.css']
 })
@@ -127,6 +173,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   interviewService = inject(InterviewService);
   analyticsService = inject(AnalyticsService);
   authService = inject(AuthService);
+  subscriptionService = inject(SubscriptionService);
   router = inject(Router);
 
   // Catalog phase
@@ -158,6 +205,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   warningMessage = '';
   autoSubmittingByProctor = false;
   private lastWarningAt = 0;
+  showSubmitConfirm = false;
 
   // Timer
   timerSeconds = 300; // 5 minutes
@@ -167,8 +215,24 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   // Feedback
   evaluation: any = null;
   feedbackLoading = false;
+  isFreeUser = true;
 
-  ngOnInit() {}
+  // Custom interview
+  showCustomModal = false;
+  customRole = '';
+  customResumeFile: File | null = null;
+
+  ngOnInit() {
+    const user = this.authService.getCurrentUserSnapshot();
+    if (user?.id) {
+       this.subscriptionService.getCurrentSubscription(user.id).subscribe({
+           next: (sub: any) => {
+               this.isFreeUser = !(sub?.isActive && sub?.plan?.price > 0);
+           },
+           error: () => this.isFreeUser = true
+       });
+    }
+  }
 
   get filteredRoles(): MockRole[] {
     const term = this.searchTerm.trim().toLowerCase();
@@ -180,7 +244,72 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     );
   }
 
+  openCustomModal() {
+    this.showCustomModal = true;
+  }
+
+  closeCustomModal() {
+    this.showCustomModal = false;
+    this.customRole = '';
+    this.customResumeFile = null;
+  }
+
+  handleResumeUpload(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.customResumeFile = file;
+    }
+  }
+
+  startCustomInterview() {
+    if (!this.customRole || !this.customResumeFile) return;
+
+    const user = this.authService.getCurrentUserSnapshot();
+    if (user && user.credits < 10) {
+      this.router.navigate(['/candidate/payment-history']);
+      return;
+    }
+
+    this.selectedRole = {
+      id: 'custom',
+      name: this.customRole,
+      icon: 'AI',
+      theme: 'sky',
+      difficulty: 'Medium',
+      description: `Custom interview for ${this.customRole} based on your resume.`,
+      questions: []
+    };
+
+    // Reset envChecks and append AI task
+    this.envChecks = [
+      { label: 'Browser Compatibility', icon: 'browser', status: 'pending', required: true },
+      { label: 'Fullscreen Support', icon: 'fullscreen', status: 'pending', required: true },
+      { label: 'Camera Access', icon: 'camera', status: 'pending', required: false },
+      { label: 'Microphone Access', icon: 'mic', status: 'pending', required: false },
+      { label: 'Screen Resolution', icon: 'resolution', status: 'pending', required: true },
+    ];
+    this.envChecks.push({ label: 'Generating Questions with AI', icon: 'ai', status: 'pending', required: true });
+
+    this.showCustomModal = false;
+    this.phase = 'env-check';
+    this.runEnvironmentChecks();
+  }
+
   startInterview(role: MockRole) {
+    const user = this.authService.getCurrentUserSnapshot();
+    if (user && user.credits < 10) {
+      this.router.navigate(['/candidate/payment-history']);
+      return;
+    }
+
+    this.envChecks = [
+      { label: 'Browser Compatibility', icon: 'browser', status: 'pending', required: true },
+      { label: 'Fullscreen Support', icon: 'fullscreen', status: 'pending', required: true },
+      { label: 'Camera Access', icon: 'camera', status: 'pending', required: false },
+      { label: 'Microphone Access', icon: 'mic', status: 'pending', required: false },
+      { label: 'Screen Resolution', icon: 'resolution', status: 'pending', required: true },
+    ];
+
     this.selectedRole = role;
     this.phase = 'env-check';
     this.runEnvironmentChecks();
@@ -227,6 +356,36 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     await this.delay(300);
     this.envChecks[4].status = window.innerWidth >= 1024 ? 'pass' : 'fail';
 
+    if (this.selectedRole?.id === 'custom') {
+      const aiCheck = this.envChecks.find(c => c.label === 'Generating Questions with AI');
+      if (aiCheck) aiCheck.status = 'checking';
+      
+      const user = this.authService.getCurrentUserSnapshot();
+      if (!user?.id) {
+          if (aiCheck) aiCheck.status = 'fail';
+      } else {
+          try {
+             const res = await new Promise<any>((resolve, reject) => {
+                 this.interviewService.generateCustomSession(user.id, this.selectedRole!.name, this.customResumeFile!).subscribe({
+                     next: resolve,
+                     error: reject
+                 });
+             });
+             
+             if (res.questions && res.questions.length > 0) {
+                 this.questions = res.questions.map((q: any) => q.questionText || q.QuestionText || q.text || q);
+             } else {
+                 this.questions = ['Tell me about your background.', 'How do you handle technical challenges?'];
+             }
+             if (aiCheck) aiCheck.status = 'pass';
+          } catch(err) {
+             console.error('Failed to generate custom session:', err);
+             // Use seeded questions as a fallback/initial state if anything fails but custom shouldn't fallback to seeded if the upload fails. We just fail.
+             if (aiCheck) aiCheck.status = 'fail';
+          }
+      }
+    }
+
     this.envCheckComplete = true;
     this.envCheckAllPassed = this.envChecks
       .filter(c => c.required)
@@ -246,7 +405,12 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
 
   startRealInterview() {
     if (!this.selectedRole) return;
-    this.questions = [...this.selectedRole.questions];
+    const user = this.authService.getCurrentUserSnapshot();
+    if (!user?.id) return;
+
+    // Trigger fullscreen immediately on user gesture
+    this.enterFullScreen();
+
     this.currentIndex = 0;
     this.answers = [];
     this.currentAnswer = '';
@@ -254,10 +418,45 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     this.warningCount = 0;
     this.warningMessage = '';
     this.autoSubmittingByProctor = false;
-    this.enterFullScreen();
-    this.bindProctorEvents();
-    this.resetTimer();
-    this.startTimer();
+
+    if (this.selectedRole.id === 'custom' && this.questions.length > 0) {
+        // Questions were generated during env checks
+        this.bindProctorEvents();
+        this.resetTimer();
+        this.startTimer();
+        this.speakQuestion();
+    } else {
+        // Use seeded questions as a fallback/initial state
+        this.questions = [...this.selectedRole.questions];
+        
+        this.interviewService.createSession(user.id, this.selectedRole.name, this.selectedRole.questions).subscribe({
+            next: (session) => {
+                if (session.questions && session.questions.length > 0) {
+                    // Fix [object Object] bug: extract questionText or use text property
+                    this.questions = session.questions.map((q: any) => q.questionText || q.QuestionText || q.text || q);
+                }
+                
+                this.bindProctorEvents();
+                this.resetTimer();
+                this.startTimer();
+                this.speakQuestion();
+            },
+            error: (err) => {
+                if (err.status === 400 || err.status === 403) {
+                    this.router.navigate(['/candidate/payment-history']);
+                } else {
+                    console.error('Failed to create session:', err);
+                    this.issueWarning('Failed to sync interview session. Using offline questions.');
+                    
+                    // Still start since we have fallback questions
+                    this.bindProctorEvents();
+                    this.resetTimer();
+                    this.startTimer();
+                    this.speakQuestion();
+                }
+            }
+        });
+    }
   }
 
   // ─── Timer ───────────────────────────────────────────────
@@ -274,7 +473,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
         this.timerSeconds--;
         this.updateTimerDisplay();
       } else {
-        this.submitAnswer(); // auto-submit when time runs out
+        this.submitAnswer(true); // auto-submit when time runs out
       }
     }, 1000);
   }
@@ -299,6 +498,14 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   }
 
   // ─── Speech ──────────────────────────────────────────────
+  private speakQuestion() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(this.questions[this.currentIndex]);
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
   toggleListening() {
     if (this.isListening) {
       this.interviewService.stopListening();
@@ -315,7 +522,15 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   }
 
   // ─── Answer flow ─────────────────────────────────────────
-  submitAnswer() {
+  submitAnswer(force = false) {
+    if (this.currentIndex === this.questions.length - 1 && !force) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      this.showSubmitConfirm = true;
+      return;
+    }
+
     this.clearTimer();
     this.interviewService.stopListening();
     this.isListening = false;
@@ -330,17 +545,31 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
       this.currentAnswer = '';
       this.resetTimer();
       this.startTimer();
+      this.speakQuestion();
     } else {
       this.finishInterview();
     }
   }
 
-  skipQuestion() {
+  cancelSubmit() {
+    this.showSubmitConfirm = false;
+    this.speakQuestion();
+  }
+
+  finalSubmit() {
+    this.showSubmitConfirm = false;
+    this.submitAnswer(true);
+  }
+
+  skipQuestion(force = false) {
     this.currentAnswer = '';
-    this.submitAnswer();
+    this.submitAnswer(force);
   }
 
   private finishInterview() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     this.unbindProctorEvents();
     if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
@@ -372,6 +601,9 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   }
 
   goBack() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     this.clearTimer();
     this.interviewService.stopListening();
     this.unbindProctorEvents();
@@ -385,6 +617,9 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     this.clearTimer();
     this.interviewService.stopListening();
     this.unbindProctorEvents();
@@ -414,7 +649,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
       proctorWarnings: this.warningCount,
       autoSubmittedByProctor: this.autoSubmittingByProctor
     };
-    const key = `mockmasterHistory:${item.userId || 'anonymous'}`;
+    const key = `IntervyoHistory:${item.userId || 'anonymous'}`;
     const existing = JSON.parse(localStorage.getItem(key) || '[]');
     localStorage.setItem(key, JSON.stringify([item, ...existing].slice(0, 20)));
 

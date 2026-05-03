@@ -7,8 +7,9 @@
 <div class="dashboard-layout">
   <aside class="sidebar" [class.open]="sidebarOpen">
     <div class="sidebar-brand">
-      <h2><span class="brand-mark">M</span><span class="brand-text">MockMaster</span></h2>
-      <span class="brand-subtitle">AI Interview Coach</span>
+      <div class="brand-logo-container">
+        <img src="images/logo.png" alt="Intervyo" class="brand-logo">
+      </div>
     </div>
 
     <nav class="sidebar-nav">
@@ -44,7 +45,7 @@
   <main class="main-content">
     <div class="main-header">
       <div class="greeting">
-        <h1>MockMaster</h1>
+        <h1>Intervyo</h1>
         <p>Practice, review, and level up without leaving your workspace.</p>
       </div>
 
@@ -196,6 +197,16 @@
           Forgot current password? Send OTP
         </button>
       </form>
+
+      <div class="settings-section danger-zone">
+        <div>
+          <h3>Danger Zone</h3>
+          <p>Permanently delete your account and all associated data. This action is irreversible.</p>
+        </div>
+        <button class="primary-action danger" type="button" (click)="deleteAccount()" [disabled]="profileSaving">
+          {{ profileSaving ? 'Processing...' : 'Delete Account' }}
+        </button>
+      </div>
     </div>
   </section>
 </div>

@@ -1008,3 +1008,4 @@ E:\Intervyo new\backend\src\Services\Identity\obj\Debug\net10.0\refint\IdentityS
 E:\Intervyo new\backend\src\Services\Identity\obj\Debug\net10.0\IdentityService.pdb
 E:\Intervyo new\backend\src\Services\Identity\obj\Debug\net10.0\IdentityService.genruntimeconfig.cache
 E:\Intervyo new\backend\src\Services\Identity\obj\Debug\net10.0\ref\IdentityService.dll
+E:\Intervyo new\backend\src\Services\Identity\obj\Debug\net10.0\IdentityService.sourcelink.json

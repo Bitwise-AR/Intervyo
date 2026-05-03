@@ -8,6 +8,12 @@ public class CreateSessionRequest
     public List<CreateInterviewQuestionRequest> Questions { get; set; } = new();
 }
 
+public class CreateCustomSessionRequest
+{
+    public string TargetRole { get; set; } = string.Empty;
+    public Microsoft.AspNetCore.Http.IFormFile? Resume { get; set; }
+}
+
 public class CreateInterviewQuestionRequest
 {
     public string QuestionText { get; set; } = string.Empty;

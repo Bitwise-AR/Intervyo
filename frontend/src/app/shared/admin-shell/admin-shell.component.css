@@ -13,7 +13,7 @@
 }
 
 .sidebar {
-  width: 220px;
+  width: 240px;
   min-height: 100vh;
   background: #fff;
   border-right: 2px solid #1e293b;
@@ -24,6 +24,20 @@
   top: 0;
   left: 0;
   z-index: 50;
+}
+
+.brand-logo-container {
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.brand-logo {
+  max-width: 100%;
+  height: auto;
+  max-height: 72px;
+  object-fit: contain;
 }
 
 .sidebar-brand {
@@ -65,7 +79,7 @@
   color: #64748b;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, background 0.18s ease;
+  transition: color 0.18s ease, background 0.18s ease;
   border: 2px solid transparent;
   background: none;
   width: calc(100% - 1.5rem);
@@ -81,7 +95,6 @@
   background: #f8f1fe;
   border-color: #1e293b;
   box-shadow: 3px 3px 0 #1e293b;
-  transform: translate(-2px, -2px) rotate(-1deg);
 }
 
 .nav-item.active {
@@ -162,7 +175,7 @@
 
 .main-content {
   flex: 1;
-  margin-left: 220px;
+  margin-left: 240px;
   padding: 2rem 2.5rem;
   position: relative;
   min-width: 0;

@@ -6,6 +6,7 @@ import { forkJoin, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { AssessmentService } from '../../core/services/assessment.service';
 import { AuthService } from '../../core/services/auth.service';
+import { SubscriptionService } from '../../core/services/subscription.service';
 
 @Component({
   selector: 'app-assessment-list',
@@ -17,15 +18,32 @@ import { AuthService } from '../../core/services/auth.service';
 export class AssessmentListComponent implements OnInit {
   assessmentService = inject(AssessmentService);
   authService = inject(AuthService);
+  subscriptionService = inject(SubscriptionService);
   router = inject(Router);
 
   topics: any[] = [];
   loading = true;
   searchTerm = '';
   difficultyFilter: 'all' | 'easy' | 'medium' | 'hard' = 'all';
+  isFreeUser = true;
+
+  // Custom Test Modal State
+  showCustomModal = false;
+  customRole = '';
+  customSkills = '';
+  customCount = 5;
 
   ngOnInit() {
     this.fetchTopics();
+    const user = this.authService.getCurrentUserSnapshot();
+    if (user?.id) {
+       this.subscriptionService.getCurrentSubscription(user.id).subscribe({
+           next: (sub: any) => {
+               this.isFreeUser = !(sub?.isActive && sub?.plan?.price > 0);
+           },
+           error: () => this.isFreeUser = true
+       });
+    }
   }
 
   fetchTopics() {
@@ -85,9 +103,16 @@ export class AssessmentListComponent implements OnInit {
       return;
     }
 
-    document.documentElement.requestFullscreen?.().catch(() => undefined);
-    this.assessmentService.startAttempt(user.id, topicId).subscribe(res => {
-      this.router.navigate(['/candidate/assessments', res.attemptId], { queryParams: { topic: topicId } });
+    this.assessmentService.startAttempt(user.id, topicId).subscribe({
+      next: (res) => {
+        document.documentElement.requestFullscreen?.().catch(() => undefined);
+        this.router.navigate(['/candidate/assessments', res.attemptId], { queryParams: { topic: topicId } });
+      },
+      error: (err) => {
+        if (err.status === 400 || err.status === 403) {
+          this.router.navigate(['/candidate/payment-history']);
+        }
+      }
     });
   }
 
@@ -113,5 +138,33 @@ export class AssessmentListComponent implements OnInit {
       return 'Medium';
     }
     return 'Easy';
+  }
+
+  openCustomModal() {
+    this.showCustomModal = true;
+  }
+
+  closeCustomModal() {
+    this.showCustomModal = false;
+    this.customRole = '';
+    this.customSkills = '';
+    this.customCount = 5;
+  }
+
+  startCustomTest() {
+    if (!this.customRole.trim() || !this.customSkills.trim()) return;
+    
+    document.documentElement.requestFullscreen?.().catch(() => undefined);
+    
+    // Pass custom params to existing runner setup
+    this.router.navigate(['/candidate/assessments', 'custom'], {
+      queryParams: {
+        role: this.customRole,
+        skills: this.customSkills,
+        count: this.customCount
+      }
+    });
+    
+    this.closeCustomModal();
   }
 }

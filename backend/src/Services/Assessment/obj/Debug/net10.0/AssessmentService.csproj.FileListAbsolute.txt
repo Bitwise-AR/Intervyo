@@ -998,3 +998,4 @@ E:\Intervyo new\backend\src\Services\Assessment\obj\Debug\net10.0\refint\Assessm
 E:\Intervyo new\backend\src\Services\Assessment\obj\Debug\net10.0\AssessmentService.pdb
 E:\Intervyo new\backend\src\Services\Assessment\obj\Debug\net10.0\AssessmentService.genruntimeconfig.cache
 E:\Intervyo new\backend\src\Services\Assessment\obj\Debug\net10.0\ref\AssessmentService.dll
+E:\Intervyo new\backend\src\Services\Assessment\obj\Debug\net10.0\AssessmentService.sourcelink.json

@@ -15,13 +15,15 @@ public class SubscriptionServiceImpl : ISubscriptionService
     private readonly RabbitMQPublisher _publisher;
     private readonly IEmailService _emailService;
     private readonly ILogger<SubscriptionServiceImpl> _logger;
+    private readonly IIdentityClient _identityClient;
 
-    public SubscriptionServiceImpl(ISubscriptionRepository repository, IConfiguration configuration, RabbitMQPublisher publisher, IEmailService emailService, ILogger<SubscriptionServiceImpl> logger)
+    public SubscriptionServiceImpl(ISubscriptionRepository repository, IConfiguration configuration, RabbitMQPublisher publisher, IEmailService emailService, IIdentityClient identityClient, ILogger<SubscriptionServiceImpl> logger)
     {
         _repository = repository;
         _configuration = configuration;
         _publisher = publisher;
         _emailService = emailService;
+        _identityClient = identityClient;
         _logger = logger;
     }
 
@@ -31,24 +33,58 @@ public class SubscriptionServiceImpl : ISubscriptionService
     {
         var subscription = await _repository.SubscribeAsync(request);
         
-        // Send payment confirmation email if price is free (immediate confirmation)
-        if (subscription.Payment?.Amount == 0)
+        // Handle credits and saga events for paid plans handled via this endpoint
+        if (subscription.Payment?.Amount > 0)
         {
             try
             {
-                _logger.LogInformation("Sending payment confirmation email for free subscription to {Email}", request.Email);
-                await _emailService.SendPaymentConfirmationEmailAsync(
-                    request.Email,
-                    request.FullName,
-                    subscription.Plan.Name,
-                    subscription.Payment.Amount
-                );
+                var plans = await _repository.GetPlansAsync();
+                var plan = plans.FirstOrDefault(p => p.Id == request.PlanId);
+                if (plan != null)
+                {
+                    if (plan.Name.Contains("Monthly", StringComparison.OrdinalIgnoreCase))
+                    {
+                        await _identityClient.AddCreditsAsync(request.UserId, 500);
+                        _logger.LogInformation("Added 500 credits for Monthly subscription to user {UserId} via direct Subscribe endpoint", request.UserId);
+                    }
+                    else if (plan.Name.Contains("Yearly", StringComparison.OrdinalIgnoreCase))
+                    {
+                        await _identityClient.AddCreditsAsync(request.UserId, 6000);
+                        _logger.LogInformation("Added 6000 credits for Yearly subscription to user {UserId} via direct Subscribe endpoint", request.UserId);
+                    }
+                    
+                    // Publish saga event
+                    await _publisher.PublishAsync(new SubscriptionCreatedEvent
+                    {
+                        UserId = request.UserId,
+                        PlanId = request.PlanId,
+                        OrderId = "manual_or_mock_" + Guid.NewGuid().ToString()
+                    });
+                }
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Failed to send payment confirmation email for user {UserId}", request.UserId);
-                // Don't throw - subscription is already created, email failure shouldn't block it
+                _logger.LogError(ex, "Failed to add credits or publish saga event for user {UserId} via direct Subscribe endpoint", request.UserId);
             }
+        }
+        
+        // Send confirmation email for ALL subscriptions (free or paid)
+        try
+        {
+            _logger.LogInformation("Sending payment confirmation email for {PlanName} subscription to {Email}", subscription.Plan.Name, request.Email);
+            await _emailService.SendPaymentConfirmationEmailAsync(
+                request.Email,
+                request.FullName,
+                subscription.Plan.Name,
+                subscription.Payment?.Amount ?? 0,
+                subscription.Plan.Features
+            );
+            _logger.LogInformation("Payment confirmation email sent successfully to {Email}", request.Email);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to send payment confirmation email for user {UserId} to {Email}", request.UserId, request.Email);
+            // Don't throw - subscription is already created, email failure shouldn't block it
         }
         
         return subscription;
@@ -141,23 +177,59 @@ public class SubscriptionServiceImpl : ISubscriptionService
                         if (plan != null)
                         {
                             _logger.LogInformation("Sending payment confirmation email for Razorpay payment to {Email} for user {UserId}", email, userId);
-                            await _emailService.SendPaymentConfirmationEmailAsync(email, fullName, plan.Name, plan.Price);
+                            await _emailService.SendPaymentConfirmationEmailAsync(email, fullName, plan.Name, plan.Price, plan.Features);
                             _logger.LogInformation("Payment confirmation email sent successfully to {Email}", email);
+
+                            // Add Credits upon successful subscription
+                            if (plan.Name.Contains("Monthly", StringComparison.OrdinalIgnoreCase))
+                            {
+                                await _identityClient.AddCreditsAsync(userId, 500);
+                                _logger.LogInformation("Added 500 credits for Monthly subscription to user {UserId}", userId);
+                            }
+                            else if (plan.Name.Contains("Yearly", StringComparison.OrdinalIgnoreCase))
+                            {
+                                await _identityClient.AddCreditsAsync(userId, 6000);
+                                _logger.LogInformation("Added 6000 credits for Yearly subscription to user {UserId}", userId);
+                            }
                         }
                         else
                         {
-                            _logger.LogWarning("Plan not found for PlanId {PlanId}, skipping email", planId);
+                            _logger.LogWarning("Plan not found for PlanId {PlanId}, skipping email and credits", planId);
                         }
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogError(ex, "Failed to send payment confirmation email for user {UserId} to {Email}", userId, email);
-                        // Don't throw - subscription is already created, email failure shouldn't block webhook
+                        _logger.LogError(ex, "Failed to send payment confirmation email or add credits for user {UserId} to {Email}", userId, email);
+                        // Don't throw - subscription is already created, failure shouldn't block webhook
                     }
                 }
                 else
                 {
                     _logger.LogWarning("Skipping payment email for user {UserId}: Email={Email}, FullName={FullName}", userId, email ?? "NULL", fullName ?? "NULL");
+                    
+                    // Still try to add credits even if email is missing!
+                    try 
+                    {
+                        var plans = await _repository.GetPlansAsync();
+                        var plan = plans.FirstOrDefault(p => p.Id == planId);
+                        if (plan != null)
+                        {
+                            if (plan.Name.Contains("Monthly", StringComparison.OrdinalIgnoreCase))
+                            {
+                                await _identityClient.AddCreditsAsync(userId, 500);
+                                _logger.LogInformation("Added 500 credits for Monthly subscription to user {UserId}", userId);
+                            }
+                            else if (plan.Name.Contains("Yearly", StringComparison.OrdinalIgnoreCase))
+                            {
+                                await _identityClient.AddCreditsAsync(userId, 6000);
+                                _logger.LogInformation("Added 6000 credits for Yearly subscription to user {UserId}", userId);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                         _logger.LogError(ex, "Failed to add credits for user {UserId}", userId);
+                    }
                 }
 
                 // Publish saga event
@@ -189,6 +261,17 @@ public class SubscriptionServiceImpl : ISubscriptionService
 
         await _repository.CancelSubscriptionAsync(subscription.Id);
         _logger.LogInformation("Subscription cancelled for user {UserId}", request.UserId);
+
+        // Reset credits to free-tier default so cancelled users cannot access premium features
+        try
+        {
+            await _identityClient.ResetCreditsAsync(request.UserId);
+            _logger.LogInformation("Credits reset to free-tier default for user {UserId} after cancellation", request.UserId);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to reset credits for user {UserId} after cancellation", request.UserId);
+        }
 
         if (!string.IsNullOrWhiteSpace(request.Email))
         {

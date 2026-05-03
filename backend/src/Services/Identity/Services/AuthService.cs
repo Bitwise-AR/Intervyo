@@ -33,7 +33,8 @@ public class AuthService : IAuthService
             FullName = request.FullName,
             Email = request.Email.ToLowerInvariant(),
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow,
+            Credits = 30
         };
 
         await _userRepository.CreateAsync(user);
@@ -52,6 +53,7 @@ public class AuthService : IAuthService
             FullName = user.FullName,
             Email = user.Email,
             Token = token,
+            Credits = user.Credits,
             Roles = roles
         };
     }
@@ -70,7 +72,8 @@ public class AuthService : IAuthService
             FullName = request.FullName,
             Email = request.Email.ToLowerInvariant(),
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.UtcNow,
+            Credits = 30
         };
 
         await _userRepository.CreateAsync(user);
@@ -88,6 +91,7 @@ public class AuthService : IAuthService
             FullName = user.FullName,
             Email = user.Email,
             Token = token,
+            Credits = user.Credits,
             Roles = roles
         };
     }
@@ -109,6 +113,7 @@ public class AuthService : IAuthService
             FullName = user.FullName,
             Email = user.Email,
             Token = token,
+            Credits = user.Credits,
             Roles = roles
         };
     }
@@ -126,6 +131,7 @@ public class AuthService : IAuthService
             Roles = user.UserRoles.Select(ur => ur.Role.Name).ToList(),
             Role = GetPrimaryRole(user),
             Status = GetStatus(user),
+            Credits = user.Credits,
             CreatedAt = user.CreatedAt
         };
     }
@@ -193,6 +199,16 @@ public class AuthService : IAuthService
         await _emailService.SendOtpEmailAsync(user.Email, otpCode);
     }
 
+    public async Task VerifyPasswordResetOtpAsync(VerifyOtpRequest request)
+    {
+        var user = await _userRepository.GetByEmailAsync(request.Email.ToLowerInvariant());
+        if (user == null)
+            throw new KeyNotFoundException("User not found.");
+
+        if (user.OtpCode != request.OtpCode || user.OtpExpiry < DateTime.UtcNow)
+            throw new InvalidOperationException("Invalid or expired OTP.");
+    }
+
     public async Task<AuthResponse> ResetPasswordWithOtpAsync(ResetPasswordRequest request)
     {
         var user = await _userRepository.GetByEmailAsync(request.Email.ToLowerInvariant());
@@ -218,6 +234,7 @@ public class AuthService : IAuthService
             FullName = user.FullName,
             Email = user.Email,
             Token = token,
+            Credits = user.Credits,
             Roles = roles
         };
     }
@@ -228,6 +245,7 @@ public class AuthService : IAuthService
             ?? throw new KeyNotFoundException("User not found.");
 
         await EnsureUserHasRoleAsync(user, "Inactive");
+        await _emailService.SendAccountDeactivatedEmailAsync(user.Email, user.FullName);
     }
 
     public async Task ActivateUserAsync(Guid userId)
@@ -241,6 +259,7 @@ public class AuthService : IAuthService
 
         _context.UserRoles.RemoveRange(inactiveRoles);
         await _context.SaveChangesAsync();
+        await _emailService.SendAccountReactivatedEmailAsync(user.Email, user.FullName);
     }
 
     public async Task PromoteUserToAdminAsync(Guid userId)
@@ -258,9 +277,13 @@ public class AuthService : IAuthService
             .FirstOrDefaultAsync(u => u.Id == userId)
             ?? throw new KeyNotFoundException("User not found.");
 
+        var email = user.Email;
+        var fullName = user.FullName;
+
         _context.UserRoles.RemoveRange(user.UserRoles);
         _context.Users.Remove(user);
         await _context.SaveChangesAsync();
+        await _emailService.SendAccountDeletedEmailAsync(email, fullName);
     }
 
     private async Task EnsureUserHasRoleAsync(User user, string roleName)
@@ -300,6 +323,7 @@ public class AuthService : IAuthService
             Roles = u.UserRoles.Select(ur => ur.Role.Name).ToList(),
             Role = GetPrimaryRole(u),
             Status = GetStatus(u),
+            Credits = u.Credits,
             CreatedAt = u.CreatedAt
         }).ToList();
     }
@@ -312,5 +336,40 @@ public class AuthService : IAuthService
     private static string GetStatus(User user)
     {
         return user.UserRoles.Any(ur => ur.Role.Name == "Inactive") ? "Deactivated" : "Active";
+    }
+
+    public async Task AddCreditsAsync(Guid userId, int amount)
+    {
+        var user = await _userRepository.GetByIdAsync(userId)
+            ?? throw new KeyNotFoundException("User not found.");
+        
+        user.Credits += amount;
+        await _userRepository.UpdateAsync(user);
+    }
+
+    public async Task DeductCreditsAsync(Guid userId, int amount)
+    {
+        var user = await _userRepository.GetByIdAsync(userId)
+            ?? throw new KeyNotFoundException("User not found.");
+            
+        if (user.Credits < amount)
+            throw new InvalidOperationException("Insufficient credits.");
+            
+        user.Credits -= amount;
+        await _userRepository.UpdateAsync(user);
+    }
+
+    public async Task ResetCreditsAsync(Guid userId)
+    {
+        var user = await _userRepository.GetByIdAsync(userId)
+            ?? throw new KeyNotFoundException("User not found.");
+
+        user.Credits = 30; // Reset to free-tier default
+        await _userRepository.UpdateAsync(user);
+    }
+
+    public async Task DeleteAccountAsync(Guid userId)
+    {
+        await DeleteUserAsync(userId);
     }
 }

@@ -255,6 +255,26 @@ export class DashboardShellComponent {
     this.router.navigate(['/auth/login']);
   }
 
+  deleteAccount() {
+    if (!confirm('Are you sure you want to PERMANENTLY delete your account? This action cannot be undone and all your data (interviews, assessments, credits) will be removed.')) {
+      return;
+    }
+
+    this.profileSaving = true;
+    this.settingsMessage = '';
+    this.authService.deleteAccount().subscribe({
+      next: () => {
+        this.profileSaving = false;
+        this.authService.logout();
+        this.router.navigate(['/auth/login']);
+      },
+      error: (error) => {
+        this.profileSaving = false;
+        this.settingsMessage = error?.error?.message || 'Unable to delete account right now.';
+      }
+    });
+  }
+
   private loadSubscriptionStatus() {
     if (!this.user?.id) {
       this.isPremium = false;
@@ -424,7 +444,7 @@ export class DashboardShellComponent {
   }
 
   private clearedNotificationsKey() {
-    return `mockmasterClearedNotifications:${this.user?.id || 'anonymous'}`;
+    return `IntervyoClearedNotifications:${this.user?.id || 'anonymous'}`;
   }
 
   private getClearedNotificationIds() {

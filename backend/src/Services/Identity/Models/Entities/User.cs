@@ -9,6 +9,7 @@ public class User
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public string? OtpCode { get; set; }
     public DateTime? OtpExpiry { get; set; }
+    public int Credits { get; set; }
 
     public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 }

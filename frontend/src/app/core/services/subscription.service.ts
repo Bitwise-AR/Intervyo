@@ -77,7 +77,7 @@ export class SubscriptionService {
       key: environment.razorpayKey,
       amount: safeAmount * 100,
       currency: "INR",
-      name: "MockMaster Premium",
+      name: "Intervyo Premium",
       description: "Unlock Unlimited Tests & Premium AI Integrations",
       order_id: orderId && orderId !== 'mock_order_id' ? orderId : undefined, // If backend wasn't mocked we would pass the actual order string
       handler: (response: any) => {

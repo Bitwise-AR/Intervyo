@@ -97,4 +97,8 @@ export class AssessmentService {
   getUserResults(userId: string) {
     return this.http.get<any[]>(`${environment.apiBaseUrl}/assessments/attempts/user/${userId}/results`);
   }
+
+  generateCustomAssessment(payload: { targetRole: string; skills: string; numberOfQuestions: number; userId: string }) {
+    return this.http.post<{ attemptId: string; questions: Question[] }>(`${environment.apiBaseUrl}/assessments/custom-test`, payload);
+  }
 }

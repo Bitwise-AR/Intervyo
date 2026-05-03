@@ -19,6 +19,55 @@ public class AssessmentController : ControllerBase
         _logger = logger;
     }
 
+    [HttpPost("custom-test")]
+    public async Task<ActionResult<CustomAssessmentResponse>> GenerateCustomAssessment(
+        [FromBody] CustomAssessmentRequest request,
+        [FromServices] IGeminiService geminiService)
+    {
+        _logger.LogInformation("Generating custom assessment for user {UserId}, role {Role}", request.UserId, request.TargetRole);
+
+        try
+        {
+            // 1. Create a Topic
+            var topicName = $"Custom Test: {request.TargetRole}";
+            var desc = $"Skills: {request.Skills}";
+            var topic = await _service.CreateTopicAsync(new CreateTopicRequest { Name = topicName, Description = desc });
+
+            // hide it from normal topic lists
+            await _service.SetTopicActiveAsync(topic.Id, false); 
+
+            // 2. Generate and Add Questions
+            var createRequests = await geminiService.GenerateMultipleChoiceQuestionsAsync(request.TargetRole, request.Skills, request.NumberOfQuestions, topic.Id);
+            
+            var generatedQuestions = new List<QuestionDto>();
+            foreach (var qRequest in createRequests)
+            {
+                var q = await _service.CreateQuestionAsync(qRequest);
+                generatedQuestions.Add(q);
+            }
+
+            // 3. Start Attempt
+            var attemptId = await _service.StartAttemptAsync(new StartAttemptRequest 
+            {
+                TopicId = topic.Id,
+                UserId = request.UserId
+            });
+
+            _logger.LogInformation("Custom assessment generated. AttemptId: {AttemptId}", attemptId);
+
+            return Ok(new CustomAssessmentResponse
+            {
+                AttemptId = attemptId,
+                Questions = generatedQuestions
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Custom assessment generation failed for user {UserId}", request.UserId);
+            return StatusCode(500, new { message = ex.Message });
+        }
+    }
+
     [HttpGet("topics")]
     public async Task<ActionResult<List<TopicDto>>> GetTopics()
     {

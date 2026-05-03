@@ -69,7 +69,11 @@ export class AuthService {
   getProfile(): Observable<any> {
     const role = localStorage.getItem(this.roleKey);
     return this.http.get(`${environment.apiBaseUrl}/auth/profile`).pipe(
-      map((profile: any) => this.normalizeProfileUser(profile))
+      map((profile: any) => this.normalizeProfileUser(profile)),
+      tap(profile => {
+        this.setStoredUser(profile);
+        this.currentUserSubject.next(profile);
+      })
     );
   }
 
@@ -88,6 +92,10 @@ export class AuthService {
     return this.http.post(`${environment.apiBaseUrl}/auth/forgot-password`, { email });
   }
 
+  verifyOtp(email: string, otpCode: string): Observable<any> {
+    return this.http.post(`${environment.apiBaseUrl}/auth/verify-otp`, { email, otpCode });
+  }
+
   resetPassword(payload: { email: string; otpCode: string; newPassword: string }): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${environment.apiBaseUrl}/auth/reset-password`, payload).pipe(
       tap(res => {
@@ -98,6 +106,10 @@ export class AuthService {
         }
       })
     );
+  }
+
+  deleteAccount(): Observable<any> {
+    return this.http.delete<any>(`${environment.apiBaseUrl}/auth/delete-account`);
   }
 
   logout() {
@@ -158,7 +170,8 @@ export class AuthService {
       fullName: source.fullName,
       email: source.email || fallbackEmail,
       roles: source.roles,
-      role: source.role
+      role: source.role,
+      credits: source.credits
     });
   }
 
@@ -175,6 +188,7 @@ export class AuthService {
       email: source?.email,
       roles,
       role: roles[0] || source?.role || 'Candidate',
+      credits: source?.credits ?? 0,
       createdAt: source?.createdAt
     };
   }
@@ -190,7 +204,8 @@ export class AuthService {
       fullName: email?.split('@')[0] || (isAdmin ? 'Admin User' : 'Candidate'),
       email,
       roles: [isAdmin ? 'Admin' : 'Candidate'],
-      role: isAdmin ? 'Admin' : 'Candidate'
+      role: isAdmin ? 'Admin' : 'Candidate',
+      credits: isAdmin ? 999999 : 30
     };
   }
 }

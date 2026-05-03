@@ -1,9 +1,9 @@
 <!-- Top Navigation Bar -->
 <header class="sticky top-0 w-full border-b-2 border-slate-900 bg-white dark:bg-slate-900 shadow-[0px_4px_0px_0px_#1E293B] z-50">
 <nav class="flex justify-between items-center px-8 py-4 max-w-full mx-auto">
-<div class="text-2xl font-black uppercase italic text-slate-900 dark:text-white">
-                Intervyo
-            </div>
+<div class="flex items-center">
+    <img src="images/logo.png" alt="Intervyo" class="h-14 w-auto">
+</div>
 <div class="hidden md:flex gap-8 items-center">
 <a class="font-label-bold text-label-bold text-violet-600 border-b-2 border-violet-600 pb-1 hover:-translate-y-0.5 transition-transform duration-200" href="#">Features</a>
 <a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200" href="#">Pricing</a>
@@ -11,8 +11,8 @@
 <a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200" href="#">Resources</a>
 </div>
 <div class="flex gap-4">
-<button routerLink="/auth/login" class="font-button text-button px-6 py-2 border-2 border-navy-900 rounded-lg text-navy-900 hover:-translate-y-0.5 transition-transform duration-200 active:translate-y-0">Login</button>
-<button routerLink="/auth/register" class="font-button text-button px-6 py-2 bg-primary text-white border-2 border-navy-900 rounded-lg shadow-[4px_4px_0px_0px_#1E293B] hover:-translate-y-0.5 transition-transform duration-200 active:translate-y-0 active:shadow-none">Get Started</button>
+<a class="px-6 py-2 border-2 border-violet-600 rounded-lg font-label-bold text-label-bold text-violet-600 bg-white hover:bg-violet-50 transition-colors duration-200" href="/login">Login</a>
+<a class="px-6 py-2 bg-violet-600 border-2 border-violet-600 rounded-lg font-label-bold text-label-bold text-white hover:bg-violet-700 transition-colors duration-200 shadow-[3px_3px_0px_0px_#1E293B]" href="/register">Get Started</a>
 </div>
 </nav>
 </header>
@@ -138,7 +138,7 @@
 <footer class="w-full border-t-2 border-slate-900 bg-slate-50 dark:bg-slate-950">
 <div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-16 w-full container mx-auto">
 <div class="col-span-1 md:col-span-1">
-<div class="text-xl font-black text-slate-900 dark:text-white mb-6">Intervyo</div>
+<div class="mb-6"><img src="images/logo.png" alt="Intervyo" class="h-12 w-auto"></div>
 <p class="font-body-md text-slate-500 mb-6 max-w-xs">Elevating careers through intelligent preparation. Practice better, interview smarter.</p>
 <div class="flex gap-4">
 <div class="w-10 h-10 bg-white border-2 border-navy-900 rounded-lg flex items-center justify-center cursor-pointer hover:-translate-y-1 transition-transform">

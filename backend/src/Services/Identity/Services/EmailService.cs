@@ -90,6 +90,47 @@ public class EmailService : IEmailService
         ";
         await SendEmailAsync(to, subject, body);
     }
+    
+    public async Task SendAccountDeletedEmailAsync(string to, string userName)
+    {
+        var subject = "Account Deleted - Intervyo";
+        var body = $@"
+        <h1>Account Deleted</h1>
+        <p>Hi {userName},</p>
+        <p>As requested, your Intervyo account has been permanently deleted. All your data has been removed from our systems.</p>
+        <p>We're sorry to see you go! If this was a mistake, please reach out to our support team.</p>
+        <br>
+        <p>Best regards,<br>Intervyo Team</p>
+        ";
+        await SendEmailAsync(to, subject, body);
+    }
+
+    public async Task SendAccountDeactivatedEmailAsync(string to, string userName)
+    {
+        var subject = "Account Deactivated - Intervyo";
+        var body = $@"
+        <h1>Account Deactivated</h1>
+        <p>Hi {userName},</p>
+        <p>Your Intervyo account has been deactivated by an administrator. You will no longer be able to log in or access your data.</p>
+        <p>If you believe this is an error, please contact support.</p>
+        <br>
+        <p>Best regards,<br>Intervyo Team</p>
+        ";
+        await SendEmailAsync(to, subject, body);
+    }
+
+    public async Task SendAccountReactivatedEmailAsync(string to, string userName)
+    {
+        var subject = "Account Reactivated - Intervyo";
+        var body = $@"
+        <h1>Welcome Back!</h1>
+        <p>Hi {userName},</p>
+        <p>Your Intervyo account has been reactivated. You can now log in and resume your practice.</p>
+        <br>
+        <p>Best regards,<br>Intervyo Team</p>
+        ";
+        await SendEmailAsync(to, subject, body);
+    }
 }
 
 public class EmailSettings

@@ -217,7 +217,7 @@ export class AdminShellComponent {
   }
 
   private clearedNotificationsKey() {
-    return 'mockmasterAdminClearedNotifications';
+    return 'IntervyoAdminClearedNotifications';
   }
 
   private getClearedNotificationIds() {

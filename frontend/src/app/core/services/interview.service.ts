@@ -21,6 +21,23 @@ export class InterviewService {
     }
   }
 
+  // ─── Backend Integration ───
+  createSession(userId: string, topicName: string, questions: string[] = []): Observable<any> {
+    return this.http.post(`${environment.apiBaseUrl}/interviews/sessions`, {
+      userId,
+      topicName,
+      questions: questions.map((q, i) => ({ questionText: q, orderIndex: i }))
+    });
+  }
+
+  generateCustomSession(userId: string, targetRole: string, resumeFile: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('targetRole', targetRole);
+    formData.append('resume', resumeFile);
+
+    return this.http.post(`${environment.apiBaseUrl}/interviews/custom-session?userId=${userId}`, formData);
+  }
+
   // ─── Web Speech API: Text-to-Speech ───
   speakText(text: string) {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {

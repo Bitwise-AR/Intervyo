@@ -318,3 +318,4 @@ E:\Intervyo new\backend\tests\AssessmentService.Tests\obj\Debug\net10.0\refint\A
 E:\Intervyo new\backend\tests\AssessmentService.Tests\obj\Debug\net10.0\AssessmentService.Tests.pdb
 E:\Intervyo new\backend\tests\AssessmentService.Tests\obj\Debug\net10.0\AssessmentService.Tests.genruntimeconfig.cache
 E:\Intervyo new\backend\tests\AssessmentService.Tests\obj\Debug\net10.0\ref\AssessmentService.Tests.dll
+E:\Intervyo new\backend\tests\AssessmentService.Tests\obj\Debug\net10.0\AssessmentService.Tests.sourcelink.json

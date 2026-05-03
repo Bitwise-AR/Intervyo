@@ -25,8 +25,7 @@ public class EmailService : IEmailService
 
         var bodyBuilder = new BodyBuilder
         {
-            HtmlBody = body,
-            TextBody = body
+            HtmlBody = body
         };
         message.Body = bodyBuilder.ToMessageBody();
 
@@ -52,8 +51,21 @@ public class EmailService : IEmailService
         }
     }
 
-    public async Task SendPaymentConfirmationEmailAsync(string to, string userName, string planName, decimal amount)
+    public async Task SendPaymentConfirmationEmailAsync(string to, string userName, string planName, decimal amount, string features)
     {
+        // Parse features JSON array into a list
+        var featuresList = new List<string>();
+        try
+        {
+            var parsed = System.Text.Json.JsonSerializer.Deserialize<List<string>>(features);
+            if (parsed != null) featuresList = parsed;
+        }
+        catch { /* If parsing fails, show no features */ }
+
+        var featuresHtml = featuresList.Count > 0
+            ? "<h3>Features Included</h3><ul>" + string.Join("", featuresList.Select(f => $"<li style='padding: 4px 0;'>{f}</li>")) + "</ul>"
+            : "";
+
         var subject = "Payment Confirmation - Intervyo Subscription";
         var body = $@"
         <h1>Payment Confirmed</h1>
@@ -66,6 +78,7 @@ public class EmailService : IEmailService
             <p><strong>Amount Paid:</strong> ₹{amount:F2}</p>
             <p><strong>Payment Date:</strong> {DateTime.UtcNow:F}</p>
             <p><strong>Status:</strong> <span style='color: green; font-weight: bold;'>Confirmed</span></p>
+            {featuresHtml}
         </div>
         
         <p>You now have full access to all features in your plan. You can start practicing interviews and assessments immediately.</p>

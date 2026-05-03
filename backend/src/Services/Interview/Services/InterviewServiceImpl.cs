@@ -7,24 +7,49 @@ public class InterviewServiceImpl : IInterviewService
 {
     private readonly IInterviewRepository _repository;
     private readonly IGeminiService _geminiService;
+    private readonly IIdentityClient _identityClient;
 
-    public InterviewServiceImpl(IInterviewRepository repository, IGeminiService geminiService)
+    public InterviewServiceImpl(IInterviewRepository repository, IGeminiService geminiService, IIdentityClient identityClient)
     {
         _repository = repository;
         _geminiService = geminiService;
+        _identityClient = identityClient;
     }
 
     public async Task<SessionDto> CreateSessionAsync(CreateSessionRequest request)
     {
+        await _identityClient.DeductCreditsAsync(request.UserId, 10);
+
         if (request.Questions.Count == 0)
         {
-            var generatedQuestions = await _geminiService.GenerateMockQuestionsAsync(request.TopicName, 3);
+            var generatedQuestions = await _geminiService.GenerateMockQuestionsAsync(request.TopicName, 5);
             request.Questions.AddRange(generatedQuestions);
         }
 
         if (request.Questions.Count == 0)
             throw new InvalidOperationException("At least one question is required.");
 
+        return await _repository.CreateSessionAsync(request);
+    }
+
+    public async Task<SessionDto> CreateCustomSessionAsync(Guid userId, string targetRole, string resumeText)
+    {
+        // 1. Deduct credits
+        await _identityClient.DeductCreditsAsync(userId, 10);
+
+        // 2. Generate questions via AI
+        var questions = await _geminiService.GenerateCustomQuestionsAsync(targetRole, resumeText, 5);
+
+        // 3. Prepare session request
+        var request = new CreateSessionRequest
+        {
+            UserId = userId,
+            TopicName = $"Custom Mock Interview: {targetRole}",
+            ScheduledAt = DateTime.UtcNow,
+            Questions = questions
+        };
+
+        // 4. Create session
         return await _repository.CreateSessionAsync(request);
     }
 

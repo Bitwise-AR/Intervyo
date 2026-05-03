@@ -9,10 +9,14 @@
       </label>
     </div>
 
-    <div class="catalog-hero">
-      <p class="eyebrow">Mock Interviews</p>
-      <h1>Interview Studio</h1>
-      <p>Prepare for your dream role with realistic mock interviews. Pick a role, answer 5 questions on-camera, and get instant AI feedback.</p>
+    <div class="catalog-hero" style="max-width: none; display: flex; justify-content: space-between; align-items: flex-end;">
+      <div style="max-width: 650px;">
+        <p class="eyebrow">Mock Interviews</p>
+        <h1>Interview Studio</h1>
+        <p>Prepare for your dream role with realistic mock interviews. Pick a role, answer 5 questions on-camera, and get instant AI feedback.</p>
+      </div>
+      <button class="start-btn pulse" *ngIf="isFreeUser" routerLink="/candidate/payment-history" style="display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 0; padding: 12px 24px; background: #ef6bb7; color: #4a0930; border: 2px solid #111827; margin-bottom: 10px;">⚡UPGRADE TO PREMIUM</button>
+      <button class="start-btn pulse" *ngIf="!isFreeUser" (click)="openCustomModal()" style="display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 0; padding: 12px 24px; background: #38bdf8; color: #0f172a; border: 2px solid #111827; margin-bottom: 10px; box-shadow: 4px 4px 0 #0f172a;">✨ CUSTOM INTERVIEW</button>
     </div>
 
     <div class="catalog-grid">
@@ -67,6 +71,7 @@
             <svg *ngIf="check.icon === 'camera'" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
             <svg *ngIf="check.icon === 'mic'" viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
             <svg *ngIf="check.icon === 'resolution'" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+            <svg *ngIf="check.icon === 'ai'" viewBox="0 0 24 24"><path d="M12 2l2.3 7 7.4.8-5.6 4.9 1.7 7.3-6.8-4-6.8 4 1.7-7.3-5.6-4.9 7.4-.8L12 2z"/></svg>
           </div>
           <div class="check-info">
             <span class="check-label">{{ check.label }}</span>
@@ -184,3 +189,69 @@
   </ng-container>
 
 </section>
+<div class="modal-overlay" *ngIf="showSubmitConfirm">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-icon warning">
+        <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+      </div>
+      <h2>End Interview?</h2>
+    </div>
+    <div class="modal-body">
+      <p>Are you sure you want to finish this mock interview and see your AI evaluation? You can still go back and refine your current answer.</p>
+      <div class="summary-box" *ngIf="selectedRole">
+        <div class="summary-item">
+          <span>Role</span>
+          <strong>{{ selectedRole.name }}</strong>
+        </div>
+        <div class="summary-item">
+          <span>Progress</span>
+          <strong>{{ currentIndex + 1 }} / {{ questions.length }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn secondary" (click)="cancelSubmit()">Back to Interview</button>
+      <button class="modal-btn primary" (click)="finalSubmit()">Finish & Evaluate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ CUSTOM INTERVIEW MODAL ══════ -->
+<div class="modal-overlay" *ngIf="showCustomModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-icon warning" style="background: #e0e7ff; border-color: #4338ca; color: #4338ca;">
+        <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.45l8.15 14.1H3.85L12 5.45zM11 10h2v4h-2v-4zm0 6h2v2h-2v-2z"/></svg>
+      </div>
+      <h2>Create Custom Interview</h2>
+    </div>
+    <div class="modal-body" style="text-align: left;">
+      <p>Personalize your interview by specifying the target role and uploading your resume. Our AI will generate custom questions just for you.</p>
+      
+      <div class="form-group" style="margin-bottom: 1.5rem;">
+        <label style="display: block; font-weight: 800; margin-bottom: 0.5rem; color: #1e293b;">Desired Role</label>
+        <input [(ngModel)]="customRole" type="text" placeholder="e.g. Senior Backend Developer" style="width: 100%; padding: 0.75rem; border: 2px solid #1e293b; border-radius: 8px; font-weight: 600;">
+      </div>
+
+      <div class="form-group">
+        <label style="display: block; font-weight: 800; margin-bottom: 0.5rem; color: #1e293b;">Upload Resume (PDF, DOCX, TXT)</label>
+        <div class="file-upload-box" style="border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.2s;" (click)="fileInput.click()">
+          <input #fileInput type="file" (change)="handleResumeUpload($event)" accept=".pdf,.docx,.txt,.doc" style="display: none;">
+          <div *ngIf="!customResumeFile">
+            <svg viewBox="0 0 24 24" style="width: 48px; height: 48px; fill: #64748b; margin-bottom: 1rem;"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            <p style="margin: 0; font-weight: 700; color: #64748b;">Click to upload or drag and drop</p>
+          </div>
+          <div *ngIf="customResumeFile" class="file-info" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+            <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: #16a34a;"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            <span style="font-weight: 800; color: #1e293b;">{{ customResumeFile.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn secondary" (click)="closeCustomModal()">Cancel</button>
+      <button class="modal-btn primary" [disabled]="!customRole || !customResumeFile" (click)="startCustomInterview()">Generate Interview</button>
+    </div>
+  </div>
+</div>

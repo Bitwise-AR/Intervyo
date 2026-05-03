@@ -38,6 +38,7 @@ export class DashboardComponent implements OnInit {
   };
 
   ngOnInit() {
+    this.authService.getProfile().subscribe();
     this.authService.currentUser$.subscribe(user => {
       this.user = user;
       if (this.user?.id) {

@@ -8,5 +8,6 @@ public class UserProfileResponse
     public List<string> Roles { get; set; } = new();
     public string Role { get; set; } = "Candidate";
     public string Status { get; set; } = "Active";
+    public int Credits { get; set; }
     public DateTime CreatedAt { get; set; }
 }

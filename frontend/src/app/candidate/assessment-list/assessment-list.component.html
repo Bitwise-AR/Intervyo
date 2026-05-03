@@ -15,10 +15,13 @@
     </label>
   </div>
 
-  <div class="catalog-hero">
-    <p class="eyebrow">Assessments</p>
-    <h1>Assessments Catalog</h1>
-    <p>Master your next interview with industry-standard mock exams powered by AI. Choose your path and start practice.</p>
+  <div class="catalog-hero" style="max-width: none; display: flex; justify-content: space-between; align-items: flex-end;">
+    <div style="max-width: 650px;">
+      <p class="eyebrow">Assessments</p>
+      <h1>Assessments Catalog</h1>
+      <p>Master your next interview with industry-standard mock exams powered by AI. Choose your path and start practice.</p>
+    </div>
+    <button class="start-btn pulse" *ngIf="isFreeUser" routerLink="/candidate/payment-history" style="display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 0; padding: 12px 24px; background: #ef6bb7; color: #4a0930; border: 2px solid #111827; white-space: nowrap; margin-bottom: 10px;">⚡UPGRADE TO PREMIUM</button>
   </div>
 
   <div *ngIf="loading" class="loading-card">Loading assessments...</div>
@@ -47,8 +50,35 @@
 
   <div *ngIf="!loading && filteredTopics.length === 0" class="loading-card">No assessments match this filter.</div>
 
-  <button class="custom-test-btn">
+  <button *ngIf="!isFreeUser" class="custom-test-btn" (click)="openCustomModal()">
     <span>+</span>
     Custom Test
   </button>
+
+  <div class="modal-overlay" *ngIf="showCustomModal">
+    <div class="modal-card" style="max-width: 500px; padding: 24px;">
+      <div class="modal-header" style="margin-bottom: 20px;">
+        <h2>Create Custom Test</h2>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+          <label style="font-weight: 500; font-size: 0.9em;">Target Role</label>
+          <input type="text" [(ngModel)]="customRole" placeholder="e.g. Senior Frontend Developer" style="padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+        </div>
+        <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+          <label style="font-weight: 500; font-size: 0.9em;">Skills to evaluate</label>
+          <input type="text" [(ngModel)]="customSkills" placeholder="e.g. Angular, RxJS, CSS" style="padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+        </div>
+        <div class="form-group" style="display: flex; flex-direction: column; gap: 6px;">
+          <label style="font-weight: 500; font-size: 0.9em;">Number of Questions</label>
+          <input type="number" [(ngModel)]="customCount" min="3" max="20" style="padding: 10px; border-radius: 6px; border: 1px solid #ccc;">
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+        <button class="modal-btn secondary" (click)="closeCustomModal()" style="padding: 10px 16px; border-radius: 6px; border: 1px solid #ccc; background: white; cursor: pointer;">Cancel</button>
+        <button class="modal-btn primary" [disabled]="!customRole || !customSkills" (click)="startCustomTest()" style="padding: 10px 16px; border-radius: 6px; background: #6366f1; color: white; border: none; cursor: pointer;">Start Test</button>
+      </div>
+    </div>
+  </div>
 </section>
+

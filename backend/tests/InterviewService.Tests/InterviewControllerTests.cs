@@ -74,4 +74,36 @@ public class InterviewControllerTests
         var returnedResponse = Assert.IsType<InterviewResponseDto>(createdResult.Value);
         Assert.Equal("Mock Answer", returnedResponse.ResponseText);
     }
+
+    [Fact]
+    public async Task GenerateCustomSession_ValidRequest_ReturnsCreatedAtAction()
+    {
+        // Arrange
+        var userId = Guid.NewGuid();
+        var fileMock = new Mock<Microsoft.AspNetCore.Http.IFormFile>();
+        var content = "Mock Resume Content";
+        var fileName = "resume.txt";
+        var ms = new System.IO.MemoryStream();
+        var writer = new System.IO.StreamWriter(ms);
+        writer.Write(content);
+        writer.Flush();
+        ms.Position = 0;
+        fileMock.Setup(_ => _.OpenReadStream()).Returns(ms);
+        fileMock.Setup(_ => _.FileName).Returns(fileName);
+        fileMock.Setup(_ => _.Length).Returns(ms.Length);
+
+        var request = new CreateCustomSessionRequest { TargetRole = "Software Engineer", Resume = fileMock.Object };
+        var sessionDto = new SessionDto { Id = Guid.NewGuid(), UserId = userId, TopicName = "Custom Mock Interview: Software Engineer" };
+        
+        _serviceMock.Setup(s => s.CreateCustomSessionAsync(userId, request.TargetRole, It.IsAny<string>())).ReturnsAsync(sessionDto);
+
+        // Act
+        var result = await _controller.GenerateCustomSession(request, userId);
+
+        // Assert
+        var createdResult = Assert.IsType<CreatedAtActionResult>(result.Result);
+        var returnedSession = Assert.IsType<SessionDto>(createdResult.Value);
+        Assert.Equal(sessionDto.Id, returnedSession.Id);
+        Assert.Contains("Software Engineer", returnedSession.TopicName);
+    }
 }

@@ -58,6 +58,12 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   timeLeft = 600; // 10 minutes
   timerInterval: any;
 
+  // Custom Test
+  isCustomTest = false;
+  customTestRole = '';
+  customTestSkills = '';
+  customTestCount = 5;
+
   // Proctoring
   warningCount = 0;
   maxWarnings = 3;
@@ -65,13 +71,23 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   autoSubmittingByProctor = false;
   private lastWarningAt = 0;
   private activeStreams: MediaStream[] = [];
+  showSubmitConfirm = false;
 
   // Question nav panel
   navPanelOpen = true;
 
   ngOnInit() {
     this.attemptId = this.route.snapshot.paramMap.get('id') || '';
-    this.topicId = this.route.snapshot.queryParamMap.get('topic') || '';
+    if (this.attemptId === 'custom') {
+      this.isCustomTest = true;
+      this.customTestRole = this.route.snapshot.queryParamMap.get('role') || '';
+      this.customTestSkills = this.route.snapshot.queryParamMap.get('skills') || '';
+      this.customTestCount = parseInt(this.route.snapshot.queryParamMap.get('count') || '5', 10);
+      
+      this.envChecks.push({ label: 'Generating Questions with AI', icon: 'ai', status: 'pending', required: true });
+    } else {
+      this.topicId = this.route.snapshot.queryParamMap.get('topic') || '';
+    }
     this.runEnvironmentChecks();
   }
 
@@ -113,6 +129,41 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     await this.delay(300);
     this.envChecks[4].status = window.innerWidth >= 1024 ? 'pass' : 'fail';
 
+    if (this.isCustomTest) {
+      const aiCheck = this.envChecks.find(c => c.label === 'Generating Questions with AI');
+      if (aiCheck) aiCheck.status = 'checking';
+      
+      const user = this.authService.getCurrentUserSnapshot();
+      if (!user?.id) {
+          if (aiCheck) aiCheck.status = 'fail';
+      } else {
+          try {
+             console.log('Generating custom assessment questions for:', this.customTestRole);
+             const res = await new Promise<any>((resolve, reject) => {
+                 this.assessmentService.generateCustomAssessment({
+                     targetRole: this.customTestRole,
+                     skills: this.customTestSkills,
+                     numberOfQuestions: this.customTestCount,
+                     userId: user.id
+                 }).subscribe({
+                     next: resolve,
+                     error: (err) => {
+                         console.error('Custom assessment generation failed:', err);
+                         reject(err);
+                     }
+                 });
+             });
+             
+             console.log('Questions generated successfully:', res.questions?.length);
+             this.attemptId = res.attemptId;
+             this.questions = res.questions;
+             if (aiCheck) aiCheck.status = 'pass';
+          } catch(err) {
+             if (aiCheck) aiCheck.status = 'fail';
+          }
+      }
+    }
+
     this.envCheckComplete = true;
     this.envCheckAllPassed = this.envChecks
       .filter(c => c.required)
@@ -131,6 +182,14 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   // ─── Question Loading ─────────────────────────────────────────
 
   private loadQuestions() {
+    if (this.isCustomTest && this.questions.length > 0) {
+        this.loading = false;
+        this.enterFullScreen();
+        this.bindProctorEvents();
+        this.startTimer();
+        return;
+    }
+
     this.loading = true;
     this.assessmentService.getQuestionsByTopic(this.topicId).subscribe({
       next: (questions) => {
@@ -230,6 +289,19 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   }
 
   // ─── Submit ───────────────────────────────────────────────────
+
+  confirmAndSubmit() {
+    this.showSubmitConfirm = true;
+  }
+
+  cancelSubmit() {
+    this.showSubmitConfirm = false;
+  }
+
+  finalSubmit() {
+    this.showSubmitConfirm = false;
+    this.submitAssessment();
+  }
 
   submitAssessment() {
     if (this.submitting) return;
@@ -331,12 +403,12 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
 
     try {
       const userId = item.userId || 'anonymous';
-      const key = `mockmasterHistory:${userId}`;
+      const key = `IntervyoHistory:${userId}`;
       const existing = JSON.parse(localStorage.getItem(key) || '[]');
       const withoutDuplicate = existing.filter((entry: any) => entry.id !== item.id);
       localStorage.setItem(key, JSON.stringify([item, ...withoutDuplicate].slice(0, 50)));
     } catch {
-      localStorage.setItem(`mockmasterHistory:${item.userId || 'anonymous'}`, JSON.stringify([item]));
+      localStorage.setItem(`IntervyoHistory:${item.userId || 'anonymous'}`, JSON.stringify([item]));
     }
   }
 

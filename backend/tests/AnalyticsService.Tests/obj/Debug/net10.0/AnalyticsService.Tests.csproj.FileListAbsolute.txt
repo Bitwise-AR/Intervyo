@@ -314,3 +314,4 @@ E:\Intervyo new\backend\tests\AnalyticsService.Tests\obj\Debug\net10.0\refint\An
 E:\Intervyo new\backend\tests\AnalyticsService.Tests\obj\Debug\net10.0\AnalyticsService.Tests.pdb
 E:\Intervyo new\backend\tests\AnalyticsService.Tests\obj\Debug\net10.0\AnalyticsService.Tests.genruntimeconfig.cache
 E:\Intervyo new\backend\tests\AnalyticsService.Tests\obj\Debug\net10.0\ref\AnalyticsService.Tests.dll
+E:\Intervyo new\backend\tests\AnalyticsService.Tests\obj\Debug\net10.0\AnalyticsService.Tests.sourcelink.json

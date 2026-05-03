@@ -993,3 +993,14 @@ E:\Intervyo new\backend\src\Services\Interview\obj\Debug\net10.0\refint\Intervie
 E:\Intervyo new\backend\src\Services\Interview\obj\Debug\net10.0\InterviewService.pdb
 E:\Intervyo new\backend\src\Services\Interview\obj\Debug\net10.0\InterviewService.genruntimeconfig.cache
 E:\Intervyo new\backend\src\Services\Interview\obj\Debug\net10.0\ref\InterviewService.dll
+E:\Intervyo new\backend\src\Services\Interview\obj\Debug\net10.0\InterviewService.sourcelink.json
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\DocumentFormat.OpenXml.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\DocumentFormat.OpenXml.Framework.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\UglyToad.PdfPig.Core.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\UglyToad.PdfPig.DocumentLayoutAnalysis.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\UglyToad.PdfPig.Fonts.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\UglyToad.PdfPig.Package.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\UglyToad.PdfPig.Tokenization.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\UglyToad.PdfPig.Tokens.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\UglyToad.PdfPig.dll
+e:\Intervyo new\backend\src\Services\Interview\bin\Debug\net10.0\System.IO.Packaging.dll

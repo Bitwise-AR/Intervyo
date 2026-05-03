@@ -28,6 +28,34 @@ public class InterviewController : ControllerBase
         return CreatedAtAction(nameof(GetSession), new { sessionId = session.Id }, session);
     }
 
+    [HttpPost("custom-session")]
+    public async Task<ActionResult<SessionDto>> GenerateCustomSession([FromForm] CreateCustomSessionRequest request, [FromQuery] Guid userId)
+    {
+        _logger.LogInformation("Generating custom interview session for user {UserId}, Role {Role}", userId, request.TargetRole);
+        
+        if (request.Resume == null || request.Resume.Length == 0)
+        {
+            return BadRequest(new { message = "Resume file is required." });
+        }
+
+        try
+        {
+            // 1. Extract text from resume
+            var resumeText = await ResumeParser.ExtractTextAsync(request.Resume);
+            
+            // 2. Create custom session
+            var session = await _service.CreateCustomSessionAsync(userId, request.TargetRole, resumeText);
+            
+            _logger.LogInformation("Custom interview session created: {SessionId}", session.Id);
+            return CreatedAtAction(nameof(GetSession), new { sessionId = session.Id }, session);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to generate custom session for user {UserId}", userId);
+            return StatusCode(500, new { message = ex.Message });
+        }
+    }
+
     [HttpGet("sessions/{sessionId}")]
     public async Task<ActionResult<SessionDto>> GetSession(Guid sessionId)
     {

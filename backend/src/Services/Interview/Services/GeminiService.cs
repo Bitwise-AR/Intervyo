@@ -46,6 +46,41 @@ public class GeminiService : IGeminiService
         return Enumerable.Range(1, count).Select(i => new CreateInterviewQuestionRequest { QuestionText = $"Generated Question {i} for {topicName}", OrderIndex = i - 1 }).ToList();
     }
 
+    public async Task<List<CreateInterviewQuestionRequest>> GenerateCustomQuestionsAsync(string role, string resumeText, int count = 5)
+    {
+        if (string.IsNullOrEmpty(_apiKey) || _apiKey == "YOUR_GEMINI_API_KEY_HERE")
+        {
+            _logger.LogWarning("Gemini API Key is missing or invalid. Returning dummy questions.");
+            return Enumerable.Range(1, count).Select(i => new CreateInterviewQuestionRequest { QuestionText = $"Mock Question {i} for {role}", OrderIndex = i - 1 }).ToList();
+        }
+
+        var prompt = $"You are an expert technical interviewer. Generate {count} open-ended technical interview questions for a candidate applying for the role: '{role}'. \n" +
+                     $"Consider the following resume/profile context to tailor the questions: \n\n" +
+                     $"{resumeText} \n\n" +
+                     "Do NOT generate multiple choice questions. Generate open-ended questions suitable for a verbal interview. \n" +
+                     "Output EXACTLY a JSON array of strings, e.g. [\"question 1\", \"question 2\", ...]. No markdown formatting outside of the JSON.";
+
+        _logger.LogInformation("Calling Gemini for custom {Role} questions...", role);
+        var result = await CallGeminiAsync(prompt);
+
+        try
+        {
+            var cleanResult = result.Replace("```json", "").Replace("```", "").Trim();
+            var questionsRaw = JsonSerializer.Deserialize<List<string>>(cleanResult);
+            if (questionsRaw != null)
+            {
+                _logger.LogInformation("Successfully generated {Count} custom questions from Gemini.", questionsRaw.Count);
+                return questionsRaw.Select((q, i) => new CreateInterviewQuestionRequest { QuestionText = q, OrderIndex = i }).ToList();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to parse Gemini response for custom questions. Raw: {RawResult}", result);
+        }
+
+        return Enumerable.Range(1, count).Select(i => new CreateInterviewQuestionRequest { QuestionText = $"Generated Question {i} for {role}", OrderIndex = i - 1 }).ToList();
+    }
+
     public async Task<string> GenerateFeedbackAsync(string topicName, List<InterviewQuestionDto> questions, List<InterviewResponseDto> responses)
     {
         if (string.IsNullOrEmpty(_apiKey) || _apiKey == "YOUR_GEMINI_API_KEY_HERE")
@@ -69,9 +104,10 @@ public class GeminiService : IGeminiService
 
     private async Task<string> CallGeminiAsync(string prompt)
     {
-        var url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={_apiKey}";
+        var url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={_apiKey}";
         
         var requestBody = new
+
         {
             contents = new[]
             {

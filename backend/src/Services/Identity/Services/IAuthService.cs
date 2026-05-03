@@ -15,6 +15,11 @@ public interface IAuthService
     Task PromoteUserToAdminAsync(Guid userId);
     Task DeleteUserAsync(Guid userId);
     Task RequestPasswordResetOtpAsync(ForgotPasswordRequest request);
+    Task VerifyPasswordResetOtpAsync(VerifyOtpRequest request);
     Task<AuthResponse> ResetPasswordWithOtpAsync(ResetPasswordRequest request);
     Task<List<UserProfileResponse>> GetAllUsersAsync();
+    Task AddCreditsAsync(Guid userId, int amount);
+    Task DeductCreditsAsync(Guid userId, int amount);
+    Task ResetCreditsAsync(Guid userId);
+    Task DeleteAccountAsync(Guid userId);
 }

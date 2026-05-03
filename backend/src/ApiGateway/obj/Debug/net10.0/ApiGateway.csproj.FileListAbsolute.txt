@@ -240,3 +240,4 @@ E:\Intervyo new\backend\src\ApiGateway\obj\Debug\net10.0\refint\ApiGateway.dll
 E:\Intervyo new\backend\src\ApiGateway\obj\Debug\net10.0\ApiGateway.pdb
 E:\Intervyo new\backend\src\ApiGateway\obj\Debug\net10.0\ApiGateway.genruntimeconfig.cache
 E:\Intervyo new\backend\src\ApiGateway\obj\Debug\net10.0\ref\ApiGateway.dll
+E:\Intervyo new\backend\src\ApiGateway\obj\Debug\net10.0\ApiGateway.sourcelink.json

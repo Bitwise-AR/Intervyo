@@ -76,6 +76,7 @@ export class PaymentHistoryComponent implements OnInit {
                  this.currentSubscription = subscription;
                  this.history = [this.toHistoryRecord(subscription, response.razorpay_payment_id, record), ...this.history].slice(0, 20);
                  this.logSubscriptionActivity('SubscriptionConfirmed', `${planName} confirmed.`);
+                 this.authService.getProfile().subscribe();
                  alert('Payment Successful! Payment ID: ' + response.razorpay_payment_id);
                },
                error: () => alert('Payment was captured, but premium activation failed. Please contact support.')

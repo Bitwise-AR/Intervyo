@@ -127,7 +127,7 @@ export class HistoryComponent implements OnInit {
   }
 
   private historyKey(userId: string) {
-    return `mockmasterHistory:${userId}`;
+    return `IntervyoHistory:${userId}`;
   }
 
   private assessmentSummary(result: any, score: number, totalQuestions: number, percentage: number) {

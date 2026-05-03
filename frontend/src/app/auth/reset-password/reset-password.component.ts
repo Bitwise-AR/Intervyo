@@ -25,8 +25,9 @@ export class ResetPasswordComponent {
   showConfirmPassword = false;
   error = '';
   message = '';
+  step: 'email' | 'otp' | 'password' = this.email ? 'otp' : 'email';
 
-  resendOtp() {
+  sendOtp() {
     const email = this.email.trim();
     if (!email) {
       this.error = 'Enter your account email first.';
@@ -39,11 +40,41 @@ export class ResetPasswordComponent {
     this.authService.forgotPassword(email).subscribe({
       next: () => {
         this.loading = false;
-        this.message = 'A fresh OTP was sent to your email.';
+        this.message = 'An OTP was sent to your email.';
+        this.step = 'otp';
       },
       error: (error) => {
         this.loading = false;
         this.error = error?.error?.message || 'Could not send OTP. Please try again.';
+      }
+    });
+  }
+
+  resendOtp() {
+    this.sendOtp();
+  }
+
+  verifyOtp() {
+    const email = this.email.trim();
+    const otpCode = this.otpCode.trim();
+
+    if (!email || !otpCode) {
+      this.error = 'Email and OTP are required.';
+      return;
+    }
+
+    this.loading = true;
+    this.error = '';
+    this.message = '';
+    this.authService.verifyOtp(email, otpCode).subscribe({
+      next: () => {
+        this.loading = false;
+        this.message = 'OTP verified. Now set your new password.';
+        this.step = 'password';
+      },
+      error: (error) => {
+        this.loading = false;
+        this.error = error?.error?.message || 'Invalid or expired OTP.';
       }
     });
   }
@@ -79,7 +110,7 @@ export class ResetPasswordComponent {
       },
       error: (error) => {
         this.loading = false;
-        this.error = error?.error?.message || 'Invalid or expired OTP.';
+        this.error = error?.error?.message || 'Something went wrong. Please try again.';
       }
     });
   }

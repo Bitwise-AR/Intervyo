@@ -9,17 +9,20 @@ public class AssessmentServiceImpl : IAssessmentService
 
     private readonly IAssessmentRepository _repository;
     private readonly ISubscriptionClient _subscriptionClient;
+    private readonly IIdentityClient _identityClient;
     private readonly IEmailService _emailService;
     private readonly ILogger<AssessmentServiceImpl> _logger;
 
     public AssessmentServiceImpl(
         IAssessmentRepository repository,
         ISubscriptionClient subscriptionClient,
+        IIdentityClient identityClient,
         IEmailService emailService,
         ILogger<AssessmentServiceImpl> logger)
     {
         _repository = repository;
         _subscriptionClient = subscriptionClient;
+        _identityClient = identityClient;
         _emailService = emailService;
         _logger = logger;
     }
@@ -109,13 +112,7 @@ public class AssessmentServiceImpl : IAssessmentService
 
     public async Task<Guid> StartAttemptAsync(StartAttemptRequest request)
     {
-        var attemptCount = await _repository.GetAttemptCountByUserAsync(request.UserId);
-        if (attemptCount >= FreeAttemptLimit)
-        {
-            var hasSubscription = await _subscriptionClient.HasActiveSubscriptionAsync(request.UserId);
-            if (!hasSubscription)
-                throw new InvalidOperationException("Free assessment limit reached. Please subscribe to continue taking tests.");
-        }
+        await _identityClient.DeductCreditsAsync(request.UserId, 10);
 
         var questions = await _repository.GetQuestionsByTopicAsync(request.TopicId);
         if (questions.Count == 0)

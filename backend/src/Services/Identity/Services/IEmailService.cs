@@ -8,4 +8,7 @@ public interface IEmailService
     Task SendWelcomeEmailAsync(string to, string userName);
     Task SendPasswordResetEmailAsync(string to, string resetToken);
     Task SendOtpEmailAsync(string to, string otpCode);
+    Task SendAccountDeletedEmailAsync(string to, string userName);
+    Task SendAccountDeactivatedEmailAsync(string to, string userName);
+    Task SendAccountReactivatedEmailAsync(string to, string userName);
 }

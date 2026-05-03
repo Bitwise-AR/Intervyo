@@ -106,3 +106,17 @@ public class AttemptResultDto
     public DateTime StartedAt { get; set; }
     public DateTime? CompletedAt { get; set; }
 }
+
+public class CustomAssessmentRequest
+{
+    public string TargetRole { get; set; } = string.Empty;
+    public string Skills { get; set; } = string.Empty;
+    public int NumberOfQuestions { get; set; } = 5;
+    public Guid UserId { get; set; }
+}
+
+public class CustomAssessmentResponse
+{
+    public Guid AttemptId { get; set; }
+    public List<QuestionDto> Questions { get; set; } = new();
+}

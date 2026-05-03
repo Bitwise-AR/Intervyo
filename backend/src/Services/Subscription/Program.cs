@@ -23,6 +23,12 @@ builder.Services.AddScoped<ISubscriptionRepository, SubscriptionRepository>();
 builder.Services.AddScoped<ISubscriptionService, SubscriptionServiceImpl>();
 builder.Services.AddSingleton<RabbitMQPublisher>(sp => new RabbitMQPublisher(builder.Configuration));
 
+builder.Services.AddHttpClient<IIdentityClient, IdentityClient>(client =>
+{
+    var identityBaseUrl = builder.Configuration["IdentityServiceBaseUrl"] ?? "http://localhost:5001/";
+    client.BaseAddress = new Uri(identityBaseUrl.TrimEnd('/') + "/");
+});
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

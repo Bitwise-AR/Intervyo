@@ -31,3 +31,4 @@ e:\Intervyo new\backend\src\Services\Notification\obj\Debug\net10.0\refint\Notif
 e:\Intervyo new\backend\src\Services\Notification\obj\Debug\net10.0\Notification.pdb
 e:\Intervyo new\backend\src\Services\Notification\obj\Debug\net10.0\Notification.genruntimeconfig.cache
 e:\Intervyo new\backend\src\Services\Notification\obj\Debug\net10.0\ref\Notification.dll
+E:\Intervyo new\backend\src\Services\Notification\obj\Debug\net10.0\Notification.sourcelink.json
