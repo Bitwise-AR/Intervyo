@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "L1kJvZl+NJk=",
+  "dgSpecHash": "T/DZZlio3cA=",
   "success": true,
-  "projectFilePath": "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
+  "projectFilePath": "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Administrator\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\Administrator\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",
@@ -76,9 +76,9 @@
       "code": "NU1902",
       "level": "Warning",
       "message": "Package 'MailKit' 4.15.1 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-9j88-vvj5-vhgr",
-      "projectPath": "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
+      "projectPath": "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
       "warningLevel": 1,
-      "filePath": "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
+      "filePath": "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
       "libraryId": "MailKit",
       "targetGraphs": [
         "net10.0"

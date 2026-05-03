@@ -22,4 +22,5 @@ public interface IAuthService
     Task DeductCreditsAsync(Guid userId, int amount);
     Task ResetCreditsAsync(Guid userId);
     Task DeleteAccountAsync(Guid userId);
+    Task<bool> ValidateUserStatusAsync(Guid userId);
 }

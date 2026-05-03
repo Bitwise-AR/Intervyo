@@ -372,4 +372,17 @@ public class AuthService : IAuthService
     {
         await DeleteUserAsync(userId);
     }
+
+    public async Task<bool> ValidateUserStatusAsync(Guid userId)
+    {
+        var user = await _context.Users
+            .Include(u => u.UserRoles)
+            .ThenInclude(ur => ur.Role)
+            .FirstOrDefaultAsync(u => u.Id == userId);
+
+        if (user == null) return false;
+
+        // Check if user has Inactive role
+        return !user.UserRoles.Any(ur => ur.Role.Name == "Inactive");
+    }
 }

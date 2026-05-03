@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, tap, Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { BehaviorSubject, tap, Observable, interval, Subscription } from 'rxjs';
+import { map, switchMap, catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 
 export interface AuthResponse {
@@ -20,6 +20,7 @@ export class AuthService {
 
   private currentUserSubject = new BehaviorSubject<any>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
+  private statusSubscription?: Subscription;
 
   constructor() {
     this.loadUserFromStorage();
@@ -37,6 +38,7 @@ export class AuthService {
           const profile = user?.user || user;
           this.setStoredUser(profile);
           this.currentUserSubject.next(profile);
+          this.startStatusCheck();
         },
         error: () => {
           if (!savedUser) {
@@ -49,6 +51,28 @@ export class AuthService {
     }
   }
 
+  private startStatusCheck() {
+    this.stopStatusCheck();
+    if (this.isLoggedIn()) {
+      // Check status every 60 seconds
+      this.statusSubscription = interval(60000).pipe(
+        switchMap(() => this.getProfile()),
+        catchError((err) => {
+          // If 401/403, the interceptor will handle logout
+          // We just catch to keep the stream alive if it's a transient error
+          return [];
+        })
+      ).subscribe();
+    }
+  }
+
+  private stopStatusCheck() {
+    if (this.statusSubscription) {
+      this.statusSubscription.unsubscribe();
+      this.statusSubscription = undefined;
+    }
+  }
+
   login(credentials: any, isAdmin: boolean = false): Observable<AuthResponse> {
     const endpoint = `${environment.apiBaseUrl}/auth/login`;
     return this.http.post<AuthResponse>(endpoint, credentials).pipe(
@@ -57,6 +81,7 @@ export class AuthService {
           const user = this.normalizeAuthUser(res, credentials.email);
           this.setToken(res.token, this.userIsAdmin(user) ? 'admin' : 'candidate', user);
           this.currentUserSubject.next(user);
+          this.startStatusCheck();
         }
       })
     );
@@ -103,6 +128,7 @@ export class AuthService {
           const user = this.normalizeAuthUser(res, payload.email);
           this.setToken(res.token, this.userIsAdmin(user) ? 'admin' : 'candidate', user);
           this.currentUserSubject.next(user);
+          this.startStatusCheck();
         }
       })
     );
@@ -117,6 +143,7 @@ export class AuthService {
     localStorage.removeItem(this.roleKey);
     localStorage.removeItem(this.userKey);
     this.currentUserSubject.next(null);
+    this.stopStatusCheck();
   }
 
   getToken(): string | null {

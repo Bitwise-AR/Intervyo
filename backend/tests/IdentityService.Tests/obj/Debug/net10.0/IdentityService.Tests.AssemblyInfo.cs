@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IdentityService.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b52b86c394d5121bdc555c53238a7ca881f9e539")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d82a9ab8d0143121d541a603b653c6c00e410a38")]
 [assembly: System.Reflection.AssemblyProductAttribute("IdentityService.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IdentityService.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
