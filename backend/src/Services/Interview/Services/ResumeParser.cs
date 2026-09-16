@@ -1,3 +1,4 @@
+using InterviewService.Exceptions;
 using System.Text;
 using DocumentFormat.OpenXml.Packaging;
 using UglyToad.PdfPig;
@@ -22,7 +23,7 @@ public static class ResumeParser
             case ".docx":
                 return ReadDocxFile(file);
             default:
-                throw new NotSupportedException($"File extension {extension} is not supported.");
+                throw new ValidationException($"File extension {extension} is not supported.");
         }
     }
 
@@ -48,7 +49,7 @@ public static class ResumeParser
     {
         using var stream = file.OpenReadStream();
         using var doc = WordprocessingDocument.Open(stream, false);
-        var body = doc.MainDocumentPart?.Document.Body;
+        var body = doc.MainDocumentPart?.Document?.Body;
         return body?.InnerText ?? string.Empty;
     }
 }

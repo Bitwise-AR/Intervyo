@@ -1,183 +1,225 @@
-<!-- Top Navigation Bar -->
-<header class="sticky top-0 w-full border-b-2 border-slate-900 bg-white dark:bg-slate-900 shadow-[0px_4px_0px_0px_#1E293B] z-50">
-<nav class="flex justify-between items-center px-8 py-4 max-w-full mx-auto">
-<div class="flex items-center">
-    <img src="images/logo.png" alt="Intervyo" class="h-14 w-auto">
-</div>
-<div class="hidden md:flex gap-8 items-center">
-<a class="font-label-bold text-label-bold text-violet-600 border-b-2 border-violet-600 pb-1 hover:-translate-y-0.5 transition-transform duration-200" href="#">Features</a>
-<a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200" href="#">Pricing</a>
-<a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200" href="#">About</a>
-<a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200" href="#">Resources</a>
-</div>
-<div class="flex gap-4">
-<a class="px-6 py-2 border-2 border-violet-600 rounded-lg font-label-bold text-label-bold text-violet-600 bg-white hover:bg-violet-50 transition-colors duration-200" href="/login">Login</a>
-<a class="px-6 py-2 bg-violet-600 border-2 border-violet-600 rounded-lg font-label-bold text-label-bold text-white hover:bg-violet-700 transition-colors duration-200 shadow-[3px_3px_0px_0px_#1E293B]" href="/register">Get Started</a>
-</div>
-</nav>
+
+<header
+    class="sticky top-0 w-full border-b-2 border-slate-900 bg-white dark:bg-slate-900 shadow-[0px_4px_0px_0px_#1E293B] z-50">
+    <nav class="flex justify-between items-center px-8 py-4 max-w-full mx-auto">
+        <div class="flex items-center">
+            <img src="images/logo.png" alt="Intervyo" class="h-14 w-auto">
+        </div>
+        <div class="hidden md:flex gap-8 items-center">
+            <a class="font-label-bold text-label-bold text-violet-600 border-b-2 border-violet-600 pb-1 hover:-translate-y-0.5 transition-transform duration-200"
+                href="#">Features</a>
+            <a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200"
+                href="#">Pricing</a>
+            <a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200"
+                href="#">About</a>
+            <a class="font-label-bold text-label-bold text-slate-700 dark:text-slate-300 hover:text-violet-500 hover:-translate-y-0.5 transition-transform duration-200"
+                href="#">Resources</a>
+        </div>
+        <div class="flex gap-4">
+            <a class="px-6 py-2 border-2 border-violet-600 rounded-lg font-label-bold text-label-bold text-violet-600 bg-white hover:bg-violet-50 transition-colors duration-200"
+                href="/login">Login</a>
+            <a class="px-6 py-2 bg-violet-600 border-2 border-violet-600 rounded-lg font-label-bold text-label-bold text-white hover:bg-violet-700 transition-colors duration-200 shadow-[3px_3px_0px_0px_#1E293B]"
+                href="/register">Get Started</a>
+        </div>
+    </nav>
 </header>
 <main>
-<!-- Hero Section -->
-<section class="relative min-h-[80vh] flex items-center px-12 py-20 overflow-hidden">
-<div class="absolute inset-0 dot-pattern pointer-events-none"></div>
-<div class="container mx-auto flex flex-col items-center justify-center text-center z-10">
-<div class="space-y-8 max-w-4xl">
-<h1 class="font-h1 text-h1 text-navy-900 leading-[1.1] md:text-[64px]">
-                        Master Your Next <br/> <span class="text-primary underline decoration-primary-container decoration-8 underline-offset-8">Interview</span> with AI
-                    </h1>
-<p class="font-body-lg text-body-lg text-slate-600 max-w-2xl mx-auto">
-                        Practice makes perfect. Intervyo provides real-time, AI-driven feedback to help you land your dream job at top tech companies.
-                    </p>
-<div class="flex flex-wrap items-center justify-center gap-6 pt-4">
-<button routerLink="/auth/register" class="font-button text-button px-10 py-5 bg-primary text-white border-2 border-navy-900 rounded-full shadow-[6px_6px_0px_0px_#1E293B] neo-brutal-btn">
-                            Get Started
-                        </button>
-<button class="font-button text-button px-10 py-5 bg-white text-navy-900 border-2 border-navy-900 rounded-full flex items-center gap-2 hover:bg-slate-50 transition-colors">
-<span class="material-symbols-outlined">play_circle</span>
-                            Watch Demo
-                        </button>
-</div>
-</div>
-</div>
-</section>
-<!-- Brand Ticker -->
-<div class="w-full bg-navy-900 py-8 overflow-hidden flex">
-<div class="brand-ticker-flow text-white w-max">
-<div class="flex gap-24 items-center pr-24">
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Google</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Airbnb</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Spotify</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Meta</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Stripe</span>
-</div>
-<!-- Duplicate set for seamless loop -->
-<div class="flex gap-24 items-center pr-24">
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Google</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Airbnb</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Spotify</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Meta</span>
-<span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Stripe</span>
-</div>
-</div>
-</div>
-<!-- Features Grid -->
-<section class="py-24 px-12 bg-surface">
-<div class="container mx-auto">
-<div class="text-center mb-16">
-<h2 class="font-h2 text-h2 text-navy-900 mb-4">Powerful Tools for Growth</h2>
-<p class="font-body-md text-body-md text-slate-600 max-w-2xl mx-auto">Everything you need to transform your interview presence and build unshakable confidence.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-<!-- Feature 1 -->
-<div class="bg-white p-8 rounded-[16px] border-2 border-navy-900 shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-2 transition-transform duration-300">
-<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-6 border-2 border-navy-900">
-<span class="material-symbols-outlined text-white text-3xl">psychology</span>
-</div>
-<h3 class="font-h3 text-h3 text-navy-900 mb-4">AI-Powered Feedback</h3>
-<p class="font-body-md text-body-md text-slate-600">Get granular analysis of your speech patterns, body language, and answer quality within seconds.</p>
-</div>
-<!-- Feature 2 -->
-<div class="bg-white p-8 rounded-[16px] border-2 border-navy-900 shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-2 transition-transform duration-300">
-<div class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-6 border-2 border-navy-900">
-<span class="material-symbols-outlined text-white text-3xl">meeting_room</span>
-</div>
-<h3 class="font-h3 text-h3 text-navy-900 mb-4">Realistic Scenarios</h3>
-<p class="font-body-md text-body-md text-slate-600">Practice with thousands of curated questions from real interview loops at Fortune 500 companies.</p>
-</div>
-<!-- Feature 3 -->
-<div class="bg-white p-8 rounded-[16px] border-2 border-navy-900 shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-2 transition-transform duration-300">
-<div class="w-16 h-16 bg-tertiary-fixed rounded-full flex items-center justify-center mb-6 border-2 border-navy-900">
-<span class="material-symbols-outlined text-tertiary text-3xl">monitoring</span>
-</div>
-<h3 class="font-h3 text-h3 text-navy-900 mb-4">Performance Analytics</h3>
-<p class="font-body-md text-body-md text-slate-600">Track your progress over time with visual heatmaps and skill-based growth charts.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Testimonial Section -->
-<section class="py-24 px-12 relative overflow-hidden">
-<div class="absolute inset-0 dot-pattern opacity-10"></div>
-<div class="container mx-auto max-w-4xl z-10 relative">
-<div class="bg-primary-container p-12 rounded-[24px] border-2 border-navy-900 shadow-[8px_8px_0px_0px_#1E293B]">
-<span class="material-symbols-outlined text-6xl text-on-primary-container mb-6 block opacity-50" style="font-variation-settings: 'FILL' 1;">format_quote</span>
-<p class="font-h2 text-h2 text-white mb-8 italic">
-                        "Intervyo completely changed my approach to interviews. The AI's feedback on my presentation style helped me secure a Senior PM role at Google."
-                    </p>
-<div class="flex items-center gap-4 border-t-2 border-white/20 pt-8">
-<div class="w-16 h-16 rounded-full border-2 border-white overflow-hidden bg-white shadow-md">
-<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugo781YyNxg4C_uS-L-PXKO0Dnt7tnohqGpUEF1B5XailtOrlY2jywEHNln6_N739O-DsPQ14pA0INI42Q-PVv1QM0IoRsh4K7_5LWgEw6aFsqhuNv2fd1fWtrmScfL8vyaM64HB-nrXuMqbIf1_N4wjADfmL5QNiSC4MBPzL4xdkxDo6_3uY1dVW35FuKkIvyGsJhE039Y971VdRpMvrPdUC3wr8EOUJJQysluuI8wvePYQAUyUmHjEEGPHdPSHw7W4PXiMBINiA"/>
-</div>
-<div>
-<p class="font-button text-button text-white">Sarah Jenkins</p>
-<p class="font-body-md text-body-md text-white/80">Senior Product Manager, Google</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Final CTA -->
-<section class="py-24 px-12">
-<div class="container mx-auto">
-<div class="bg-primary p-16 rounded-[32px] border-2 border-navy-900 shadow-[10px_10px_0px_0px_#1E293B] text-center text-white relative overflow-hidden">
-<div class="absolute top-0 right-0 p-8">
-<span class="material-symbols-outlined text-9xl opacity-10 rotate-12">rocket_launch</span>
-</div>
-<h2 class="font-display-xl text-display-xl mb-6">Ready to Level Up?</h2>
-<p class="font-body-lg text-body-lg mb-10 max-w-xl mx-auto opacity-90">
-                        Join 50,000+ candidates who have landed their dream roles using our platform. Your future career starts here.
-                    </p>
-<button routerLink="/auth/register" class="font-button text-button px-12 py-6 bg-white text-primary border-2 border-navy-900 rounded-full shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-1 transition-transform active:translate-y-1 active:shadow-none">
-                        Get Started Now
+    
+    <section class="relative min-h-[80vh] flex items-center px-12 py-20 overflow-hidden">
+        <div class="absolute inset-0 dot-pattern pointer-events-none"></div>
+        <div class="container mx-auto flex flex-col items-center justify-center text-center z-10">
+            <div class="space-y-8 max-w-4xl">
+                <h1 class="font-h1 text-h1 text-navy-900 leading-[1.1] md:text-[64px]">
+                    Master Your Next <br /> <span
+                        class="text-primary underline decoration-primary-container decoration-8 underline-offset-8">Interview</span>
+                    with AI
+                </h1>
+                <p class="font-body-lg text-body-lg text-slate-600 max-w-2xl mx-auto">
+                    Practice makes perfect. Intervyo provides real-time, AI-driven feedback to help you land your dream
+                    job at top tech companies.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-6 pt-4">
+                    <button routerLink="/auth/register"
+                        class="font-button text-button px-10 py-5 bg-primary text-white border-2 border-navy-900 rounded-full shadow-[6px_6px_0px_0px_#1E293B] neo-brutal-btn">
+                        Get Started
                     </button>
-</div>
-</div>
-</section>
+                    <button
+                        class="font-button text-button px-10 py-5 bg-white text-navy-900 border-2 border-navy-900 rounded-full flex items-center gap-2 hover:bg-slate-50 transition-colors">
+                        <span class="material-symbols-outlined">play_circle</span>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="w-full bg-navy-900 py-8 overflow-hidden flex">
+        <div class="brand-ticker-flow text-white w-max">
+            <div class="flex gap-24 items-center pr-24">
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Google</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Airbnb</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Spotify</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Meta</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Stripe</span>
+            </div>
+            
+            <div class="flex gap-24 items-center pr-24">
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Google</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Airbnb</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Spotify</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Meta</span>
+                <span class="font-h3 text-h3 opacity-80 uppercase tracking-widest px-4">Stripe</span>
+            </div>
+        </div>
+    </div>
+    
+    <section class="py-24 px-12 bg-surface">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-h2 text-h2 text-navy-900 mb-4">Powerful Tools for Growth</h2>
+                <p class="font-body-md text-body-md text-slate-600 max-w-2xl mx-auto">Everything you need to transform
+                    your interview presence and build unshakable confidence.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                
+                <div
+                    class="bg-white p-8 rounded-[16px] border-2 border-navy-900 shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-2 transition-transform duration-300">
+                    <div
+                        class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-6 border-2 border-navy-900">
+                        <span class="material-symbols-outlined text-white text-3xl">psychology</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 text-navy-900 mb-4">AI-Powered Feedback</h3>
+                    <p class="font-body-md text-body-md text-slate-600">Get granular analysis of your speech patterns,
+                        body language, and answer quality within seconds.</p>
+                </div>
+                
+                <div
+                    class="bg-white p-8 rounded-[16px] border-2 border-navy-900 shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-2 transition-transform duration-300">
+                    <div
+                        class="w-16 h-16 bg-secondary-container rounded-full flex items-center justify-center mb-6 border-2 border-navy-900">
+                        <span class="material-symbols-outlined text-white text-3xl">meeting_room</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 text-navy-900 mb-4">Realistic Scenarios</h3>
+                    <p class="font-body-md text-body-md text-slate-600">Practice with thousands of curated questions
+                        from real interview loops at Fortune 500 companies.</p>
+                </div>
+                
+                <div
+                    class="bg-white p-8 rounded-[16px] border-2 border-navy-900 shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-2 transition-transform duration-300">
+                    <div
+                        class="w-16 h-16 bg-tertiary-fixed rounded-full flex items-center justify-center mb-6 border-2 border-navy-900">
+                        <span class="material-symbols-outlined text-tertiary text-3xl">monitoring</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 text-navy-900 mb-4">Performance Analytics</h3>
+                    <p class="font-body-md text-body-md text-slate-600">Track your progress over time with visual
+                        heatmaps and skill-based growth charts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-24 px-12 relative overflow-hidden">
+        <div class="absolute inset-0 dot-pattern opacity-10"></div>
+        <div class="container mx-auto max-w-4xl z-10 relative">
+            <div
+                class="bg-primary-container p-12 rounded-[24px] border-2 border-navy-900 shadow-[8px_8px_0px_0px_#1E293B]">
+                <span class="material-symbols-outlined text-6xl text-on-primary-container mb-6 block opacity-50"
+                    style="font-variation-settings: 'FILL' 1;">format_quote</span>
+                <p class="font-h2 text-h2 text-white mb-8 italic">
+                    "Intervyo completely changed my approach to interviews. The AI's feedback on my presentation style
+                    helped me secure a Senior PM role at Google."
+                </p>
+                <div class="flex items-center gap-4 border-t-2 border-white/20 pt-8">
+                    <div class="w-16 h-16 rounded-full border-2 border-white overflow-hidden bg-white shadow-md">
+                        <img alt="User Profile" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida/ADBb0ugo781YyNxg4C_uS-L-PXKO0Dnt7tnohqGpUEF1B5XailtOrlY2jywEHNln6_N739O-DsPQ14pA0INI42Q-PVv1QM0IoRsh4K7_5LWgEw6aFsqhuNv2fd1fWtrmScfL8vyaM64HB-nrXuMqbIf1_N4wjADfmL5QNiSC4MBPzL4xdkxDo6_3uY1dVW35FuKkIvyGsJhE039Y971VdRpMvrPdUC3wr8EOUJJQysluuI8wvePYQAUyUmHjEEGPHdPSHw7W4PXiMBINiA" />
+                    </div>
+                    <div>
+                        <p class="font-button text-button text-white">Sarah Jenkins</p>
+                        <p class="font-body-md text-body-md text-white/80">Senior Product Manager, Google</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-24 px-12">
+        <div class="container mx-auto">
+            <div
+                class="bg-primary p-16 rounded-[32px] border-2 border-navy-900 shadow-[10px_10px_0px_0px_#1E293B] text-center text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8">
+                    <span class="material-symbols-outlined text-9xl opacity-10 rotate-12">rocket_launch</span>
+                </div>
+                <h2 class="font-display-xl text-display-xl mb-6">Ready to Level Up?</h2>
+                <p class="font-body-lg text-body-lg mb-10 max-w-xl mx-auto opacity-90">
+                    Join 50,000+ candidates who have landed their dream roles using our platform. Your future career
+                    starts here.
+                </p>
+                <button routerLink="/auth/register"
+                    class="font-button text-button px-12 py-6 bg-white text-primary border-2 border-navy-900 rounded-full shadow-[6px_6px_0px_0px_#1E293B] hover:-translate-y-1 transition-transform active:translate-y-1 active:shadow-none">
+                    Get Started Now
+                </button>
+            </div>
+        </div>
+    </section>
 </main>
-<!-- Footer -->
+
 <footer class="w-full border-t-2 border-slate-900 bg-slate-50 dark:bg-slate-950">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-16 w-full container mx-auto">
-<div class="col-span-1 md:col-span-1">
-<div class="mb-6"><img src="images/logo.png" alt="Intervyo" class="h-12 w-auto"></div>
-<p class="font-body-md text-slate-500 mb-6 max-w-xs">Elevating careers through intelligent preparation. Practice better, interview smarter.</p>
-<div class="flex gap-4">
-<div class="w-10 h-10 bg-white border-2 border-navy-900 rounded-lg flex items-center justify-center cursor-pointer hover:-translate-y-1 transition-transform">
-<span class="material-symbols-outlined text-navy-900">public</span>
-</div>
-<div class="w-10 h-10 bg-white border-2 border-navy-900 rounded-lg flex items-center justify-center cursor-pointer hover:-translate-y-1 transition-transform">
-<span class="material-symbols-outlined text-navy-900">mail</span>
-</div>
-</div>
-</div>
-<div>
-<h4 class="font-button text-navy-900 mb-6">Product</h4>
-<ul class="space-y-4">
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Features</a></li>
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Pricing</a></li>
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Enterprise</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-button text-navy-900 mb-6">Resources</h4>
-<ul class="space-y-4">
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Community</a></li>
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Contact Support</a></li>
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Cookie Settings</a></li>
-</ul>
-</div>
-<div>
-<h4 class="font-button text-navy-900 mb-6">Company</h4>
-<ul class="space-y-4">
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Careers</a></li>
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Privacy Policy</a></li>
-<li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors" href="#">Terms of Service</a></li>
-</ul>
-</div>
-</div>
-<div class="px-12 py-8 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-sm text-slate-500 font-medium">
-<span>© 2024 Intervyo. Practice makes perfect.</span>
-<div class="flex gap-6">
-<span>All Rights Reserved.</span>
-</div>
-</div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-16 w-full container mx-auto">
+        <div class="col-span-1 md:col-span-1">
+            <div class="mb-6"><img src="images/logo.png" alt="Intervyo" class="h-12 w-auto"></div>
+            <p class="font-body-md text-slate-500 mb-6 max-w-xs">Elevating careers through intelligent preparation.
+                Practice better, interview smarter.</p>
+            <div class="flex gap-4">
+                <div
+                    class="w-10 h-10 bg-white border-2 border-navy-900 rounded-lg flex items-center justify-center cursor-pointer hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-navy-900">public</span>
+                </div>
+                <div
+                    class="w-10 h-10 bg-white border-2 border-navy-900 rounded-lg flex items-center justify-center cursor-pointer hover:-translate-y-1 transition-transform">
+                    <span class="material-symbols-outlined text-navy-900">mail</span>
+                </div>
+            </div>
+        </div>
+        <div>
+            <h4 class="font-button text-navy-900 mb-6">Product</h4>
+            <ul class="space-y-4">
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Features</a></li>
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Pricing</a></li>
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Enterprise</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-button text-navy-900 mb-6">Resources</h4>
+            <ul class="space-y-4">
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Community</a></li>
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Contact Support</a></li>
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Cookie Settings</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-button text-navy-900 mb-6">Company</h4>
+            <ul class="space-y-4">
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Careers</a></li>
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Privacy Policy</a></li>
+                <li><a class="font-medium text-sm text-slate-500 hover:text-slate-900 hover:underline decoration-2 decoration-violet-500 underline-offset-4 transition-colors"
+                        href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+    <div
+        class="px-12 py-8 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center text-sm text-slate-500 font-medium">
+        <span>© 2024 Intervyo. Practice makes perfect.</span>
+        <div class="flex gap-6">
+            <span>All Rights Reserved.</span>
+        </div>
+    </div>
 </footer>

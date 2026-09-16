@@ -11,11 +11,11 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// EF Core
+
 builder.Services.AddDbContext<AssessmentDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// JWT Authentication
+
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
 builder.Services.AddAuthentication(options =>
 {
@@ -38,11 +38,11 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
-// FluentValidation
+
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
-// DI
+
 builder.Services.AddScoped<IAssessmentRepository, AssessmentRepository>();
 builder.Services.AddScoped<IAssessmentService, AssessmentServiceImpl>();
 builder.Services.AddScoped<IEmailService, EmailService>();
@@ -59,13 +59,13 @@ builder.Services.AddHttpClient<IIdentityClient, IdentityClient>(client =>
     client.BaseAddress = new Uri(identityBaseUrl.TrimEnd('/') + "/");
 });
 
-// Email Configuration
+
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 
 builder.Services.AddHttpClient<IGeminiService, GeminiService>();
 
 
-// Controllers + Swagger
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

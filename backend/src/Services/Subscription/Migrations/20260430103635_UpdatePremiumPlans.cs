@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace SubscriptionService.Migrations
 {
-    /// <inheritdoc />
+    
     public partial class UpdatePremiumPlans : Migration
     {
-        /// <inheritdoc />
+        
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.UpdateData(
@@ -24,7 +24,7 @@ namespace SubscriptionService.Migrations
                 values: new object[] { new Guid("55555555-5555-5555-5555-555555555555"), 365, "[\"Unlimited assessments\",\"Mock interviews\",\"Detailed analytics\",\"Priority support\"]", "Premium Yearly", 4999m, "price_mock_premium_yearly" });
         }
 
-        /// <inheritdoc />
+        
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DeleteData(

@@ -1,5 +1,6 @@
 using IdentityService.Data;
 using IdentityService.DTOs;
+using IdentityService.Exceptions;
 using IdentityService.Models.Entities;
 using IdentityService.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -25,7 +26,7 @@ public class AuthService : IAuthService
     public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
     {
         if (await _userRepository.EmailExistsAsync(request.Email))
-            throw new InvalidOperationException("Email is already registered.");
+            throw new ConflictException("Email is already registered.");
 
         var user = new User
         {
@@ -44,7 +45,7 @@ public class AuthService : IAuthService
         var roles = new List<string> { primaryRole };
         var token = _tokenService.GenerateToken(user.Id, user.Email, roles);
 
-        // Send welcome email
+        
         await _emailService.SendWelcomeEmailAsync(user.Email, user.FullName);
 
         return new AuthResponse
@@ -61,10 +62,10 @@ public class AuthService : IAuthService
     public async Task<AuthResponse> RegisterAdminAsync(RegisterRequest request)
     {
         if (!request.Email.Equals(AdminEmail, StringComparison.OrdinalIgnoreCase))
-            throw new UnauthorizedAccessException("Only the configured owner account can be an administrator.");
+            throw new UnauthorizedException("Only the configured owner account can be an administrator.");
 
         if (await _userRepository.EmailExistsAsync(request.Email))
-            throw new InvalidOperationException("Email is already registered.");
+            throw new ConflictException("Email is already registered.");
 
         var user = new User
         {
@@ -82,7 +83,7 @@ public class AuthService : IAuthService
         var roles = new List<string> { "Admin" };
         var token = _tokenService.GenerateToken(user.Id, user.Email, roles);
 
-        // Send welcome email
+        
         await _emailService.SendWelcomeEmailAsync(user.Email, user.FullName);
 
         return new AuthResponse
@@ -99,10 +100,10 @@ public class AuthService : IAuthService
     {
         var user = await _userRepository.GetByEmailAsync(request.Email.ToLowerInvariant());
         if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
-            throw new UnauthorizedAccessException("Invalid email or password.");
+            throw new UnauthorizedException("Invalid email or password.");
 
         if (user.UserRoles.Any(ur => ur.Role.Name == "Inactive"))
-            throw new UnauthorizedAccessException("User account is deactivated.");
+            throw new UnauthorizedException("User account is deactivated.");
 
         var roles = user.UserRoles.Select(ur => ur.Role.Name).ToList();
         var token = _tokenService.GenerateToken(user.Id, user.Email, roles);
@@ -121,7 +122,7 @@ public class AuthService : IAuthService
     public async Task<UserProfileResponse> GetProfileAsync(Guid userId)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
         return new UserProfileResponse
         {
@@ -139,19 +140,19 @@ public class AuthService : IAuthService
     public async Task<UserProfileResponse> UpdateProfileAsync(Guid userId, UpdateProfileRequest request)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
         var fullName = request.FullName.Trim();
         var email = request.Email.Trim().ToLowerInvariant();
 
         if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(email))
-            throw new InvalidOperationException("Full name and email are required.");
+            throw new ValidationException("Full name and email are required.");
 
         if (!user.Email.Equals(email, StringComparison.OrdinalIgnoreCase))
         {
             var existingUser = await _userRepository.GetByEmailAsync(email);
             if (existingUser != null && existingUser.Id != user.Id)
-                throw new InvalidOperationException("Email is already registered.");
+                throw new ConflictException("Email is already registered.");
         }
 
         user.FullName = fullName;
@@ -164,16 +165,16 @@ public class AuthService : IAuthService
     public async Task ChangePasswordAsync(Guid userId, ChangePasswordRequest request)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
         if (string.IsNullOrWhiteSpace(request.CurrentPassword) || string.IsNullOrWhiteSpace(request.NewPassword))
-            throw new InvalidOperationException("Current password and new password are required.");
+            throw new ValidationException("Current password and new password are required.");
 
         if (request.NewPassword.Length < 8)
-            throw new InvalidOperationException("New password must be at least 8 characters.");
+            throw new ValidationException("New password must be at least 8 characters.");
 
         if (!BCrypt.Net.BCrypt.Verify(request.CurrentPassword, user.PasswordHash))
-            throw new UnauthorizedAccessException("Current password is incorrect.");
+            throw new UnauthorizedException("Current password is incorrect.");
 
         user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
         user.OtpCode = null;
@@ -185,9 +186,9 @@ public class AuthService : IAuthService
     {
         var user = await _userRepository.GetByEmailAsync(request.Email.ToLowerInvariant());
         if (user == null)
-            throw new KeyNotFoundException("User not found.");
+            throw new NotFoundException("User not found.");
 
-        // Generate 6-digit OTP
+        
         var otpCode = new Random().Next(100000, 999999).ToString();
         var otpExpiry = DateTime.UtcNow.AddMinutes(10);
 
@@ -203,22 +204,22 @@ public class AuthService : IAuthService
     {
         var user = await _userRepository.GetByEmailAsync(request.Email.ToLowerInvariant());
         if (user == null)
-            throw new KeyNotFoundException("User not found.");
+            throw new NotFoundException("User not found.");
 
         if (user.OtpCode != request.OtpCode || user.OtpExpiry < DateTime.UtcNow)
-            throw new InvalidOperationException("Invalid or expired OTP.");
+            throw new ValidationException("Invalid or expired OTP.");
     }
 
     public async Task<AuthResponse> ResetPasswordWithOtpAsync(ResetPasswordRequest request)
     {
         var user = await _userRepository.GetByEmailAsync(request.Email.ToLowerInvariant());
         if (user == null)
-            throw new KeyNotFoundException("User not found.");
+            throw new NotFoundException("User not found.");
 
         if (user.OtpCode != request.OtpCode || user.OtpExpiry < DateTime.UtcNow)
-            throw new InvalidOperationException("Invalid or expired OTP.");
+            throw new ValidationException("Invalid or expired OTP.");
 
-        // Update password
+        
         user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
         user.OtpCode = null;
         user.OtpExpiry = null;
@@ -242,7 +243,7 @@ public class AuthService : IAuthService
     public async Task DeactivateUserAsync(Guid userId)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
         await EnsureUserHasRoleAsync(user, "Inactive");
         await _emailService.SendAccountDeactivatedEmailAsync(user.Email, user.FullName);
@@ -251,7 +252,7 @@ public class AuthService : IAuthService
     public async Task ActivateUserAsync(Guid userId)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
         var inactiveRoles = user.UserRoles.Where(ur => ur.Role.Name == "Inactive").ToList();
         if (inactiveRoles.Count == 0)
@@ -265,7 +266,7 @@ public class AuthService : IAuthService
     public async Task PromoteUserToAdminAsync(Guid userId)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
         await EnsureUserHasRoleAsync(user, "Admin");
     }
@@ -275,7 +276,7 @@ public class AuthService : IAuthService
         var user = await _context.Users
             .Include(u => u.UserRoles)
             .FirstOrDefaultAsync(u => u.Id == userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
         var email = user.Email;
         var fullName = user.FullName;
@@ -341,7 +342,7 @@ public class AuthService : IAuthService
     public async Task AddCreditsAsync(Guid userId, int amount)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
         
         user.Credits += amount;
         await _userRepository.UpdateAsync(user);
@@ -350,10 +351,10 @@ public class AuthService : IAuthService
     public async Task DeductCreditsAsync(Guid userId, int amount)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
             
         if (user.Credits < amount)
-            throw new InvalidOperationException("Insufficient credits.");
+            throw new ConflictException("Insufficient credits.");
             
         user.Credits -= amount;
         await _userRepository.UpdateAsync(user);
@@ -362,9 +363,9 @@ public class AuthService : IAuthService
     public async Task ResetCreditsAsync(Guid userId)
     {
         var user = await _userRepository.GetByIdAsync(userId)
-            ?? throw new KeyNotFoundException("User not found.");
+            ?? throw new NotFoundException("User not found.");
 
-        user.Credits = 30; // Reset to free-tier default
+        user.Credits = 30; 
         await _userRepository.UpdateAsync(user);
     }
 
@@ -382,7 +383,7 @@ public class AuthService : IAuthService
 
         if (user == null) return false;
 
-        // Check if user has Inactive role
+        
         return !user.UserRoles.Any(ur => ur.Role.Name == "Inactive");
     }
 }

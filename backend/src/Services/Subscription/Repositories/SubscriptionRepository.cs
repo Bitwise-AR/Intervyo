@@ -33,7 +33,7 @@ public class SubscriptionRepository : ISubscriptionRepository
         var plan = await _context.Plans.FindAsync(request.PlanId)
             ?? throw new KeyNotFoundException("Plan not found.");
 
-        // Deactivate existing active subscriptions
+        
         var existing = await _context.Subscriptions
             .Where(s => s.UserId == request.UserId && s.IsActive)
             .ToListAsync();
@@ -53,7 +53,7 @@ public class SubscriptionRepository : ISubscriptionRepository
 
         _context.Subscriptions.Add(subscription);
 
-        // Create mock payment
+        
         var payment = new Payment
         {
             Id = Guid.NewGuid(),

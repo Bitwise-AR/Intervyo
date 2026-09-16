@@ -27,7 +27,7 @@
   overflow: hidden;
 }
 
-/* Removed hover expansion */
+
 
 .sidebar-brand {
   padding: 0 0.5rem 1rem;
@@ -75,7 +75,7 @@
   white-space: nowrap;
 }
 
-/* Removed hover animations */
+
 
 .sidebar-brand span {
   font-size: 0.65rem;
@@ -113,7 +113,7 @@
   overflow: hidden;
 }
 
-/* Nav item width already fixed */
+
 
 .nav-item:hover {
   color: #1e293b;
@@ -164,7 +164,7 @@
   overflow: hidden;
 }
 
-/* Button width already fixed */
+
 
 .start-test-btn:hover {
   background: #fc79bd;

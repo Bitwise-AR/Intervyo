@@ -54,12 +54,12 @@ export class AuthService {
   private startStatusCheck() {
     this.stopStatusCheck();
     if (this.isLoggedIn()) {
-      // Check status every 60 seconds
+      
       this.statusSubscription = interval(60000).pipe(
         switchMap(() => this.getProfile()),
         catchError((err) => {
-          // If 401/403, the interceptor will handle logout
-          // We just catch to keep the stream alive if it's a transient error
+          
+          
           return [];
         })
       ).subscribe();

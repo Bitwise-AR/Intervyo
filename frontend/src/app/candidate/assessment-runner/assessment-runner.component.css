@@ -1,16 +1,12 @@
-/* ═══════════════════════════════════════════════════════════
-   ASSESSMENT RUNNER — Fullscreen Exam Experience
-   ════════════════════════════════════════════════════════ */
 
-/* ── Reset & Base ─────────────────────────────────────── */
+
+
 :host {
   display: block;
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
 }
 
-/* ══════════════════════════════════════════════════════════
-   PHASE 1: ENVIRONMENT CHECK
-   ═══════════════════════════════════════════════════════ */
+
 
 .env-check-page {
   position: fixed;
@@ -74,7 +70,7 @@
   margin: 0;
 }
 
-/* Checks Grid */
+
 .checks-grid {
   display: flex;
   flex-direction: column;
@@ -213,7 +209,7 @@
 .pass-icon { fill: #16a34a; }
 .fail-icon { fill: #dc2626; }
 
-/* Actions */
+
 .env-actions {
   margin-top: 2rem;
   text-align: center;
@@ -268,9 +264,7 @@
   color: #6b38d4;
 }
 
-/* ══════════════════════════════════════════════════════════
-   PHASE 2: ASSESSMENT RUNNING
-   ═══════════════════════════════════════════════════════ */
+
 
 .runner-page {
   position: fixed;
@@ -285,7 +279,7 @@
   overflow: hidden;
 }
 
-/* ── Proctor Warning ─────────────────────────────────── */
+
 .proctor-warning {
   display: flex;
   align-items: center;
@@ -311,7 +305,7 @@
   flex: none;
 }
 
-/* ── Top Bar ─────────────────────────────────────────── */
+
 .top-bar {
   display: flex;
   align-items: center;
@@ -356,7 +350,7 @@
   margin: 0;
 }
 
-/* Timer Ring */
+
 .top-center {
   display: flex;
   justify-content: center;
@@ -415,7 +409,7 @@
   color: #fca5a5;
 }
 
-/* Top Right */
+
 .top-right {
   display: flex;
   align-items: center;
@@ -471,7 +465,7 @@
   cursor: not-allowed;
 }
 
-/* ── Loading ─────────────────────────────────────────── */
+
 .loading-state {
   flex: 1;
   display: flex;
@@ -483,14 +477,14 @@
   font-weight: 700;
 }
 
-/* ── Exam Body (2 column) ────────────────────────────── */
+
 .exam-body {
   flex: 1;
   display: flex;
   overflow: hidden;
 }
 
-/* ── Question Navigation Sidebar ─────────────────────── */
+
 .question-nav {
   width: 260px;
   flex: none;
@@ -568,7 +562,7 @@
   height: 3rem;
 }
 
-/* Nav Legend */
+
 .nav-legend {
   display: flex;
   flex-wrap: wrap;
@@ -597,7 +591,7 @@
 .dot.skipped  { background: #f59e0b; }
 .dot.current  { background: #6b38d4; }
 
-/* Question Bubbles */
+
 .nav-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -654,7 +648,7 @@
   color: #94a3b8;
 }
 
-/* Nav Stats */
+
 .nav-stats {
   padding: 1rem;
   border-top: 2px solid #f1f5f9;
@@ -675,7 +669,7 @@
 .stat-value.green { color: #16a34a; }
 .stat-value.amber { color: #d97706; }
 
-/* ── Question Area ───────────────────────────────────── */
+
 .question-area {
   flex: 1;
   padding: 1.75rem 2.5rem;
@@ -723,7 +717,7 @@
   to   { background-position: 1rem 0; }
 }
 
-/* Question Card */
+
 .question-card {
   position: relative;
   padding: 2rem 2.25rem;
@@ -767,7 +761,7 @@
   line-height: 1.5;
 }
 
-/* Options */
+
 .options {
   display: flex;
   flex-direction: column;
@@ -841,7 +835,7 @@
   border-radius: 50%;
 }
 
-/* ── Controls ────────────────────────────────────────── */
+
 .runner-controls {
   display: flex;
   justify-content: space-between;
@@ -910,7 +904,7 @@
   box-shadow: 4px 4px 0 #1e293b;
 }
 
-/* ── Responsive ──────────────────────────────────────── */
+
 @media (max-width: 768px) {
   .question-nav {
     position: fixed;
@@ -991,7 +985,7 @@
   }
 }
 
-/* ── Custom Confirmation Modal ────────────────────────── */
+
 .modal-overlay {
   position: fixed;
   inset: 0;

@@ -30,7 +30,7 @@ public class GeminiService : IGeminiService
 
         try
         {
-            // Try parsing JSON list
+            
             var cleanResult = result.Replace("```json", "").Replace("```", "").Trim();
             var questionsRaw = JsonSerializer.Deserialize<List<string>>(cleanResult);
             if (questionsRaw != null)

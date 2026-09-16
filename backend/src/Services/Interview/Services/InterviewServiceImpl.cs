@@ -1,4 +1,5 @@
 using InterviewService.DTOs;
+using InterviewService.Exceptions;
 using InterviewService.Repositories;
 
 namespace InterviewService.Services;
@@ -27,20 +28,20 @@ public class InterviewServiceImpl : IInterviewService
         }
 
         if (request.Questions.Count == 0)
-            throw new InvalidOperationException("At least one question is required.");
+            throw new ValidationException("At least one question is required.");
 
         return await _repository.CreateSessionAsync(request);
     }
 
     public async Task<SessionDto> CreateCustomSessionAsync(Guid userId, string targetRole, string resumeText)
     {
-        // 1. Deduct credits
+        
         await _identityClient.DeductCreditsAsync(userId, 10);
 
-        // 2. Generate questions via AI
+        
         var questions = await _geminiService.GenerateCustomQuestionsAsync(targetRole, resumeText, 5);
 
-        // 3. Prepare session request
+        
         var request = new CreateSessionRequest
         {
             UserId = userId,
@@ -49,7 +50,7 @@ public class InterviewServiceImpl : IInterviewService
             Questions = questions
         };
 
-        // 4. Create session
+        
         return await _repository.CreateSessionAsync(request);
     }
 
@@ -66,7 +67,7 @@ public class InterviewServiceImpl : IInterviewService
     public async Task<InterviewResponseDto> SubmitResponseAsync(Guid sessionId, SubmitResponseRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.ResponseText))
-            throw new InvalidOperationException("Response text cannot be empty.");
+            throw new ValidationException("Response text cannot be empty.");
 
         return await _repository.SubmitResponseAsync(sessionId, request);
     }
@@ -74,7 +75,7 @@ public class InterviewServiceImpl : IInterviewService
     public async Task<InterviewFeedbackDto> AddFeedbackAsync(Guid sessionId, AddFeedbackRequest request)
     {
         if (request.OverallRating < 1 || request.OverallRating > 5)
-            throw new InvalidOperationException("Rating must be between 1 and 5.");
+            throw new ValidationException("Rating must be between 1 and 5.");
 
         return await _repository.AddFeedbackAsync(sessionId, request);
     }

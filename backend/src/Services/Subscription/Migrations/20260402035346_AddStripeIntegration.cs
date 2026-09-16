@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace SubscriptionService.Migrations
 {
-    /// <inheritdoc />
+    
     public partial class AddStripeIntegration : Migration
     {
-        /// <inheritdoc />
+        
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AddColumn<string>(
@@ -44,7 +44,7 @@ namespace SubscriptionService.Migrations
                 value: "price_mock_premium_123");
         }
 
-        /// <inheritdoc />
+        
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(

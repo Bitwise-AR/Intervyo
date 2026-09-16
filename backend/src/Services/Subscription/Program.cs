@@ -14,11 +14,11 @@ builder.Services.AddDbContext<SubscriptionDbContext>(options =>
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 
-// Email Service Configuration
+
 builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
 builder.Services.AddScoped<IEmailService, EmailService>();
 
-// DI
+
 builder.Services.AddScoped<ISubscriptionRepository, SubscriptionRepository>();
 builder.Services.AddScoped<ISubscriptionService, SubscriptionServiceImpl>();
 builder.Services.AddSingleton<RabbitMQPublisher>(sp => new RabbitMQPublisher(builder.Configuration));

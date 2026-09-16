@@ -25,7 +25,7 @@ export const routes: Routes = [
   { path: 'auth/register', component: RegisterComponent },
   { path: 'auth/reset-password', component: ResetPasswordComponent },
   
-  // Assessment runner renders fullscreen (no shell)
+  
   { path: 'candidate/assessments/:id', component: AssessmentRunnerComponent, canActivate: [authGuard] },
 
   { 

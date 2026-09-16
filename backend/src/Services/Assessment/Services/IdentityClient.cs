@@ -28,7 +28,7 @@ public class IdentityClient : IIdentityClient
                 
                 if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
                 {
-                    // Likely insufficient credits
+                    
                     throw new InvalidOperationException("You do not have enough credits to start this assessment. Please upgrade to a Premium plan or purchase more credits.");
                 }
                 throw new InvalidOperationException("Failed to process credits at this time. Please try again.");

@@ -29,7 +29,7 @@ public class SubscriptionController : ControllerBase
     public async Task<ActionResult<SubscriptionDto>> Subscribe([FromBody] SubscribeRequest request)
     {
         _logger.LogInformation("Subscribing user {UserId} to plan {PlanId}", request.UserId, request.PlanId);
-        // Used for free plans or mock dev flows
+        
         var subscription = await _service.SubscribeAsync(request);
         _logger.LogInformation("Subscription created for user {UserId}, email notification sent to {Email}", request.UserId, request.Email);
         return Created(string.Empty, subscription);

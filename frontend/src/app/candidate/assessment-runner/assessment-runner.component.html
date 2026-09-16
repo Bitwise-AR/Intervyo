@@ -1,4 +1,4 @@
-<!-- ═══════════════════ PHASE 1: ENVIRONMENT CHECK ═══════════════════ -->
+
 <section class="env-check-page" *ngIf="phase === 'env-check'">
   <div class="env-check-container">
     <div class="env-brand">
@@ -19,17 +19,17 @@
         }"
       >
         <div class="check-icon-wrap">
-          <!-- Browser -->
+          
           <svg *ngIf="check.icon === 'browser'" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-          <!-- Fullscreen -->
+          
           <svg *ngIf="check.icon === 'fullscreen'" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-          <!-- Camera -->
+          
           <svg *ngIf="check.icon === 'camera'" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
-          <!-- Mic -->
+          
           <svg *ngIf="check.icon === 'mic'" viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
-          <!-- Resolution -->
+          
           <svg *ngIf="check.icon === 'resolution'" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
-          <!-- AI / Magic Wand -->
+          
           <svg *ngIf="check.icon === 'ai'" viewBox="0 0 24 24"><path d="M12 2l2.3 7 7.4.8-5.6 4.9 1.7 7.3-6.8-4-6.8 4 1.7-7.3-5.6-4.9 7.4-.8L12 2z"/></svg>
         </div>
 
@@ -39,13 +39,13 @@
         </div>
 
         <div class="check-status-indicator">
-          <!-- Pending -->
+          
           <span *ngIf="check.status === 'pending'" class="status-dot pending-dot"></span>
-          <!-- Checking spinner -->
+          
           <span *ngIf="check.status === 'checking'" class="spinner"></span>
-          <!-- Pass -->
+          
           <svg *ngIf="check.status === 'pass'" class="status-icon pass-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          <!-- Fail -->
+          
           <svg *ngIf="check.status === 'fail'" class="status-icon fail-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </div>
       </div>
@@ -70,16 +70,16 @@
   </div>
 </section>
 
-<!-- ═══════════════════ PHASE 2: ASSESSMENT RUNNING ═══════════════════ -->
+
 <section class="runner-page" *ngIf="phase === 'running'">
 
-  <!-- Proctor Warning Banner -->
+  
   <div class="proctor-warning" *ngIf="warningMessage">
     <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
     <span>{{ warningMessage }}</span>
   </div>
 
-  <!-- Top Bar -->
+  
   <header class="top-bar">
     <div class="top-left">
       <span class="brand-mark sm">M</span>
@@ -114,16 +114,16 @@
     </div>
   </header>
 
-  <!-- Loading State -->
+  
   <div *ngIf="loading" class="loading-state">
     <div class="spinner lg"></div>
     <p>Loading questions…</p>
   </div>
 
-  <!-- Main Content -->
+  
   <div *ngIf="!loading && questions.length > 0" class="exam-body">
 
-    <!-- Question Navigation Sidebar -->
+    
     <aside class="question-nav" [class.collapsed]="!navPanelOpen">
       <div class="nav-header">
         <h3>Questions</h3>
@@ -166,12 +166,12 @@
       </div>
     </aside>
 
-    <!-- Collapsed Nav Toggle -->
+    
     <button class="expand-nav" *ngIf="!navPanelOpen" (click)="toggleNavPanel()">
       <svg viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
     </button>
 
-    <!-- Question Area -->
+    
     <div class="question-area">
       <div class="progress-row">
         <span>Question {{ currentIndex + 1 }} of {{ questions.length }}</span>
@@ -202,7 +202,7 @@
         </div>
       </div>
 
-      <!-- Controls -->
+      
       <div class="runner-controls">
         <button class="ctrl-btn secondary" (click)="prevQuestion()" [disabled]="currentIndex === 0">
           <svg viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>

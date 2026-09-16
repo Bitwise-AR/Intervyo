@@ -1,4 +1,4 @@
-/* ===== REGISTER PAGE – SPLIT LAYOUT ===== */
+
 
 :host {
   display: block;
@@ -12,7 +12,7 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* ---- LEFT PANEL (Form) ---- */
+
 .register-left {
   flex: 1;
   display: flex;
@@ -78,7 +78,7 @@
   animation: float 6s ease-in-out infinite reverse;
 }
 
-/* Register Card */
+
 .register-card {
   width: 100%;
   max-width: 420px;
@@ -119,55 +119,10 @@
   margin: 0 0 1.5rem;
 }
 
-/* OAuth */
-.oauth-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 1.5rem;
-}
 
-.oauth-btn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: 2px solid #1e293b;
-}
 
-.oauth-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 3px 3px 0 #1e293b;
-}
 
-.oauth-btn:active {
-  transform: translateY(0);
-  box-shadow: none;
-}
 
-.oauth-btn-google {
-  background: #fff;
-  color: #1e293b;
-}
-
-.oauth-btn-github {
-  background: #1e293b;
-  color: #fff;
-}
-
-.oauth-btn svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-/* Divider */
 .divider {
   display: flex;
   align-items: center;
@@ -178,7 +133,7 @@
 .divider-line { flex: 1; height: 1px; background: #e2e8f0; }
 .divider-text { color: #6b38d4; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
 
-/* Form */
+
 .form-group { margin-bottom: 1.25rem; }
 .form-label { display: block; font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
 
@@ -312,7 +267,7 @@
   text-decoration: underline;
 }
 
-/* ---- RIGHT PANEL ---- */
+
 .register-right {
   flex: 1;
   background: #0f172a;
@@ -408,7 +363,7 @@
   fill: #a78bfa;
 }
 
-/* Animations */
+
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
@@ -419,7 +374,7 @@
   50% { transform: translateY(-10px); }
 }
 
-/* Responsive */
+
 @media (max-width: 1024px) {
   .register-container { flex-direction: column; }
   .register-right { display: none; }

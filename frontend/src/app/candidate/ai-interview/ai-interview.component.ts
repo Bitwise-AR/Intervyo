@@ -162,6 +162,7 @@ const SEEDED_ROLES: MockRole[] = [
   }
 ];
 
+
 @Component({
   selector: 'app-ai-interview',
   standalone: true,
@@ -176,14 +177,14 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   subscriptionService = inject(SubscriptionService);
   router = inject(Router);
 
-  // Catalog phase
+  
   phase: 'catalog' | 'env-check' | 'interview' | 'feedback' = 'catalog';
   searchTerm = '';
   difficultyFilter: 'all' | 'easy' | 'medium' | 'hard' = 'all';
   showDifficultyDropdown = false;
   roles: MockRole[] = SEEDED_ROLES;
 
-  // Environment checks
+  
   envChecks: EnvCheck[] = [
     { label: 'Browser Compatibility', icon: 'browser', status: 'pending', required: true },
     { label: 'Fullscreen Support', icon: 'fullscreen', status: 'pending', required: true },
@@ -195,7 +196,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   envCheckAllPassed = false;
   private activeStreams: MediaStream[] = [];
 
-  // Interview phase
+  
   selectedRole: MockRole | null = null;
   questions: string[] = [];
   currentIndex = 0;
@@ -209,17 +210,17 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
   private lastWarningAt = 0;
   showSubmitConfirm = false;
 
-  // Timer
-  timerSeconds = 300; // 5 minutes
+  
+  timerSeconds = 300; 
   timerDisplay = '05:00';
   private timerInterval: any = null;
 
-  // Feedback
+  
   evaluation: any = null;
   feedbackLoading = false;
   isFreeUser = true;
 
-  // Custom interview
+  
   showCustomModal = false;
   customRole = '';
   customResumeFile: File | null = null;
@@ -293,7 +294,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
       questions: []
     };
 
-    // Reset envChecks and append AI task
+    
     this.envChecks = [
       { label: 'Browser Compatibility', icon: 'browser', status: 'pending', required: true },
       { label: 'Fullscreen Support', icon: 'fullscreen', status: 'pending', required: true },
@@ -328,23 +329,23 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     this.runEnvironmentChecks();
   }
 
-  // ─── Environment Checks ───────────────────────────────────────
+  
 
   async runEnvironmentChecks() {
     this.envChecks.forEach(c => c.status = 'pending');
     this.cleanupStreams();
 
-    // Browser compatibility
+    
     this.envChecks[0].status = 'checking';
     await this.delay(400);
     this.envChecks[0].status = ('MediaDevices' in window || 'mediaDevices' in navigator) ? 'pass' : 'fail';
 
-    // Fullscreen support
+    
     this.envChecks[1].status = 'checking';
     await this.delay(400);
     this.envChecks[1].status = document.fullscreenEnabled ? 'pass' : 'fail';
 
-    // Camera access
+    
     this.envChecks[2].status = 'checking';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -354,7 +355,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
       this.envChecks[2].status = 'fail';
     }
 
-    // Microphone access
+    
     this.envChecks[3].status = 'checking';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -364,7 +365,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
       this.envChecks[3].status = 'fail';
     }
 
-    // Screen resolution
+    
     this.envChecks[4].status = 'checking';
     await this.delay(300);
     this.envChecks[4].status = window.innerWidth >= 1024 ? 'pass' : 'fail';
@@ -393,7 +394,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
              if (aiCheck) aiCheck.status = 'pass';
           } catch(err) {
              console.error('Failed to generate custom session:', err);
-             // Use seeded questions as a fallback/initial state if anything fails but custom shouldn't fallback to seeded if the upload fails. We just fail.
+             
              if (aiCheck) aiCheck.status = 'fail';
           }
       }
@@ -421,7 +422,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     const user = this.authService.getCurrentUserSnapshot();
     if (!user?.id) return;
 
-    // Trigger fullscreen immediately on user gesture
+    
     this.enterFullScreen();
 
     this.currentIndex = 0;
@@ -433,19 +434,19 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     this.autoSubmittingByProctor = false;
 
     if (this.selectedRole.id === 'custom' && this.questions.length > 0) {
-        // Questions were generated during env checks
+        
         this.bindProctorEvents();
         this.resetTimer();
         this.startTimer();
         this.speakQuestion();
     } else {
-        // Use seeded questions as a fallback/initial state
+        
         this.questions = [...this.selectedRole.questions];
         
         this.interviewService.createSession(user.id, this.selectedRole.name, this.selectedRole.questions).subscribe({
             next: (session) => {
                 if (session.questions && session.questions.length > 0) {
-                    // Fix [object Object] bug: extract questionText or use text property
+                    
                     this.questions = session.questions.map((q: any) => q.questionText || q.QuestionText || q.text || q);
                 }
                 
@@ -461,7 +462,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
                     console.error('Failed to create session:', err);
                     this.issueWarning('Failed to sync interview session. Using offline questions.');
                     
-                    // Still start since we have fallback questions
+                    
                     this.bindProctorEvents();
                     this.resetTimer();
                     this.startTimer();
@@ -472,7 +473,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ─── Timer ───────────────────────────────────────────────
+  
   private resetTimer() {
     this.clearTimer();
     this.timerSeconds = 300;
@@ -486,7 +487,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
         this.timerSeconds--;
         this.updateTimerDisplay();
       } else {
-        this.submitAnswer(true); // auto-submit when time runs out
+        this.submitAnswer(true); 
       }
     }, 1000);
   }
@@ -510,7 +511,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     return '';
   }
 
-  // ─── Speech ──────────────────────────────────────────────
+  
   private speakQuestion() {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -534,7 +535,7 @@ export class AiInterviewComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ─── Answer flow ─────────────────────────────────────────
+  
   submitAnswer(force = false) {
     if (this.currentIndex === this.questions.length - 1 && !force) {
       if ('speechSynthesis' in window) {

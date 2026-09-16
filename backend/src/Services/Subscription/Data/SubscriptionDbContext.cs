@@ -38,7 +38,7 @@ public class SubscriptionDbContext : DbContext
             e.HasOne(p => p.Subscription).WithOne(s => s.Payment).HasForeignKey<Payment>(p => p.SubscriptionId);
         });
 
-        // Seed plans
+        
         var freePlanId = Guid.Parse("33333333-3333-3333-3333-333333333333");
         var premiumMonthlyPlanId = Guid.Parse("44444444-4444-4444-4444-444444444444");
         var premiumYearlyPlanId = Guid.Parse("55555555-5555-5555-5555-555555555555");

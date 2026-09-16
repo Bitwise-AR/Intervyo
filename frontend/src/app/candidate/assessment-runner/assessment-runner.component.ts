@@ -30,10 +30,10 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   authService = inject(AuthService);
   analyticsService = inject(AnalyticsService);
 
-  // Phase management
+  
   phase: Phase = 'env-check';
 
-  // Environment checks
+  
   envChecks: EnvCheck[] = [
     { label: 'Browser Compatibility', icon: 'browser', status: 'pending', required: true },
     { label: 'Fullscreen Support', icon: 'fullscreen', status: 'pending', required: true },
@@ -44,7 +44,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   envCheckComplete = false;
   envCheckAllPassed = false;
 
-  // Assessment state
+  
   attemptId = '';
   topicId = '';
   questions: Question[] = [];
@@ -54,17 +54,17 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   loading = true;
   submitting = false;
 
-  // Timer
-  timeLeft = 600; // 10 minutes
+  
+  timeLeft = 600; 
   timerInterval: any;
 
-  // Custom Test
+  
   isCustomTest = false;
   customTestRole = '';
   customTestSkills = '';
   customTestCount = 5;
 
-  // Proctoring
+  
   warningCount = 0;
   maxWarnings = 3;
   warningMessage = '';
@@ -73,7 +73,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
   private activeStreams: MediaStream[] = [];
   showSubmitConfirm = false;
 
-  // Question nav panel
+  
   navPanelOpen = true;
 
   ngOnInit() {
@@ -91,20 +91,20 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     this.runEnvironmentChecks();
   }
 
-  // ─── Environment Checks ───────────────────────────────────────
+  
 
   async runEnvironmentChecks() {
-    // Browser compatibility
+    
     this.envChecks[0].status = 'checking';
     await this.delay(400);
     this.envChecks[0].status = ('MediaDevices' in window || 'mediaDevices' in navigator) ? 'pass' : 'fail';
 
-    // Fullscreen support
+    
     this.envChecks[1].status = 'checking';
     await this.delay(400);
     this.envChecks[1].status = document.fullscreenEnabled ? 'pass' : 'fail';
 
-    // Camera access
+    
     this.envChecks[2].status = 'checking';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -114,7 +114,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
       this.envChecks[2].status = 'fail';
     }
 
-    // Microphone access
+    
     this.envChecks[3].status = 'checking';
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -124,7 +124,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
       this.envChecks[3].status = 'fail';
     }
 
-    // Screen resolution
+    
     this.envChecks[4].status = 'checking';
     await this.delay(300);
     this.envChecks[4].status = window.innerWidth >= 1024 ? 'pass' : 'fail';
@@ -179,7 +179,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     this.loadQuestions();
   }
 
-  // ─── Question Loading ─────────────────────────────────────────
+  
 
   private loadQuestions() {
     if (this.isCustomTest && this.questions.length > 0) {
@@ -205,7 +205,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     });
   }
 
-  // ─── Timer ────────────────────────────────────────────────────
+  
 
   startTimer() {
     this.timerInterval = setInterval(() => {
@@ -231,12 +231,12 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     return Math.round(((this.currentIndex + 1) / this.questions.length) * 100);
   }
 
-  // ─── Question Navigation ──────────────────────────────────────
+  
 
   selectOption(optionId: string) {
     const currentQ = this.questions[this.currentIndex];
     this.answers[currentQ.id] = optionId;
-    // Remove from skipped if answered
+    
     this.skippedQuestions.delete(currentQ.id);
   }
 
@@ -288,7 +288,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     this.navPanelOpen = !this.navPanelOpen;
   }
 
-  // ─── Submit ───────────────────────────────────────────────────
+  
 
   confirmAndSubmit() {
     this.showSubmitConfirm = true;
@@ -352,7 +352,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     this.activeStreams = [];
   }
 
-  // ─── Analytics & History ──────────────────────────────────────
+  
 
   private recordAnalytics(user: any, result: any, done: () => void) {
     if (!user?.id || !result) { done(); return; }
@@ -412,7 +412,7 @@ export class AssessmentRunnerComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ─── Proctoring ───────────────────────────────────────────────
+  
 
   private enterFullScreen() {
     const target = document.documentElement;

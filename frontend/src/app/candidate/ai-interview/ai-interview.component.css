@@ -1,7 +1,4 @@
-/* ═══════════════════════════════════════════════════
-   AI Interview Component – neo-brutalist card style
-   mirrors the assessment-list aesthetic
-   ═══════════════════════════════════════════════════ */
+
 
 .ai-page {
   position: relative;
@@ -22,7 +19,7 @@
     #f8fbff;
 }
 
-/* ─── Catalog toolbar ─── */
+
 .catalog-toolbar {
   display: flex;
   justify-content: space-between;
@@ -61,7 +58,7 @@
   font: 700 1.1rem 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Custom Dropdown Styles (Ported from assessment-list) */
+
 .custom-dropdown-container {
   position: relative;
   z-index: 20;
@@ -153,7 +150,7 @@
   color: #fff;
 }
 
-/* ─── Hero ─── */
+
 .catalog-hero {
   max-width: 720px;
   margin-bottom: 4rem;
@@ -181,7 +178,7 @@
   font-weight: 700;
 }
 
-/* ─── Card grid ─── */
+
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(260px, 1fr));
@@ -331,7 +328,7 @@
   box-shadow: 9px 9px 0 #17233c;
 }
 
-/* ─── Loading / empty ─── */
+
 .loading-card {
   background: #fff;
   border: 2px solid #111827;
@@ -367,9 +364,7 @@
   100% { background-position: -200% 0; }
 }
 
-/* ═══════════════════════════════════════════════════
-   INTERVIEW STAGE
-   ═══════════════════════════════════════════════════ */
+
 
 .interview-header {
   display: flex;
@@ -453,7 +448,7 @@
   color: #494454;
 }
 
-/* ─── Timer ─── */
+
 .timer {
   display: flex;
   align-items: center;
@@ -490,7 +485,7 @@
   to   { transform: scale(1.06); }
 }
 
-/* ─── Progress bar ─── */
+
 .progress-bar-track {
   height: 8px;
   background: #e2e0e9;
@@ -506,7 +501,7 @@
   transition: width 0.4s ease;
 }
 
-/* ─── Question bubble ─── */
+
 .question-bubble {
   position: relative;
   background: #e9ddff;
@@ -539,7 +534,7 @@
   font: 800 1.5rem/1.4 'Outfit', sans-serif;
 }
 
-/* ─── Answer panel ─── */
+
 .answer-panel {
   background: #fff;
   border: 2px solid #1e293b;
@@ -572,7 +567,7 @@
   gap: 0.75rem;
 }
 
-/* ─── Mic button ─── */
+
 .mic-btn {
   width: 3.5rem;
   height: 3.5rem;
@@ -662,9 +657,7 @@
   box-shadow: 5px 5px 0 #17233c;
 }
 
-/* ═══════════════════════════════════════════════════
-   FEEDBACK STAGE
-   ═══════════════════════════════════════════════════ */
+
 
 .feedback-content {
   display: grid;
@@ -753,9 +746,7 @@
   box-shadow: 7px 7px 0 #17233c;
 }
 
-/* ═══════════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════════ */
+
 
 @media (max-width: 1200px) {
   .catalog-grid {
@@ -812,9 +803,7 @@
   }
 }
 
-/* ══════════════════════════════════════════════════════════
-   PHASE 1: ENVIRONMENT CHECK (copied from runner)
-   ═══════════════════════════════════════════════════════ */
+
 
 .env-check-page {
   position: fixed;
@@ -878,7 +867,7 @@
   margin: 0;
 }
 
-/* Checks Grid */
+
 .checks-grid {
   display: flex;
   flex-direction: column;
@@ -1017,7 +1006,7 @@
 .pass-icon { fill: #16a34a; }
 .fail-icon { fill: #dc2626; }
 
-/* Actions */
+
 .env-actions {
   margin-top: 2rem;
   text-align: center;
@@ -1072,7 +1061,7 @@
   color: #6b38d4;
 }
 
-/* ── Custom Confirmation Modal ────────────────────────── */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1224,7 +1213,7 @@
   box-shadow: 4px 4px 0 #1e293b;
 }
 
-/* ─── Custom Interview Extras ─── */
+
 .file-upload-box:hover {
   border-color: #7c3aed !important;
   background: #f5f3ff !important;

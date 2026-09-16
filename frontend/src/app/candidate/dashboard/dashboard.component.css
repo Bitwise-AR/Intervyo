@@ -1,4 +1,4 @@
-/* ===== CANDIDATE DASHBOARD – SIDEBAR LAYOUT ===== */
+
 
 :host {
   display: block;
@@ -13,7 +13,7 @@
   background: #fef7ff;
 }
 
-/* ---- SIDEBAR ---- */
+
 .sidebar {
   width: 220px;
   min-height: 100vh;
@@ -162,7 +162,7 @@
   fill: currentColor;
 }
 
-/* ---- MAIN CONTENT ---- */
+
 .main-content {
   flex: 1;
   margin-left: 220px;
@@ -170,7 +170,7 @@
   position: relative;
 }
 
-/* Top Header */
+
 .main-header {
   display: flex;
   justify-content: space-between;
@@ -198,7 +198,7 @@
   margin: 4px 0 0;
 }
 
-/* User avatar */
+
 .user-avatar-wrapper {
   position: relative;
 }
@@ -248,7 +248,7 @@
   transform: rotate(180deg);
 }
 
-/* Avatar dropdown */
+
 .avatar-dropdown {
   position: absolute;
   top: 100%;
@@ -290,7 +290,7 @@
   background: #fef2f2;
 }
 
-/* ---- STAT CARDS ROW ---- */
+
 .stat-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -398,7 +398,7 @@
   fill: #16a34a;
 }
 
-/* Score progress bar */
+
 .score-bar {
   width: 100%;
   height: 8px;
@@ -415,7 +415,7 @@
   transition: width 1s ease;
 }
 
-/* Plan status */
+
 .plan-label {
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
@@ -452,14 +452,14 @@
   color: #fff;
 }
 
-/* ---- BOTTOM ROW ---- */
+
 .bottom-row {
   display: grid;
   grid-template-columns: 1fr 300px;
   gap: 1.5rem;
 }
 
-/* Recent Activity */
+
 .activity-card {
   background: #fff;
   border: 2px solid #1e293b;
@@ -507,7 +507,7 @@
   text-decoration: underline;
 }
 
-/* Activity Items */
+
 .activity-list {
   display: flex;
   flex-direction: column;
@@ -603,14 +603,14 @@
 .score-dot.red { background: #dc2626; }
 .score-dot.yellow { background: #d4a017; }
 
-/* ---- RIGHT SIDEBAR CARDS ---- */
+
 .right-sidebar {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-/* AI Insight Card */
+
 .ai-insight-card {
   background: linear-gradient(135deg, #6b38d4 0%, #8455ef 50%, #a43073 100%);
   border: 2px solid #1e293b;
@@ -686,7 +686,7 @@
   margin-top: 1px;
 }
 
-/* Inspiration Card */
+
 .inspiration-card {
   background: #1e293b;
   border: 2px solid #1e293b;
@@ -762,7 +762,7 @@
   box-shadow: 3px 3px 0 #111827;
 }
 
-/* ---- ANIMATIONS ---- */
+
 @keyframes wave {
   0% { transform: rotate(0deg); }
   10% { transform: rotate(14deg); }
@@ -779,7 +779,7 @@
   50% { opacity: 1; transform: scale(1.2) rotate(15deg); }
 }
 
-/* ---- MOBILE SIDEBAR OVERLAY ---- */
+
 .sidebar-overlay {
   display: none;
   position: fixed;
@@ -814,7 +814,7 @@
   fill: #1e293b;
 }
 
-/* ---- RESPONSIVE ---- */
+
 @media (max-width: 1200px) {
   .bottom-row {
     grid-template-columns: 1fr;

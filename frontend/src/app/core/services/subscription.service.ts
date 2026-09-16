@@ -79,9 +79,9 @@ export class SubscriptionService {
       currency: "INR",
       name: "Intervyo Premium",
       description: "Unlock Unlimited Tests & Premium AI Integrations",
-      order_id: orderId && orderId !== 'mock_order_id' ? orderId : undefined, // If backend wasn't mocked we would pass the actual order string
+      order_id: orderId && orderId !== 'mock_order_id' ? orderId : undefined, 
       handler: (response: any) => {
-        // Payment captured
+        
         callerCallback(response);
       },
       prefill: {

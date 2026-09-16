@@ -44,7 +44,7 @@ public class AnalyticsRepository : IAnalyticsRepository
 
     public async Task RecordAttemptAsync(RecordAttemptRequest request)
     {
-        // Update or create UserPerformance
+        
         var perf = await _context.UserPerformances.FirstOrDefaultAsync(p => p.UserId == request.UserId);
         if (perf == null)
         {
@@ -65,7 +65,7 @@ public class AnalyticsRepository : IAnalyticsRepository
             perf.LastActiveAt = DateTime.UtcNow;
         }
 
-        // Update or create TopicStat
+        
         var topicStat = await _context.TopicStats
             .FirstOrDefaultAsync(t => t.UserId == request.UserId && t.TopicName == request.TopicName);
 

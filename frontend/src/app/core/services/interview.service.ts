@@ -21,7 +21,7 @@ export class InterviewService {
     }
   }
 
-  // ─── Backend Integration ───
+  
   createSession(userId: string, topicName: string, questions: string[] = []): Observable<any> {
     return this.http.post(`${environment.apiBaseUrl}/interviews/sessions`, {
       userId,
@@ -38,7 +38,7 @@ export class InterviewService {
     return this.http.post(`${environment.apiBaseUrl}/interviews/custom-session?userId=${userId}`, formData);
   }
 
-  // ─── Web Speech API: Text-to-Speech ───
+  
   speakText(text: string) {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -49,7 +49,7 @@ export class InterviewService {
     }
   }
 
-  // ─── Web Speech API: Speech-to-Text ───
+  
   startListening(onResult: (text: string, isFinal: boolean) => void) {
     if (!this.recognition) return;
 
@@ -74,7 +74,7 @@ export class InterviewService {
 
       const displayText = (this.fullTranscript + interimTranscript).trim();
 
-      // Use NgZone to ensure Angular picks up the change
+      
       this.zone.run(() => {
         onResult(displayText, !!sessionFinal && !interimTranscript);
       });
@@ -88,13 +88,13 @@ export class InterviewService {
     };
 
     this.recognition.onend = () => {
-      // Restart if still supposed to be listening (continuous mode workaround)
+      
     };
 
     try {
       this.recognition.start();
     } catch (e) {
-      // Already started
+      
     }
   }
 
@@ -103,12 +103,12 @@ export class InterviewService {
       try {
         this.recognition.stop();
       } catch (e) {
-        // Not started
+        
       }
     }
   }
 
-  // ─── Gemini API: Evaluate answers ───
+  
   evaluateAnswersWithGemini(qaPairs: { q: string; a: string }[]): Observable<any> {
     const prompt = `You are a strict but fair technical interviewer. Evaluate the following interview questions and candidate answers.
 

@@ -36,7 +36,7 @@ export class RegisterComponent {
       .subscribe({
         next: () => {
           this.loading = false;
-          // Auto-login after registration or redirect to login. We will redirect to login.
+          
           this.router.navigate(['/auth/login']);
         },
         error: (err) => {

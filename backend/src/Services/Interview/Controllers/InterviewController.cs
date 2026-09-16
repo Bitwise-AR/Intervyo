@@ -40,10 +40,10 @@ public class InterviewController : ControllerBase
 
         try
         {
-            // 1. Extract text from resume
+            
             var resumeText = await ResumeParser.ExtractTextAsync(request.Resume);
             
-            // 2. Create custom session
+            
             var session = await _service.CreateCustomSessionAsync(userId, request.TargetRole, resumeText);
             
             _logger.LogInformation("Custom interview session created: {SessionId}", session.Id);
@@ -106,7 +106,7 @@ public class InterviewController : ControllerBase
 
         var feedbackRequest = new AddFeedbackRequest
         {
-            OverallRating = 4, // Auto default rating for AI feedback to pass validation
+            OverallRating = 4, 
             Comments = aiFeedbackText
         };
         var feedback = await _service.AddFeedbackAsync(sessionId, feedbackRequest);

@@ -125,7 +125,7 @@ public class AssessmentServiceImpl : IAssessmentService
     {
         var result = await _repository.SubmitAttemptAsync(attemptId, request);
 
-        // Send test scorecard email
+        
         try
         {
             bool isPassed = result.Percentage >= 50;
@@ -146,7 +146,7 @@ public class AssessmentServiceImpl : IAssessmentService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to send test scorecard email to {UserEmail}: {Message}", request.UserEmail, ex.Message);
-            // Don't throw - submission is already successful, email failure shouldn't block response
+            
         }
 
         return result;

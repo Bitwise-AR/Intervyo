@@ -1,3 +1,4 @@
+using InterviewService.Exceptions;
 using System.Net.Http.Json;
 
 namespace InterviewService.Services;
@@ -26,11 +27,11 @@ public class IdentityClient : IIdentityClient
                 var content = await response.Content.ReadAsStringAsync();
                 _logger.LogWarning("Failed to deduct credits in Identity Service: {StatusCode} {Content}", response.StatusCode, content);
                 
-                if (response.StatusCode == System.Net.HttpStatusCode.BadRequest)
+                if (response.StatusCode == System.Net.HttpStatusCode.Conflict || response.StatusCode == System.Net.HttpStatusCode.BadRequest)
                 {
-                    throw new InvalidOperationException("You do not have enough credits to schedule a mock interview. Please upgrade to a Premium plan or purchase more credits.");
+                    throw new ConflictException("You do not have enough credits to schedule a mock interview. Please upgrade to a Premium plan or purchase more credits.");
                 }
-                throw new InvalidOperationException("Failed to process credits at this time. Please try again.");
+                throw new ServiceException("Failed to process credits at this time. Please try again.", response.StatusCode);
             }
         }
         catch (HttpRequestException ex)

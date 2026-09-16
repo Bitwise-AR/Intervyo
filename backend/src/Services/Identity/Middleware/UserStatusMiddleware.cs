@@ -16,7 +16,7 @@ public class UserStatusMiddleware
 
     public async Task InvokeAsync(HttpContext context, IAuthService authService)
     {
-        // Skip check for auth endpoints (login, register, forgot-password, etc.)
+        
         var path = context.Request.Path.Value?.ToLower();
         if (path != null && (
             path.Contains("/api/auth/login") || 

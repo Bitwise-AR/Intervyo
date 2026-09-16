@@ -53,14 +53,14 @@ public class EmailService : IEmailService
 
     public async Task SendPaymentConfirmationEmailAsync(string to, string userName, string planName, decimal amount, string features)
     {
-        // Parse features JSON array into a list
+        
         var featuresList = new List<string>();
         try
         {
             var parsed = System.Text.Json.JsonSerializer.Deserialize<List<string>>(features);
             if (parsed != null) featuresList = parsed;
         }
-        catch { /* If parsing fails, show no features */ }
+        catch {  }
 
         var featuresHtml = featuresList.Count > 0
             ? "<h3>Features Included</h3><ul>" + string.Join("", featuresList.Select(f => $"<li style='padding: 4px 0;'>{f}</li>")) + "</ul>"

@@ -15,7 +15,7 @@ public class IdentityDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // User config
+        
         modelBuilder.Entity<User>(e =>
         {
             e.HasKey(u => u.Id);
@@ -25,7 +25,7 @@ public class IdentityDbContext : DbContext
             e.Property(u => u.PasswordHash).IsRequired();
         });
 
-        // Role config
+        
         modelBuilder.Entity<Role>(e =>
         {
             e.HasKey(r => r.Id);
@@ -33,7 +33,7 @@ public class IdentityDbContext : DbContext
             e.HasIndex(r => r.Name).IsUnique();
         });
 
-        // UserRole join table
+        
         modelBuilder.Entity<UserRole>(e =>
         {
             e.HasKey(ur => new { ur.UserId, ur.RoleId });
@@ -47,7 +47,7 @@ public class IdentityDbContext : DbContext
                 .HasForeignKey(ur => ur.RoleId);
         });
 
-        // Seed roles
+        
         var adminRoleId = Guid.Parse("11111111-1111-1111-1111-111111111111");
         var candidateRoleId = Guid.Parse("22222222-2222-2222-2222-222222222222");
 

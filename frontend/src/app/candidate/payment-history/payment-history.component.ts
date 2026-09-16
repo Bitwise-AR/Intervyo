@@ -64,7 +64,7 @@ export class PaymentHistoryComponent implements OnInit {
 
     this.subscriptionService.createOrder(request).subscribe({
       next: (res) => {
-        const orderId = res.url; // Backend returns { Url: orderId }
+        const orderId = res.url; 
         this.subscriptionService.openCheckout(
           amount,
           orderId,

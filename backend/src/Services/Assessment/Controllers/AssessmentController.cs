@@ -2,6 +2,7 @@ using AssessmentService.DTOs;
 using AssessmentService.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace AssessmentService.Controllers;
 
@@ -28,15 +29,15 @@ public class AssessmentController : ControllerBase
 
         try
         {
-            // 1. Create a Topic
+            
             var topicName = $"Custom Test: {request.TargetRole}";
             var desc = $"Skills: {request.Skills}";
             var topic = await _service.CreateTopicAsync(new CreateTopicRequest { Name = topicName, Description = desc });
 
-            // hide it from normal topic lists
+            
             await _service.SetTopicActiveAsync(topic.Id, false); 
 
-            // 2. Generate and Add Questions
+            
             var createRequests = await geminiService.GenerateMultipleChoiceQuestionsAsync(request.TargetRole, request.Skills, request.NumberOfQuestions, topic.Id);
             
             var generatedQuestions = new List<QuestionDto>();
@@ -46,7 +47,7 @@ public class AssessmentController : ControllerBase
                 generatedQuestions.Add(q);
             }
 
-            // 3. Start Attempt
+            
             var attemptId = await _service.StartAttemptAsync(new StartAttemptRequest 
             {
                 TopicId = topic.Id,
@@ -179,7 +180,7 @@ public class AssessmentController : ControllerBase
     [HttpPost("attempts/{attemptId}/submit")]
     public async Task<ActionResult<AttemptResultDto>> SubmitAttempt(Guid attemptId, [FromBody] SubmitAttemptRequest request)
     {
-        // Note: request should include UserEmail and UserName for sending test scorecard emails
+        
         _logger.LogInformation("Submitting attempt {AttemptId} for user {UserEmail}", attemptId, request.UserEmail);
         var result = await _service.SubmitAttemptAsync(attemptId, request);
         _logger.LogInformation("Attempt submitted: {AttemptId}", attemptId);

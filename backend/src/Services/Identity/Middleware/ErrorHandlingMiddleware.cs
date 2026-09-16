@@ -1,3 +1,4 @@
+using IdentityService.Exceptions;
 using System.Net;
 using System.Text.Json;
 
@@ -22,7 +23,7 @@ public class ErrorHandlingMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unhandled exception");
+            _logger.LogError(ex, "Unhandled exception: {Message}", ex.Message);
             await HandleExceptionAsync(context, ex);
         }
     }
@@ -31,6 +32,7 @@ public class ErrorHandlingMiddleware
     {
         var (statusCode, message) = exception switch
         {
+            BaseException baseEx => (baseEx.StatusCode, baseEx.Message),
             InvalidOperationException => (HttpStatusCode.Conflict, exception.Message),
             UnauthorizedAccessException => (HttpStatusCode.Unauthorized, exception.Message),
             KeyNotFoundException => (HttpStatusCode.NotFound, exception.Message),

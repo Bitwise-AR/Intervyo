@@ -16,6 +16,7 @@ import { SubscriptionService } from '../../core/services/subscription.service';
   styleUrls: ['./assessment-list.component.css']
 })
 export class AssessmentListComponent implements OnInit {
+  
   assessmentService = inject(AssessmentService);
   authService = inject(AuthService);
   subscriptionService = inject(SubscriptionService);
@@ -28,7 +29,7 @@ export class AssessmentListComponent implements OnInit {
   showDifficultyDropdown = false;
   isFreeUser = true;
 
-  // Custom Test Modal State
+  
   showCustomModal = false;
   customRole = '';
   customSkills = '';
@@ -125,6 +126,7 @@ export class AssessmentListComponent implements OnInit {
       }
     });
   }
+  
 
   private getIcon(name: string) {
     return (name || 'AS')
@@ -166,7 +168,7 @@ export class AssessmentListComponent implements OnInit {
     
     document.documentElement.requestFullscreen?.().catch(() => undefined);
     
-    // Pass custom params to existing runner setup
+    
     this.router.navigate(['/candidate/assessments', 'custom'], {
       queryParams: {
         role: this.customRole,

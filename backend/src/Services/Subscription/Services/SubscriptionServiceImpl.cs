@@ -33,7 +33,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
     {
         var subscription = await _repository.SubscribeAsync(request);
         
-        // Handle credits and saga events for paid plans handled via this endpoint
+        
         if (subscription.Payment?.Amount > 0)
         {
             try
@@ -53,7 +53,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
                         _logger.LogInformation("Added 6000 credits for Yearly subscription to user {UserId} via direct Subscribe endpoint", request.UserId);
                     }
                     
-                    // Publish saga event
+                    
                     await _publisher.PublishAsync(new SubscriptionCreatedEvent
                     {
                         UserId = request.UserId,
@@ -68,7 +68,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
             }
         }
         
-        // Send confirmation email for ALL subscriptions (free or paid)
+        
         try
         {
             _logger.LogInformation("Sending payment confirmation email for {PlanName} subscription to {Email}", subscription.Plan.Name, request.Email);
@@ -84,7 +84,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
         catch (Exception ex)
         {
             _logger.LogError(ex, "Failed to send payment confirmation email for user {UserId} to {Email}", request.UserId, request.Email);
-            // Don't throw - subscription is already created, email failure shouldn't block it
+            
         }
         
         return subscription;
@@ -100,7 +100,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
 
     public async Task<string> CreateCheckoutSessionAsync(SubscribeRequest request)
     {
-        // For premium plans, create a Razorpay order.
+        
         var plans = await _repository.GetPlansAsync();
         var plan = plans.FirstOrDefault(p => p.Id == request.PlanId) ?? throw new KeyNotFoundException("Plan not found");
 
@@ -110,7 +110,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
 
         var options = new Dictionary<string, object>
         {
-            { "amount", (int)(plan.Price * 100) }, // Razorpay uses paise
+            { "amount", (int)(plan.Price * 100) }, 
             { "currency", "INR" },
             { "receipt", Guid.NewGuid().ToString() },
             { "notes", new Dictionary<string, string>
@@ -129,7 +129,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
 
     public async Task HandleWebhookAsync(string json, string signature)
     {
-        // Verify Razorpay signature manually
+        
         var secret = _configuration["Razorpay:WebhookSecret"] ?? throw new InvalidOperationException("Razorpay webhook secret not configured");
         using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secret));
         var hash = hmac.ComputeHash(Encoding.UTF8.GetBytes(json));
@@ -164,10 +164,10 @@ public class SubscriptionServiceImpl : ISubscriptionService
 
                 _logger.LogInformation("Webhook payload extracted - UserId: {UserId}, PlanId: {PlanId}, Email: {Email}, FullName: {FullName}", userId, planId, email ?? "NULL", fullName ?? "NULL");
 
-                // Fulfill subscription
+                
                 await _repository.FulfillSubscriptionAsync(userId, planId, orderId ?? throw new InvalidOperationException("Order ID not found in webhook"));
 
-                // Send payment confirmation email
+                
                 if (!string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(fullName))
                 {
                     try
@@ -180,7 +180,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
                             await _emailService.SendPaymentConfirmationEmailAsync(email, fullName, plan.Name, plan.Price, plan.Features);
                             _logger.LogInformation("Payment confirmation email sent successfully to {Email}", email);
 
-                            // Add Credits upon successful subscription
+                            
                             if (plan.Name.Contains("Monthly", StringComparison.OrdinalIgnoreCase))
                             {
                                 await _identityClient.AddCreditsAsync(userId, 500);
@@ -200,14 +200,14 @@ public class SubscriptionServiceImpl : ISubscriptionService
                     catch (Exception ex)
                     {
                         _logger.LogError(ex, "Failed to send payment confirmation email or add credits for user {UserId} to {Email}", userId, email);
-                        // Don't throw - subscription is already created, failure shouldn't block webhook
+                        
                     }
                 }
                 else
                 {
                     _logger.LogWarning("Skipping payment email for user {UserId}: Email={Email}, FullName={FullName}", userId, email ?? "NULL", fullName ?? "NULL");
                     
-                    // Still try to add credits even if email is missing!
+                    
                     try 
                     {
                         var plans = await _repository.GetPlansAsync();
@@ -232,7 +232,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
                     }
                 }
 
-                // Publish saga event
+                
                 await _publisher.PublishAsync(new SubscriptionCreatedEvent
                 {
                     UserId = userId,
@@ -262,7 +262,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
         await _repository.CancelSubscriptionAsync(subscription.Id);
         _logger.LogInformation("Subscription cancelled for user {UserId}", request.UserId);
 
-        // Reset credits to free-tier default so cancelled users cannot access premium features
+        
         try
         {
             await _identityClient.ResetCreditsAsync(request.UserId);
@@ -289,7 +289,7 @@ public class SubscriptionServiceImpl : ISubscriptionService
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to send subscription cancellation email to {Email}", request.Email);
-                // Don't block cancellation if email fails
+                
             }
         }
         else

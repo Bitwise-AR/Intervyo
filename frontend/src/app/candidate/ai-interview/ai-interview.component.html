@@ -1,6 +1,6 @@
 <section class="ai-page" [class.focus-mode]="phase === 'interview'">
 
-  <!-- ══════ CATALOG PHASE ══════ -->
+  
   <ng-container *ngIf="phase === 'catalog'">
     <div class="catalog-toolbar">
       <label class="search-box">
@@ -57,7 +57,7 @@
     <div *ngIf="filteredRoles.length === 0" class="loading-card">No roles match your search.</div>
   </ng-container>
 
-  <!-- ══════ ENVIRONMENT CHECK PHASE ══════ -->
+  
   <ng-container *ngIf="phase === 'env-check'">
     <div class="env-check-page">
     <div class="env-check-container">
@@ -119,7 +119,7 @@
     </div>
   </ng-container>
 
-  <!-- ══════ INTERVIEW PHASE ══════ -->
+  
   <ng-container *ngIf="phase === 'interview'">
     <div class="proctor-warning" *ngIf="warningMessage">
       <strong>Focus warning</strong>
@@ -174,7 +174,7 @@
     </div>
   </ng-container>
 
-  <!-- ══════ FEEDBACK PHASE ══════ -->
+  
   <ng-container *ngIf="phase === 'feedback'">
     <div *ngIf="feedbackLoading" class="loading-card shimmer">
       <div class="loading-icon">🧠</div>
@@ -230,7 +230,7 @@
   </div>
 </div>
 
-<!-- ══════ CUSTOM INTERVIEW MODAL ══════ -->
+
 <div class="modal-overlay" *ngIf="showCustomModal">
   <div class="modal-card">
     <div class="modal-header">

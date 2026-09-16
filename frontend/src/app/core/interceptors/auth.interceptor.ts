@@ -10,7 +10,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = authService.getToken();
 
-  // Check if target URL is within our API domain
+  
   if (token && req.url.startsWith(environment.apiBaseUrl)) {
     req = req.clone({
       setHeaders: {
@@ -22,7 +22,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401 || error.status === 403) {
-        // Only logout if we are not on the login page
+        
         if (!req.url.includes('/auth/login')) {
           authService.logout();
           router.navigate(['/auth/login'], { queryParams: { deactivated: true } });

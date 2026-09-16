@@ -4,7 +4,7 @@ namespace AssessmentService.Repositories;
 
 public interface IAssessmentRepository
 {
-    // Topics
+    
     Task<List<TopicDto>> GetTopicsAsync(bool includeInactive = false);
     Task<TopicDto?> GetTopicByIdAsync(Guid id);
     Task<TopicDto> CreateTopicAsync(CreateTopicRequest request);
@@ -13,13 +13,13 @@ public interface IAssessmentRepository
     Task DeleteTopicAsync(Guid id);
     Task<TopicStatsDto> GetTopicStatsAsync(Guid id);
 
-    // Questions
+    
     Task<List<QuestionDto>> GetQuestionsByTopicAsync(Guid topicId);
     Task<QuestionDto> CreateQuestionAsync(CreateQuestionRequest request);
     Task<QuestionDto> UpdateQuestionAsync(Guid id, UpdateQuestionRequest request);
     Task DeleteQuestionAsync(Guid id);
 
-    // Attempts
+    
     Task<int> GetAttemptCountByUserAsync(Guid userId);
     Task<Guid> StartAttemptAsync(StartAttemptRequest request, int totalQuestions);
     Task<AttemptResultDto> SubmitAttemptAsync(Guid attemptId, SubmitAttemptRequest request);

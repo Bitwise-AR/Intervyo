@@ -51,7 +51,7 @@ export class AssessmentCreatorComponent {
         for (const rowData of rows) {
           try {
             if (!rowData || rowData.length < 7) {
-              continue; // Skip invalid rows
+              continue; 
             }
 
             const text = String(rowData[0] || '').trim();
@@ -75,7 +75,7 @@ export class AssessmentCreatorComponent {
             if (text !== '' && options.length >= 2) {
               parsedQuestions.push({
                 text: text,
-                difficultyLevel: Math.max(1, Math.min(3, diff)), // clamp difficulty
+                difficultyLevel: Math.max(1, Math.min(3, diff)), 
                 options: options
               });
             } else {

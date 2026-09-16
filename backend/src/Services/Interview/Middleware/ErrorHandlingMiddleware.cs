@@ -1,3 +1,4 @@
+using InterviewService.Exceptions;
 using System.Net;
 using System.Text.Json;
 
@@ -22,9 +23,10 @@ public class ErrorHandlingMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Unhandled exception");
+            _logger.LogError(ex, "Unhandled exception: {Message}", ex.Message);
             var (statusCode, message) = ex switch
             {
+                BaseException baseEx => (baseEx.StatusCode, baseEx.Message),
                 InvalidOperationException => (HttpStatusCode.BadRequest, ex.Message),
                 KeyNotFoundException => (HttpStatusCode.NotFound, ex.Message),
                 _ => (HttpStatusCode.InternalServerError, "An unexpected error occurred.")

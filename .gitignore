@@ -1,0 +1,49 @@
+# ==========================================
+# Intervyo Platform - Root GitIgnore
+# ==========================================
+
+# IDE & Tooling
+.vs/
+.vscode/
+*.sln.docstates
+*.user
+*.suo
+*.userossc
+*.userprefs
+*.workspace
+
+# Build & Compilation Outputs (.NET C#)
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.lscache
+
+# Node & Angular Frontend
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/tmp/
+frontend/*.log
+frontend/*.err
+
+# Secrets & Local Environment Configuration
+.env
+.env.local
+.env.production
+appsettings.Production.json
+appsettings.Local.json
+*.pem
+*.pfx
+*.key
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

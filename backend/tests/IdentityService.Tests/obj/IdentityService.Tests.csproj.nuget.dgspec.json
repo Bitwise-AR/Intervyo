@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj": {}
+    "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj": {}
   },
   "projects": {
-    "e:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj": {
+    "E:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "e:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj",
+        "projectUniqueName": "E:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj",
         "projectName": "IdentityService",
-        "projectPath": "e:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj",
+        "projectPath": "E:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "e:\\Intervyo new\\backend\\src\\Services\\Identity\\obj\\",
+        "outputPath": "E:\\Intervyo new\\backend\\src\\Services\\Identity\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -522,14 +522,14 @@
         }
       }
     },
-    "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj": {
+    "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
+        "projectUniqueName": "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
         "projectName": "IdentityService.Tests",
-        "projectPath": "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
+        "projectPath": "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\IdentityService.Tests.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "e:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\obj\\",
+        "outputPath": "E:\\Intervyo new\\backend\\tests\\IdentityService.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -550,8 +550,8 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "e:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj": {
-                "projectPath": "e:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj"
+              "E:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj": {
+                "projectPath": "E:\\Intervyo new\\backend\\src\\Services\\Identity\\IdentityService.csproj"
               }
             }
           }

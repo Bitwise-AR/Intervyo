@@ -5,7 +5,7 @@ public class InterviewSession
     public Guid Id { get; set; }
     public Guid UserId { get; set; }
     public string TopicName { get; set; } = string.Empty;
-    public string Status { get; set; } = "Scheduled"; // Scheduled, InProgress, Completed
+    public string Status { get; set; } = "Scheduled"; 
     public DateTime ScheduledAt { get; set; }
     public DateTime? CompletedAt { get; set; }
 
